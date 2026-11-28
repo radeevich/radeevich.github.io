@@ -5242,7 +5242,7 @@
       
       const btnEl = document.getElementById('calcBtn');
       if (btnEl) {
-        btnEl.href = `https://t.me/radeevich?text=%24%7BencodeURIComponent%28text%29%7D%60%3B
+        btnEl.href = "https://t.me/radeevich?text=" + encodeURIComponent(text);
       }
       const botBtnEl = document.getElementById('calcBotBtn');
       if (botBtnEl) {
@@ -5294,7 +5294,7 @@
       } catch (err) {
         console.error('Error submitting form:', err);
         // Fallback to Telegram direct
-        window.open(`https://t.me/radeevich?text=%24%7BencodeURIComponent%28'Здравствуйте, Юрий! Заявка с сайта:\nИмя: ' + name + '\nКонтакт: ' + contact + '\nЗадача: ' + task + '\nСмета: ' + budget)}`, '_blank');
+        window.open("https://t.me/radeevich?text=" + encodeURIComponent("Здравствуйте, Юрий! Заявка с сайта:\nИмя: " + name + "\nКонтакт: " + contact + "\nЗадача: " + task + "\nСмета: " + budget), "_blank");
         if (btn) {
           btn.disabled = false;
           btn.innerText = 'Отправить заявку разработчику ↗';
