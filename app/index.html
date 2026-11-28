@@ -3453,7 +3453,7 @@
 
       const cta = document.getElementById('tmaCalcCta');
       if (cta) {
-        cta.href = `https://t.me/radeevich?text=%24%7BencodeURIComponent%28msg%29%7D%60%3B
+        cta.href = "https://t.me/radeevich?text=" + encodeURIComponent(msg);
       }
 
       updateTmaMainButton();
@@ -3465,7 +3465,7 @@
       const integsStr = tmaIntegList.length > 0 ? tmaIntegList.join(', ') : 'Базовые';
       const msg = `Здравствуйте, Юрий!\n\nРассчитал предварительную смету в вашем Telegram Mini App:\n• Решение: ${tmaTypeName}\n• Интеграции: ${integsStr}\n• Срок: ${tmaSpeedName}\n• Предварительная смета: ${total}\n\nХочу обсудить запуск и тестовый стенд!`;
 
-      const targetUrl = `https://t.me/radeevich?text=%24%7BencodeURIComponent%28msg%29%7D%60%3B
+      const targetUrl = "https://t.me/radeevich?text=" + encodeURIComponent(msg);
 
       if (window.Telegram?.WebApp?.openTelegramLink) {
         window.Telegram.WebApp.openTelegramLink(targetUrl);
