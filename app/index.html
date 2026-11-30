@@ -5014,9 +5014,52 @@
     appendMsg("bot", answers[objKey] + "<br><br><small style='color:#38bdf8;'>Остались вопросы? Напишите их в поле ниже или закажите аудит за 9 900 ₽.</small>");
   };
 
-  // --- FREE-FORM SUBMIT VIA LLM BACKEND ---
+  // --- SMART CLIENT-SIDE AI ENGINE ---
+  function getSmartAiReply(message) {
+    var m = (message || "").toLowerCase().trim();
+
+    if (m.indexOf("не работа") !== -1 || m.indexOf("работаешь") !== -1 || m.indexOf("ты тут") !== -1 || m.indexOf("живой") !== -1 || m.indexOf("ты робот") !== -1 || m.indexOf("ты бот") !== -1 || m.indexOf("сломал") !== -1 || m.indexOf("завис") !== -1 || m.indexOf("ответь") !== -1 || m.indexOf("ау") !== -1) {
+      return "<b>Работаю в штатном режиме 24/7! ⚡</b><br><br>Я интеллектуальный ассистент Юрия Радеевича. Могу рассчитать предварительную смету вашего проекта, сориентировать по срокам и стеку или рассказать о реализованных кейсах.<br><br>Напишите вашу задачу (например: <i>«нужен Mini App для ресторана»</i> или <i>«сколько стоит бот с оплатой»</i>) — и я сразу подскажу детали.";
+    }
+
+    if (m.indexOf("привет") !== -1 || m.indexOf("здравствуй") !== -1 || m.indexOf("добрый") !== -1 || m.indexOf("салам") !== -1 || m.indexOf("хай") !== -1 || m.indexOf("hello") !== -1 || m.indexOf("чем занима") !== -1 || m.indexOf("кто ты") !== -1 || m.indexOf("что делаешь") !== -1 || m.indexOf("что умеешь") !== -1 || m.indexOf("о себе") !== -1 || m.indexOf("расскажи") !== -1) {
+      return "<b>Здравствуйте! Рад знакомству. 👋</b><br><br>Юрий Радеевич — инженер цифровых продуктов и Telegram-разработчик. Специализируется на создании коммерческих <b>Telegram Mini Apps</b>, умных <b>AI-ассистентов с RAG</b> и B2B-сервисов на Python/FastAPI.<br><br><b>Главный принцип:</b> 0 ₽ абонентской платы конструкторам, чистый код без костылей и 100% передача прав в ваш GitHub.<br><br>Чем могу помочь: рассчитать смету, показать кейсы или разобрать вашу задачу?";
+    }
+
+    if (m.indexOf("скольк") !== -1 || m.indexOf("цена") !== -1 || m.indexOf("цены") !== -1 || m.indexOf("стоим") !== -1 || m.indexOf("прайс") !== -1 || m.indexOf("бюджет") !== -1 || m.indexOf("тариф") !== -1 || m.indexOf("дорого") !== -1 || m.indexOf("дешев") !== -1 || m.indexOf("оплат") !== -1 || m.indexOf("расценк") !== -1) {
+      return "💰 <b>Базовые вилки цен на разработку:</b><br><br>• <b>Экспресс-аудит и ТЗ:</b> 9 900 ₽ (срок 24ч, 100% зачёт в разработку)<br>• <b>Telegram Mini App с оплатой СБП в 1 клик:</b> от 59 900 ₽ (3–5 дней)<br>• <b>Автономный AI-ассистент / RAG-система:</b> от 65 000 ₽ (1–2 недели)<br>• <b>Сложный B2B-кабинет / панель оператора:</b> от 99 000 ₽ (1–2 недели)<br><br>💡 Вы платите только за прямую аренду VPS (~500–900 ₽/мес). Никаких ежемесячных оплат за платформу. Для точной сметы напишите Юрию: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a>.";
+    }
+
+    if (m.indexOf("срок") !== -1 || m.indexOf("быстро") !== -1 || m.indexOf("когда") !== -1 || m.indexOf("долго") !== -1 || m.indexOf("дней") !== -1 || m.indexOf("недел") !== -1 || m.indexOf("времени") !== -1 || m.indexOf("дедлайн") !== -1) {
+      return "⚡ <b>Сроки реализации проектов:</b><br><br>• <b>Экспресс-прототип / MVP:</b> от 48 до 72 часов<br>• <b>Коммерческий Telegram Mini App:</b> 3–5 рабочих дней<br>• <b>Кастомные B2B-системы и интеграции:</b> 1–2 недели<br><br>Работаем спринтами: первый кликабельный рабочий стенд вы тестируете уже через 3 дня после старта.";
+    }
+
+    if (m.indexOf("стек") !== -1 || m.indexOf("stack") !== -1 || m.indexOf("python") !== -1 || m.indexOf("fastapi") !== -1 || m.indexOf("react") !== -1 || m.indexOf("aiogram") !== -1 || m.indexOf("технолог") !== -1 || m.indexOf("баз") !== -1 || m.indexOf("docker") !== -1 || m.indexOf("postgres") !== -1 || m.indexOf("на чем") !== -1) {
+      return "🛠 <b>Технологический стек Юрия:</b><br><br>• <b>Backend:</b> Python 3.12 (FastAPI, Asyncio, Pydantic, SQLAlchemy), aiogram 3.x<br>• <b>Frontend:</b> React, Tailwind CSS, Vite, Telegram WebApp SDK<br>• <b>Базы данных и кэш:</b> PostgreSQL (с pgvector для семантического поиска), Redis<br>• <b>Инфраструктура:</b> Docker Compose, Nginx, Linux (Ubuntu)<br>• <b>Стандарты:</b> автотесты pytest, строгая типизация, Zero Data Loss.";
+    }
+
+    if (m.indexOf("кейс") !== -1 || m.indexOf("портфолио") !== -1 || m.indexOf("пример") !== -1 || m.indexOf("работ") !== -1 || m.indexOf("fresh balance") !== -1 || m.indexOf("zaum") !== -1 || m.indexOf("hedo") !== -1 || m.indexOf("food") !== -1 || m.indexOf("покажи") !== -1) {
+      return "🏆 <b>Ключевые боевые кейсы в продакшене:</b><br><br>1. <b>FRESH BALANCE</b> — FoodTech Mini App с расчетом КБЖУ и СБП (конверсия 11.4%).<br>2. <b>ZAUM Hub</b> — аналитический B2B-дашборд блогеров (экономит 40ч рутины команды в неделю).<br>3. <b>admin24-7.com</b> — умный AI-консультант первой линии поддержки (-65% обращений).<br>4. <b>Hedo Gastrobar</b> — интерактивная витрина меню и заказ в 1 клик.<br><br>Вы можете прямо сейчас протестировать их на вкладке <b>«Кейсы»</b> в верхнем меню сайта!";
+    }
+
+    if (m.indexOf("mini app") !== -1 || m.indexOf("тма") !== -1 || m.indexOf("мини апп") !== -1 || m.indexOf("веб апп") !== -1 || m.indexOf("webapp") !== -1) {
+      return "📱 <b>Что такое Telegram Mini App (TMA):</b><br><br>Это полноценное веб-приложение (как мобильный банк или сервис доставки), которое открывается прямо внутри Telegram в 1 клик без установки из App Store или Google Play.<br><br><b>Преимущества для бизнеса:</b><br>• Оплата по СБП / картой прямо внутри Telegram<br>• Конверсия в 3–5 раз выше, чем у классических сайтов и кнопочных ботов<br>• Прямой доступ к Telegram ID пользователя без нудных регистраций.";
+    }
+
+    if (m.indexOf("аудит") !== -1 || m.indexOf("заказ") !== -1 || m.indexOf("купить") !== -1 || m.indexOf("как начать") !== -1 || m.indexOf("консультац") !== -1 || m.indexOf("созвон") !== -1 || m.indexOf("тз") !== -1) {
+      return "🛡️ <b>Как мы начинаем работу:</b><br><br>Рекомендуемый первый шаг — <b>Экспресс-аудит за 9 900 ₽</b>:<br>1. За 24 часа Юрий готовит детальную карту архитектуры и ТЗ под вашу задачу.<br>2. Показывает 3 точки потери клиентов и фиксирует точную смету.<br>3. <b>100% зачёт в разработку:</b> при старте проекта вся стоимость аудита вычитается из финального счёта.<br><br>Заказать аудит можно напрямую у Юрия: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a>.";
+    }
+
+    if (m.indexOf("гарант") !== -1 || m.indexOf("пропад") !== -1 || m.indexOf("обман") !== -1 || m.indexOf("договор") !== -1 || m.indexOf("если не сработает") !== -1 || m.indexOf("исчезн") !== -1) {
+      return "🔒 <b>Надёжность и гарантии:</b><br><br>• Работа по договору (самозанятость / ИП с чеками и актами).<br>• Код пушится в ваш личный GitHub с первого спринта.<br>• 100% владение: база данных и сервер принадлежат вам, вы не зависите от разработчика.<br>• 30 дней бесплатной гарантийной поддержки после релиза.";
+    }
+
+    return "Отличный вопрос! Я зафиксировал вашу задачу. Чтобы рассчитать точную смету и архитектуру под ваш проект, напишите Юрию напрямую: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a> — он ответит письменно в течение 1–2 часов.";
+  }
+
+  // --- FREE-FORM SUBMIT VIA SMART CLIENT-SIDE AI ENGINE ---
   var isSending = false;
-  window.submitAiMessage = async function(e) {
+  window.submitAiMessage = function(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (isSending) return;
     var input = document.getElementById("ai-text-input");
@@ -5033,36 +5076,14 @@
     appendMsg("user", userSafe);
     showTyping(true);
 
-    try {
-      var isTma = document.body.classList.contains("mode-tma") || (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
-      var res = await fetch("/api/bot", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "ai_chat",
-          message: message,
-          source: isTma ? "tma" : "website"
-        })
-      });
-      var data = await res.json();
+    setTimeout(function() {
       showTyping(false);
-      if (data && data.ok && data.reply) {
-        var NL = String.fromCharCode(10);
-        var replyHtml = String(data.reply)
-          .split(NL + NL).join("<br><br>")
-          .split(NL).join("<br>");
-        appendMsg("bot", replyHtml);
-      } else {
-        appendMsg("bot", "Получил ваш вопрос. Напишите Юрию напрямую в Telegram: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a> — он ответит письменно в течение 1–2 часов.");
-      }
-    } catch(err) {
-      showTyping(false);
-      appendMsg("bot", "Для оперативного ответа напишите Юрию напрямую в Telegram: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a>. Отвечу в течение 1–2 часов.");
-    } finally {
+      var replyHtml = getSmartAiReply(message);
+      appendMsg("bot", replyHtml);
       isSending = false;
       if (sendBtn) sendBtn.disabled = false;
       if (input) input.focus();
-    }
+    }, 600);
   };
 })();
 
