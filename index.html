@@ -5276,9 +5276,12 @@
       }
 
       try {
+        var cLead = new AbortController();
+        var tLead = setTimeout(function() { cLead.abort(); }, 2500);
         await fetch('https://radeevich-tma.vercel.app/api/bot', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
+          signal: cLead.signal,
           body: JSON.stringify({
             action: 'web_lead',
             name,
@@ -5288,6 +5291,7 @@
             calculatorUsed: isCalculatorTouched
           })
         });
+        clearTimeout(tLead);
 
         if (success) success.style.display = 'block';
         if (btn) btn.innerText = '✓ Заявка отправлена!';
@@ -6869,7 +6873,7 @@
 
     try {
       var controller = new AbortController();
-      var timeoutId = setTimeout(function() { controller.abort(); }, 5000);
+      var timeoutId = setTimeout(function() { controller.abort(); }, 2200);
       var res = await fetch("https://radeevich-tma.vercel.app/api/bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
