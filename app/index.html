@@ -4813,13 +4813,37 @@
     }
   };
 
+  function linkifyBotText(rawHtml) {
+    if (!rawHtml) return "";
+    var s = String(rawHtml);
+    var placeholders = [];
+    s = s.replace(/<a\b[^>]*>.*?<\/a>/gis, function(match) {
+      placeholders.push(match);
+      return "___A_TAG_" + (placeholders.length - 1) + "___";
+    });
+
+    // 1. @radeevich_bot
+    s = s.replace(/(^|[^\w/@])@radeevich_bot\b/gi, "$1<a href=\"https://t.me/radeevich_bot\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">@radeevich_bot</a>");
+
+    // 2. @radeevich
+    s = s.replace(/(^|[^\w/@])@radeevich\b(?!_bot)/gi, "$1<a href=\"https://t.me/radeevich\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">@radeevich</a>");
+
+    // 3. radeevich.ru
+    s = s.replace(/(^|[^\w/.\-])(radeevich\.ru(\/[^\s<\"\x27\)]*)?)/gi, "$1<a href=\"https://$2\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">$2</a>");
+
+    for (var i = 0; i < placeholders.length; i++) {
+      s = s.replace("___A_TAG_" + i + "___", placeholders[i]);
+    }
+    return s;
+  }
+
   function appendMsg(role, html) {
     var body = document.getElementById("ai-messages-body");
     var typing = document.getElementById("ai-typing-indicator");
     if (!body) return;
     var div = document.createElement("div");
     div.className = (role === "user") ? "ai-msg ai-msg-user" : "ai-msg ai-msg-bot";
-    div.innerHTML = html;
+    div.innerHTML = (role === "bot") ? linkifyBotText(html) : html;
     if (typing && typing.parentNode === body) {
       body.insertBefore(div, typing);
     } else {
