@@ -3086,7 +3086,7 @@
       haptic('heavy');
       try {
         var u = window.Telegram?.WebApp?.initDataUnsafe?.user;
-        fetch('/api/bot', {
+        fetch('https://radeevich-tma.vercel.app/api/bot', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -5057,9 +5057,9 @@
     return "Отличный вопрос! Я зафиксировал вашу задачу. Чтобы рассчитать точную смету и архитектуру под ваш проект, напишите Юрию напрямую: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a> — он ответит письменно в течение 1–2 часов.";
   }
 
-  // --- FREE-FORM SUBMIT VIA SMART CLIENT-SIDE AI ENGINE ---
+  // --- FREE-FORM SUBMIT VIA GROQ LLM 120B WITH SMART ENGINE FALLBACK ---
   var isSending = false;
-  window.submitAiMessage = function(e) {
+  window.submitAiMessage = async function(e) {
     if (e && e.preventDefault) e.preventDefault();
     if (isSending) return;
     var input = document.getElementById("ai-text-input");
@@ -5076,14 +5076,41 @@
     appendMsg("user", userSafe);
     showTyping(true);
 
-    setTimeout(function() {
+    var isTma = document.body.classList.contains("mode-tma") || (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData);
+
+    try {
+      var controller = new AbortController();
+      var timeoutId = setTimeout(function() { controller.abort(); }, 5000);
+      var res = await fetch("https://radeevich-tma.vercel.app/api/bot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          action: "ai_chat",
+          message: message,
+          source: isTma ? "tma" : "website"
+        })
+      });
+      clearTimeout(timeoutId);
+      var data = await res.json();
       showTyping(false);
-      var replyHtml = getSmartAiReply(message);
-      appendMsg("bot", replyHtml);
+      if (data && data.ok && data.reply) {
+        var NL = String.fromCharCode(10);
+        var replyHtml = String(data.reply)
+          .split(NL + NL).join("<br><br>")
+          .split(NL).join("<br>");
+        appendMsg("bot", replyHtml);
+      } else {
+        appendMsg("bot", getSmartAiReply(message));
+      }
+    } catch(err) {
+      showTyping(false);
+      appendMsg("bot", getSmartAiReply(message));
+    } finally {
       isSending = false;
       if (sendBtn) sendBtn.disabled = false;
       if (input) input.focus();
-    }, 600);
+    }
   };
 })();
 
