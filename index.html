@@ -5751,6 +5751,15 @@
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
+    .ai-msg-bot a, .ai-chat-link {
+    color: #38bdf8 !important;
+    text-decoration: underline !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  .ai-msg-bot a:hover, .ai-chat-link:hover {
+    color: #7dd3fc !important;
+  }
   .ai-msg-bot {
     align-self: flex-start;
     background: rgba(22, 30, 49, 0.85);
@@ -6590,6 +6599,27 @@
       setTimeout(function() {
         var body = document.getElementById("ai-messages-body");
         if (body) body.scrollTop = body.scrollHeight;
+
+    // Telegram Mini App link interception for AI messages
+    var msgBodyEl = document.getElementById("ai-messages-body");
+    if (msgBodyEl && !msgBodyEl._hasLinkHandler) {
+      msgBodyEl._hasLinkHandler = true;
+      msgBodyEl.addEventListener("click", function(ev) {
+        var link = ev.target.closest("a");
+        if (!link) return;
+        var href = link.getAttribute("href");
+        if (!href) return;
+        if (href.indexOf("t.me/") !== -1 || href.indexOf("tg://") !== -1) {
+          if (ev.preventDefault) ev.preventDefault();
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+            window.Telegram.WebApp.openTelegramLink(href);
+          } else {
+            window.open(href, "_blank");
+          }
+        }
+      });
+    }
+
       }, 100);
     } else {
       modal.classList.remove("active");
@@ -6616,13 +6646,13 @@
     });
 
     // 1. @radeevich_bot
-    s = s.replace(/(^|[^\w/@])@radeevich_bot\b/gi, "$1<a href=\"https://t.me/radeevich_bot\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">@radeevich_bot</a>");
+    s = s.replace(/@radeevich_bot\b/gi, '<a href="https://t.me/radeevich_bot" target="_blank" class="ai-chat-link" style="color:#38bdf8 !important; font-weight:700 !important; text-decoration:underline !important; cursor:pointer !important;">@radeevich_bot</a>');
 
-    // 2. @radeevich
-    s = s.replace(/(^|[^\w/@])@radeevich\b(?!_bot)/gi, "$1<a href=\"https://t.me/radeevich\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">@radeevich</a>");
+    // 2. @radeevich (not followed by _bot)
+    s = s.replace(/@radeevich(?!_bot)\b/gi, '<a href="https://t.me/radeevich" target="_blank" class="ai-chat-link" style="color:#38bdf8 !important; font-weight:700 !important; text-decoration:underline !important; cursor:pointer !important;">@radeevich</a>');
 
-    // 3. radeevich.ru
-    s = s.replace(/(^|[^\w/.\-])(radeevich\.ru(\/[^\s<\"\x27\)]*)?)/gi, "$1<a href=\"https://$2\" target=\"_blank\" style=\"color:#38bdf8; font-weight:700; text-decoration:underline;\">$2</a>");
+    // 3. radeevich.ru (not inside url)
+    s = s.replace(/(^|[^\w/.\-])(radeevich\.ru(\/[^\s<\"\x27\)]*)?)/gi, '$1<a href="https://$2" target="_blank" class="ai-chat-link" style="color:#38bdf8 !important; font-weight:700 !important; text-decoration:underline !important; cursor:pointer !important;">$2</a>');
 
     for (var i = 0; i < placeholders.length; i++) {
       s = s.replace("___A_TAG_" + i + "___", placeholders[i]);
