@@ -5070,45 +5070,88 @@
 
   // --- SMART CLIENT-SIDE AI ENGINE ---
   function getSmartAiReply(message) {
-    var m = (message || "").toLowerCase().trim();
+    var raw = (message || "").trim();
+    var m = raw.toLowerCase();
 
+    // 1. Проверка на случайный набор символов / бессмыслицу (Keyboard mash / Gibberish)
+    var letters = m.replace(/[^a-zа-яё]/gi, "");
+    var isGibberish = false;
+    if (letters.length < 2 && !/^[0-9]+$/.test(m)) {
+      isGibberish = true;
+    } else if (letters.length >= 4) {
+      var vowelsCount = (letters.match(/[aeiouаеёиоуыэюя]/gi) || []).length;
+      var ratio = vowelsCount / letters.length;
+      if (ratio < 0.15 || ratio > 0.85) isGibberish = true;
+      if (/(.)\1{3,}/.test(letters)) isGibberish = true;
+      if (/[^aeiouаеёиоуыэюя\s]{5,}/i.test(letters)) isGibberish = true;
+    }
+
+    if (isGibberish) {
+      return "Похоже, это случайный набор символов. 🙂<br><br>Напишите суть вашей задачи (например: <i>«нужен Mini App магазин»</i>, <i>«сколько стоит бот»</i> или <i>«какие сроки»</i>), либо задайте вопрос напрямую Юрию: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a>.";
+    }
+
+    // 2. Статус работы / Живой ли
     if (m.indexOf("не работа") !== -1 || m.indexOf("работаешь") !== -1 || m.indexOf("ты тут") !== -1 || m.indexOf("живой") !== -1 || m.indexOf("ты робот") !== -1 || m.indexOf("ты бот") !== -1 || m.indexOf("сломал") !== -1 || m.indexOf("завис") !== -1 || m.indexOf("ответь") !== -1 || m.indexOf("ау") !== -1) {
       return "<b>Работаю в штатном режиме 24/7! ⚡</b><br><br>Я интеллектуальный ассистент Юрия Радеевича. Могу рассчитать предварительную смету вашего проекта, сориентировать по срокам и стеку или рассказать о реализованных кейсах.<br><br>Напишите вашу задачу (например: <i>«нужен Mini App для ресторана»</i> или <i>«сколько стоит бот с оплатой»</i>) — и я сразу подскажу детали.";
     }
 
+    // 3. Приветствие и знакомство
     if (m.indexOf("привет") !== -1 || m.indexOf("здравствуй") !== -1 || m.indexOf("добрый") !== -1 || m.indexOf("салам") !== -1 || m.indexOf("хай") !== -1 || m.indexOf("hello") !== -1 || m.indexOf("чем занима") !== -1 || m.indexOf("кто ты") !== -1 || m.indexOf("что делаешь") !== -1 || m.indexOf("что умеешь") !== -1 || m.indexOf("о себе") !== -1 || m.indexOf("расскажи") !== -1) {
       return "<b>Здравствуйте! Рад знакомству. 👋</b><br><br>Юрий Радеевич — инженер цифровых продуктов и Telegram-разработчик. Специализируется на создании коммерческих <b>Telegram Mini Apps</b>, умных <b>AI-ассистентов с RAG</b> и B2B-сервисов на Python/FastAPI.<br><br><b>Главный принцип:</b> 0 ₽ абонентской платы конструкторам, чистый код без костылей и 100% передача прав в ваш GitHub.<br><br>Чем могу помочь: рассчитать смету, показать кейсы или разобрать вашу задачу?";
     }
 
+    // 4. Цены и стоимость
     if (m.indexOf("скольк") !== -1 || m.indexOf("цена") !== -1 || m.indexOf("цены") !== -1 || m.indexOf("стоим") !== -1 || m.indexOf("прайс") !== -1 || m.indexOf("бюджет") !== -1 || m.indexOf("тариф") !== -1 || m.indexOf("дорого") !== -1 || m.indexOf("дешев") !== -1 || m.indexOf("оплат") !== -1 || m.indexOf("расценк") !== -1) {
-      return "💰 <b>Базовые вилки цен на разработку:</b><br><br>• <b>Экспресс-аудит и ТЗ:</b> 9 900 ₽ (срок 24ч, 100% зачёт в разработку)<br>• <b>Telegram Mini App с оплатой СБП в 1 клик:</b> от 59 900 ₽ (3–5 дней)<br>• <b>Автономный AI-ассистент / RAG-система:</b> от 65 000 ₽ (1–2 недели)<br>• <b>Сложный B2B-кабинет / панель оператора:</b> от 99 000 ₽ (1–2 недели)<br><br>💡 Вы платите только за прямую аренду VPS (~500–900 ₽/мес). Никаких ежемесячных оплат за платформу. Для точной сметы напишите Юрию: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a>.";
+      return "💰 <b>Базовые вилки цен на разработку:</b><br><br>• <b>Экспресс-аудит и ТЗ:</b> 9 900 ₽ (срок 24ч, 100% зачёт в разработку)<br>• <b>Telegram Mini App с оплатой СБП в 1 клик:</b> от 59 900 ₽ (3–5 дней)<br>• <b>Автономный AI-ассистент / RAG-система:</b> от 65 000 ₽ (1–2 недели)<br>• <b>Сложный B2B-кабинет / панель оператора:</b> от 99 000 ₽ (1–2 недели)<br><br>💡 Вы платите только за прямую аренду VPS (~500–900 ₽/мес). Никаких ежемесячных оплат за платформу. Для точной сметы напишите Юрию: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a>.";
     }
 
+    // 5. Сайты и лендинги
+    if (m.indexOf("сайт") !== -1 || m.indexOf("лендинг") !== -1 || m.indexOf("web") !== -1 || m.indexOf("витрин") !== -1 || m.indexOf("магазин") !== -1) {
+      return "🌐 <b>Разработка сайтов и Telegram-витрин:</b><br><br>Классический сайт часто уступает Telegram Mini App, где конверсия выше в 2–3 раза благодаря бесшовной авторизации и оплате СБП в 1 клик.<br><br>Но если нужен именно быстрый веб-сервис или лендинг — собираю на чистом стеке (React + Vite + FastAPI) с оценкой 100/100 в Google Lighthouse и без привязки к Tilda.<br><br>Обсудить задачу можно напрямую в Telegram: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a>.";
+    }
+
+    // 6. Боты
+    if (m.indexOf("бот") !== -1 || m.indexOf("bot") !== -1 || m.indexOf("чат-бот") !== -1 || m.indexOf("чатбот") !== -1) {
+      return "🤖 <b>Разработка Telegram-ботов:</b><br><br>Специализируюсь на ботах со сложной логикой на Python (Aiogram 3):<br>• Боты продаж с приёмом платежей (ЮKassa, Robokassa, СБП, CryptoPay)<br>• Умные AI-ассистенты с базой знаний (RAG) на базе Llama 3 / GPT-4<br>• Боты-парсеры, лидогенераторы и автоворонки.<br><br>Хотите рассчитать бота под ваш проект? Напишите Юрию: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a>.";
+    }
+
+    // 7. Сроки
     if (m.indexOf("срок") !== -1 || m.indexOf("быстро") !== -1 || m.indexOf("когда") !== -1 || m.indexOf("долго") !== -1 || m.indexOf("дней") !== -1 || m.indexOf("недел") !== -1 || m.indexOf("времени") !== -1 || m.indexOf("дедлайн") !== -1) {
       return "⚡ <b>Сроки реализации проектов:</b><br><br>• <b>Экспресс-прототип / MVP:</b> от 48 до 72 часов<br>• <b>Коммерческий Telegram Mini App:</b> 3–5 рабочих дней<br>• <b>Кастомные B2B-системы и интеграции:</b> 1–2 недели<br><br>Работаем спринтами: первый кликабельный рабочий стенд вы тестируете уже через 3 дня после старта.";
     }
 
+    // 8. Стек
     if (m.indexOf("стек") !== -1 || m.indexOf("stack") !== -1 || m.indexOf("python") !== -1 || m.indexOf("fastapi") !== -1 || m.indexOf("react") !== -1 || m.indexOf("aiogram") !== -1 || m.indexOf("технолог") !== -1 || m.indexOf("баз") !== -1 || m.indexOf("docker") !== -1 || m.indexOf("postgres") !== -1 || m.indexOf("на чем") !== -1) {
       return "🛠 <b>Технологический стек Юрия:</b><br><br>• <b>Backend:</b> Python 3.12 (FastAPI, Asyncio, Pydantic, SQLAlchemy), aiogram 3.x<br>• <b>Frontend:</b> React, Tailwind CSS, Vite, Telegram WebApp SDK<br>• <b>Базы данных и кэш:</b> PostgreSQL (с pgvector для семантического поиска), Redis<br>• <b>Инфраструктура:</b> Docker Compose, Nginx, Linux (Ubuntu)<br>• <b>Стандарты:</b> автотесты pytest, строгая типизация, Zero Data Loss.";
     }
 
+    // 9. Кейсы
     if (m.indexOf("кейс") !== -1 || m.indexOf("портфолио") !== -1 || m.indexOf("пример") !== -1 || m.indexOf("работ") !== -1 || m.indexOf("fresh balance") !== -1 || m.indexOf("zaum") !== -1 || m.indexOf("hedo") !== -1 || m.indexOf("food") !== -1 || m.indexOf("покажи") !== -1) {
       return "🏆 <b>Ключевые боевые кейсы в продакшене:</b><br><br>1. <b>FRESH BALANCE</b> — FoodTech Mini App с расчетом КБЖУ и СБП (конверсия 11.4%).<br>2. <b>ZAUM Hub</b> — аналитический B2B-дашборд блогеров (экономит 40ч рутины команды в неделю).<br>3. <b>admin24-7.com</b> — умный AI-консультант первой линии поддержки (-65% обращений).<br>4. <b>Hedo Gastrobar</b> — интерактивная витрина меню и заказ в 1 клик.<br><br>Вы можете прямо сейчас протестировать их на вкладке <b>«Кейсы»</b> в верхнем меню сайта!";
     }
 
+    // 10. Mini App
     if (m.indexOf("mini app") !== -1 || m.indexOf("тма") !== -1 || m.indexOf("мини апп") !== -1 || m.indexOf("веб апп") !== -1 || m.indexOf("webapp") !== -1) {
       return "📱 <b>Что такое Telegram Mini App (TMA):</b><br><br>Это полноценное веб-приложение (как мобильный банк или сервис доставки), которое открывается прямо внутри Telegram в 1 клик без установки из App Store или Google Play.<br><br><b>Преимущества для бизнеса:</b><br>• Оплата по СБП / картой прямо внутри Telegram<br>• Конверсия в 3–5 раз выше, чем у классических сайтов и кнопочных ботов<br>• Прямой доступ к Telegram ID пользователя без нудных регистраций.";
     }
 
+    // 11. Аудит
     if (m.indexOf("аудит") !== -1 || m.indexOf("заказ") !== -1 || m.indexOf("купить") !== -1 || m.indexOf("как начать") !== -1 || m.indexOf("консультац") !== -1 || m.indexOf("созвон") !== -1 || m.indexOf("тз") !== -1) {
-      return "🛡️ <b>Как мы начинаем работу:</b><br><br>Рекомендуемый первый шаг — <b>Экспресс-аудит за 9 900 ₽</b>:<br>1. За 24 часа Юрий готовит детальную карту архитектуры и ТЗ под вашу задачу.<br>2. Показывает 3 точки потери клиентов и фиксирует точную смету.<br>3. <b>100% зачёт в разработку:</b> при старте проекта вся стоимость аудита вычитается из финального счёта.<br><br>Заказать аудит можно напрямую у Юрия: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a>.";
+      return "🛡️ <b>Как мы начинаем работу:</b><br><br>Рекомендуемый первый шаг — <b>Экспресс-аудит за 9 900 ₽</b>:<br>1. За 24 часа Юрий готовит детальную карту архитектуры и ТЗ под вашу задачу.<br>2. Показывает 3 точки потери клиентов и фиксирует точную смету.<br>3. <b>100% зачёт в разработку:</b> при старте проекта вся стоимость аудита вычитается из финального счёта.<br><br>Заказать аудит можно напрямую у Юрия: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a>.";
     }
 
+    // 12. Гарантии
     if (m.indexOf("гарант") !== -1 || m.indexOf("пропад") !== -1 || m.indexOf("обман") !== -1 || m.indexOf("договор") !== -1 || m.indexOf("если не сработает") !== -1 || m.indexOf("исчезн") !== -1) {
       return "🔒 <b>Надёжность и гарантии:</b><br><br>• Работа по договору (самозанятость / ИП с чеками и актами).<br>• Код пушится в ваш личный GitHub с первого спринта.<br>• 100% владение: база данных и сервер принадлежат вам, вы не зависите от разработчика.<br>• 30 дней бесплатной гарантийной поддержки после релиза.";
     }
 
-    return "Отличный вопрос! Я зафиксировал вашу задачу. Чтобы рассчитать точную смету и архитектуру под ваш проект, напишите Юрию напрямую: <a href='https://t.me/radeevich' target='_blank' style='color:#38bdf8; font-weight:700;'>@radeevich</a> — он ответит письменно в течение 1–2 часов.";
+    // 13. Контакты
+    if (m.indexOf("контакт") !== -1 || m.indexOf("связ") !== -1 || m.indexOf("написать") !== -1 || m.indexOf("телефон") !== -1 || m.indexOf("телеграм") !== -1 || m.indexOf("telegram") !== -1) {
+      return "📬 <b>Контакты для прямой связи с Юрием:</b><br><br>• <b>Telegram:</b> <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a> (отвечает лично в течение 1–2 часов)<br>• <b>Telegram-бот:</b> <a href='https://t.me/radeevich_bot' target='_blank' class='ai-chat-link'>@radeevich_bot</a><br>• <b>Сайт:</b> <a href='https://radeevich.ru' target='_blank' class='ai-chat-link'>radeevich.ru</a>";
+    }
+
+    // Фолбэк по умолчанию
+    return "Я зафиксировал ваш вопрос. Чтобы рассчитать точную смету и архитектуру под вашу задачу, напишите Юрию напрямую в Telegram: <a href='https://t.me/radeevich' target='_blank' class='ai-chat-link'>@radeevich</a> — он на связи и ответит письменно в течение 1–2 часов.";
   }
 
   // --- FREE-FORM SUBMIT VIA GROQ LLM 120B WITH SMART ENGINE FALLBACK ---
@@ -5134,7 +5177,7 @@
 
     try {
       var controller = new AbortController();
-      var timeoutId = setTimeout(function() { controller.abort(); }, 2200);
+      var timeoutId = setTimeout(function() { controller.abort(); }, 4500);
       var res = await fetch("https://radeevich-tma.vercel.app/api/bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
