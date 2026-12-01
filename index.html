@@ -5065,8 +5065,10 @@
           }
         } else if (cleanId === 'calculator') {
           const calcBox = document.getElementById('interactiveCalc') || el;
-          calcBox.classList.add('section-active-pulse');
-          setTimeout(() => calcBox.classList.remove('section-active-pulse'), 2000);
+          if (calcBox && calcBox.classList) {
+            calcBox.classList.add('section-active-pulse');
+            setTimeout(() => calcBox.classList.remove('section-active-pulse'), 2000);
+          }
         }
       }, 70);
     }
@@ -5297,11 +5299,16 @@
         if (btn) btn.innerText = '✓ Заявка отправлена!';
       } catch (err) {
         console.error('Error submitting form:', err);
-        // Fallback to Telegram direct
-        window.open("https://t.me/radeevich?text=" + encodeURIComponent("Здравствуйте, Юрий! Заявка с сайта:\nИмя: " + name + "\nКонтакт: " + contact + "\nЗадача: " + task + "\nСмета: " + budget), "_blank");
+        // Fallback to Telegram direct with TMA compatibility
+        var tgUrl = "https://t.me/radeevich?text=" + encodeURIComponent("Здравствуйте, Юрий! Заявка с сайта:\nИмя: " + name + "\nКонтакт: " + contact + "\nЗадача: " + task + "\nСмета: " + budget);
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+          window.Telegram.WebApp.openTelegramLink(tgUrl);
+        } else {
+          window.open(tgUrl, "_blank");
+        }
         if (btn) {
           btn.disabled = false;
-          btn.innerText = 'Отправить заявку разработчику ↗';
+          btn.innerText = 'Отправить в Telegram ↗';
         }
       }
     }
