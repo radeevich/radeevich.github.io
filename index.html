@@ -4951,9 +4951,9 @@
 </div>
 <div class="footer-col">
 <h4>Юридическая информация</h4>
-<a href="/legal/privacy">Политика ПДн (152-ФЗ)</a>
-<a href="/legal/offer">Публичная оферта</a>
-<a href="/legal/contract">Регламент B2B и договор</a>
+<a href="javascript:void(0)" onclick="openPolicyModal()">Политика ПДн (152-ФЗ)</a>
+<a href="javascript:void(0)" onclick="openPolicyModal()">Публичная оферта</a>
+<a href="/radeevich_solutions_profile.pdf" target="_blank">Регламент B2B и презентация (PDF)</a>
 <a href="javascript:void(0)" onclick="openPolicyModal()">Согласие на обработку данных</a>
 <p style="font-size:12px; color:#94a3b8; margin-top:8px; line-height:1.4;">Работа по официальному договору РФ с ИП и ООО. Безналичный расчёт, акты УПД (Диадок/СБИС).</p>
 </div>
@@ -5293,8 +5293,8 @@
 
       try {
         var cLead = new AbortController();
-        var tLead = setTimeout(function() { cLead.abort(); }, 2500);
-        await fetch('https://radeevich-tma.vercel.app/api/bot', {
+        var tLead = setTimeout(function() { cLead.abort(); }, 3500);
+        var resp = await fetch('https://radeevich-tma.vercel.app/api/bot', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: cLead.signal,
@@ -5309,6 +5309,11 @@
         });
         clearTimeout(tLead);
 
+        if (!resp || !resp.ok) {
+          throw new Error('HTTP status: ' + (resp ? resp.status : 'offline'));
+        }
+
+        if (typeof ym === 'function') { ym(114834817, 'reachGoal', 'lead_form_submitted'); }
         if (success) success.style.display = 'block';
         if (btn) btn.innerText = '✓ Заявка отправлена!';
       } catch (err) {
@@ -7162,7 +7167,7 @@ function handleTransformUrl() {
     btn.innerHTML = '<span>⏳ Синтез Mini App из ' + host + '...</span>';
   }
 
-  fetch('/api/transform', {
+  fetch('https://radeevich-tma.vercel.app/api/transform', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url: url })
@@ -7170,13 +7175,35 @@ function handleTransformUrl() {
   .then(function(res) { return res.json(); })
   .then(function(data) {
     if (btn) { btn.disabled = false; btn.innerHTML = origText; }
-    if (data.ok && data.app) {
-      renderTfCatalog(data.app);
-    } else {
-      loadTransformPreset('food');
+    if (data && data.ok) {
+      var appData = null;
+      if (data.data) {
+        var d = data.data;
+        appData = {
+          logo: (d.brand_name || 'M').charAt(0).toUpperCase(),
+          title: d.brand_name || 'Ваш Mini App',
+          tag: d.brand_tagline || d.niche || 'Сгенерировано AI',
+          items: (d.items || []).map(function(it) {
+            return {
+              name: it.title || it.name || 'Товар',
+              sub: it.desc || it.sub || '',
+              price: typeof it.price === 'number' ? it.price + ' ₽' : (it.price || '990 ₽'),
+              isHit: !!(it.badge === 'Хит' || it.isHit)
+            };
+          })
+        };
+      } else if (data.app) {
+        appData = data.app;
+      }
+      if (appData && appData.items && appData.items.length) {
+        renderTfCatalog(appData);
+        return;
+      }
     }
+    loadTransformPreset('food');
   })
   .catch(function(err) {
+    console.warn('Transform fallback:', err);
     if (btn) { btn.disabled = false; btn.innerHTML = origText; }
     loadTransformPreset('food');
   });
