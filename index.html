@@ -2,6 +2,20 @@
 
 <html lang="ru">
 <head>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114834817', 'ym');
+
+    ym(114834817, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114834817" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Юрий Радеевич · Telegram Mini Apps, AI-ассистенты &amp; Автономные системы продаж</title>
@@ -7528,5 +7542,28 @@ if (typeof renderTfCatalog === 'function' && typeof tfPresets !== 'undefined') {
 }
 </script>
 <!-- ==================== AI ASSISTANT WIDGET END ==================== -->
+
+<script>
+// Автоматический трекинг целевых действий в Яндекс.Метрику (счётчик 114834817)
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest('a');
+    if (a && a.href) {
+      if (a.href.indexOf('t.me/radeevich_bot') !== -1) {
+        if (typeof ym === 'function') { ym(114834817, 'reachGoal', 'click_telegram_bot'); }
+      } else if (a.href.indexOf('t.me/radeevich') !== -1) {
+        if (typeof ym === 'function') { ym(114834817, 'reachGoal', 'click_telegram_contact'); }
+      }
+    }
+    var btn = e.target.closest('button');
+    if (btn) {
+      if (btn.id === 'submitFormBtn' || (btn.innerText && btn.innerText.indexOf('Заказать') !== -1)) {
+        if (typeof ym === 'function') { ym(114834817, 'reachGoal', 'click_order_button'); }
+      }
+    }
+  });
+});
+</script>
+
 </body>
 </html>
