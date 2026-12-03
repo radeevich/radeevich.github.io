@@ -2587,7 +2587,7 @@
       <div style="font-size:13px; font-weight:800; color:var(--primary);">Мгновенно (0 ms)</div>
     </div>
   </div>
-  <a href="/widget_demo.html" class="case-btn-open" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; padding:10px; background:linear-gradient(135deg, #0284c7, #38bdf8); color:#06080e; font-weight:700; border-radius:8px; text-decoration:none; font-size:12px;">
+  <a href="https://radeevich.ru/widget_demo.html" onclick="openWeb('https://radeevich.ru/widget_demo.html', event)" class="case-btn-open" target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; padding:10px; background:linear-gradient(135deg, #0284c7, #38bdf8); color:#06080e; font-weight:700; border-radius:8px; text-decoration:none; font-size:12px;">
     ⚡ Открыть интерактивный виджет ↗
   </a>
 </div>
@@ -2828,8 +2828,8 @@
 <span>CRM (amoCRM / МойСклад)</span>
 <span class="calc-tma-price">+15 000 ₽</span>
 </button>
-<button class="calc-tma-btn" onclick="toggleTmaInteg(15000, 'Виджет Bot API 10.4', this)">
-<span>Виджет Bot API 10.4</span>
+<button class="calc-tma-btn" onclick="toggleTmaInteg(15000, 'Виджет в сообщениях (Bot API 10.4)', this)">
+<span>Виджет в сообщениях (10.4)</span>
 <span class="calc-tma-price">+15 000 ₽</span>
 </button>
 <button class="calc-tma-btn" onclick="toggleTmaInteg(25000, 'База знаний RAG', this)">
@@ -3133,7 +3133,7 @@
       haptic('heavy');
       try {
         var u = window.Telegram?.WebApp?.initDataUnsafe?.user;
-        fetch('https://radeevich-tma.vercel.app/api/bot', {
+        fetch('https://verceltma.vercel.app/api/bot', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -5235,7 +5235,7 @@
     try {
       var controller = new AbortController();
       var timeoutId = setTimeout(function() { controller.abort(); }, 4500);
-      var res = await fetch("https://radeevich-tma.vercel.app/api/bot", {
+      var res = await fetch("https://verceltma.vercel.app/api/bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,

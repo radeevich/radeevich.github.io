@@ -4720,8 +4720,8 @@
 <span>Интеграция CRM (amoCRM / МойСклад)</span>
 <span class="opt-price">+15 000 ₽</span>
 </button>
-<button class="opt-btn" onclick="toggleInteg(15000, 'Виджет Bot API 10.4', this)">
-<span>Интерактивный виджет (Bot API 10.4)</span>
+<button class="opt-btn" onclick="toggleInteg(15000, 'Виджет в сообщениях (Bot API 10.4)', this)">
+<span>Интерактивный виджет в чате (Bot API 10.4)</span>
 <span class="opt-price">+15 000 ₽</span>
 </button>
 <button class="opt-btn" onclick="toggleInteg(25000, 'База знаний RAG', this)">
@@ -5339,7 +5339,7 @@
       try {
         var cLead = new AbortController();
         var tLead = setTimeout(function() { cLead.abort(); }, 3500);
-        var resp = await fetch('https://radeevich-tma.vercel.app/api/bot', {
+        var resp = await fetch('https://verceltma.vercel.app/api/bot', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           signal: cLead.signal,
@@ -7045,7 +7045,7 @@
     try {
       var controller = new AbortController();
       var timeoutId = setTimeout(function() { controller.abort(); }, 4500);
-      var res = await fetch("https://radeevich-tma.vercel.app/api/bot", {
+      var res = await fetch("https://verceltma.vercel.app/api/bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: controller.signal,
@@ -7215,7 +7215,7 @@ function handleTransformUrl() {
     btn.innerHTML = '<span>⏳ Синтез Mini App из ' + host + '...</span>';
   }
 
-  fetch('https://radeevich-tma.vercel.app/api/transform', {
+  fetch('https://verceltma.vercel.app/api/transform', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url: url })
