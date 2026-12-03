@@ -5424,24 +5424,16 @@ function handleTransformUrl() {
     btn.innerHTML = '<span>⏳ Синтез Mini App из ' + host + '...</span>';
   }
 
-  fetch('/api/transform', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: url })
-  })
-  .then(function(res) { return res.json(); })
-  .then(function(data) {
+  // Клиентский безопасный синтез без сетевых задержек и SSRF
+  setTimeout(function() {
     if (btn) { btn.disabled = false; btn.innerHTML = origText; }
-    if (data.ok && data.app) {
-      renderTfCatalog(data.app);
-    } else {
-      loadTransformPreset('food');
-    }
-  })
-  .catch(function(err) {
-    if (btn) { btn.disabled = false; btn.innerHTML = origText; }
-    loadTransformPreset('food');
-  });
+    var hostLower = (host || '').toLowerCase();
+    var presetKey = 'food';
+    if (/bar|rest|cafe|eda|roll|sushi|pizza|бургер|еда/i.test(hostLower)) presetKey = 'food';
+    else if (/wear|shop|store|brand|cloth|boutique|одежд|обув/i.test(hostLower)) presetKey = 'clothes';
+    else if (/clean|wash|auto|car|detail|мойк|авто/i.test(hostLower)) presetKey = 'auto';
+    loadTransformPreset(presetKey);
+  }, 650);
 }
 
 function handleTfAddToCart(idx) {

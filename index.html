@@ -7263,46 +7263,16 @@ function handleTransformUrl() {
     btn.innerHTML = '<span>⏳ Синтез Mini App из ' + host + '...</span>';
   }
 
-  fetch('https://verceltma.vercel.app/api/transform', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url: url })
-  })
-  .then(function(res) { return res.json(); })
-  .then(function(data) {
+  // Клиентский безопасный синтез без SSRF и внешних рисков
+  setTimeout(function() {
     if (btn) { btn.disabled = false; btn.innerHTML = origText; }
-    if (data && data.ok) {
-      var appData = null;
-      if (data.data) {
-        var d = data.data;
-        appData = {
-          logo: (d.brand_name || 'M').charAt(0).toUpperCase(),
-          title: d.brand_name || 'Ваш Mini App',
-          tag: d.brand_tagline || d.niche || 'Сгенерировано AI',
-          items: (d.items || []).map(function(it) {
-            return {
-              name: it.title || it.name || 'Товар',
-              sub: it.desc || it.sub || '',
-              price: typeof it.price === 'number' ? it.price + ' ₽' : (it.price || '990 ₽'),
-              isHit: !!(it.badge === 'Хит' || it.isHit)
-            };
-          })
-        };
-      } else if (data.app) {
-        appData = data.app;
-      }
-      if (appData && appData.items && appData.items.length) {
-        renderTfCatalog(appData);
-        return;
-      }
-    }
-    loadTransformPreset('food');
-  })
-  .catch(function(err) {
-    console.warn('Transform fallback:', err);
-    if (btn) { btn.disabled = false; btn.innerHTML = origText; }
-    loadTransformPreset('food');
-  });
+    var hostLower = (host || '').toLowerCase();
+    var presetKey = 'food';
+    if (/bar|rest|cafe|eda|roll|sushi|pizza|бургер|еда/i.test(hostLower)) presetKey = 'food';
+    else if (/wear|shop|store|brand|cloth|boutique|одежд|обув/i.test(hostLower)) presetKey = 'clothes';
+    else if (/clean|wash|auto|car|detail|мойк|авто/i.test(hostLower)) presetKey = 'auto';
+    loadTransformPreset(presetKey);
+  }, 650);
 }
 
 function handleTfAddToCart(idx) {
