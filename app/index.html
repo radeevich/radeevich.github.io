@@ -5253,7 +5253,7 @@
 
     try {
       var controller = new AbortController();
-      var timeoutId = setTimeout(function() { controller.abort(); }, 4500);
+      var timeoutId = setTimeout(function() { controller.abort(); }, 8000);
       var res = await fetch("https://verceltma.vercel.app/api/bot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
