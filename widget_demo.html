@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Telegram Bot API 10.4 Native Widget · Yuri Radeevich</title>
+<style>
+  :root {
+    --bg: #18222d;
+    --card: #213040;
+    --accent: #38bdf8;
+    --accent-grad: linear-gradient(135deg, #0284c7, #38bdf8);
+    --green: #4ade80;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow-x: hidden;
+  }
+  .widget-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  .widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .widget-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .widget-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+  }
+  .widget-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .widget-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Segmented Control */
+  .seg-control {
+    display: flex;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 3px;
+    border-radius: 10px;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  .seg-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: var(--accent-grad);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+  }
+
+  /* Options list */
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .opt-row:active {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .opt-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .opt-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .opt-price {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .toggle {
+    width: 36px;
+    height: 20px;
+    background: #334155;
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle.on {
+    background: var(--green);
+  }
+  .toggle.on::after {
+    transform: translateX(16px);
+  }
+
+  /* Result Box */
+  .result-box {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .res-meta {
+    display: flex;
+    flex-direction: column;
+  }
+  .res-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .res-term {
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .res-sum {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--green);
+    font-family: monospace;
+  }
+
+  /* Action button */
+  .action-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--accent-grad);
+    border: none;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    transition: transform 0.1s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .action-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  .tech-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 9px;
+    color: #64748b;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="widget-box">
+  <div class="widget-header">
+    <div>
+      <div class="widget-title">Расчёт стоимости решения</div>
+      <div class="widget-subtitle">Инженер Юрий Радеевич · @radeevich</div>
+    </div>
+    <div class="widget-badge">
+      <span class="widget-pulse"></span>
+      Bot API 10.4
+    </div>
+  </div>
+
+  <!-- Segmented Control for Core Type -->
+  <div class="seg-control">
+    <button class="seg-btn" onclick="selectType(29900, 'Чат-бот', '2 дня', this)">Чат-бот</button>
+    <button class="seg-btn active" onclick="selectType(59900, 'Mini App', '3-5 дней', this)">Mini App</button>
+    <button class="seg-btn" onclick="selectType(99000, 'TMA + AI', '5 дней', this)">TMA + AI</button>
+  </div>
+
+  <!-- Addon Toggles -->
+  <div class="opt-row" onclick="toggleOption('sbp', 10000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Оплата СБП в 1 клик</span>
+      <span class="opt-price">Приём платежей ЮKassa / Т-Банк</span>
+    </div>
+    <div class="toggle on" id="toggle-sbp"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('crm', 15000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Интеграция CRM / МойСклад</span>
+      <span class="opt-price">Мгновенная выгрузка заказов и лидов</span>
+    </div>
+    <div class="toggle" id="toggle-crm"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('widget', 12000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Виджет в сообщениях (Bot API 10.4)</span>
+      <span class="opt-price">Интерактив внутри чата без перехода</span>
+    </div>
+    <div class="toggle on" id="toggle-widget"></div>
+  </div>
+
+  <!-- Result box -->
+  <div class="result-box">
+    <div class="res-meta">
+      <span class="res-label" id="res-type-label">Mini App + Опции</span>
+      <span class="res-term" id="res-term-label">⏱️ Срок: 3–5 дней</span>
+    </div>
+    <div class="res-sum" id="res-sum-label">81 900 ₽</div>
+  </div>
+
+  <button class="action-btn" onclick="sendWidgetResult()">
+    <span>⚡ Зафиксировать смету в Telegram</span>
+  </button>
+
+  <div class="tech-footer">
+    <span>QuickJS Sandbox · 3.4 KB</span>
+    <span>0 ms Webview Latency</span>
+  </div>
+</div>
+
+<script>
+  let basePrice = 59900;
+  let baseType = 'Mini App';
+  let baseTerm = '3–5 дней';
+
+  const addons = {
+    sbp: { active: true, price: 10000 },
+    crm: { active: false, price: 15000 },
+    widget: { active: true, price: 12000 }
+  };
+
+  function selectType(price, name, term, btn) {
+    basePrice = price;
+    baseType = name;
+    baseTerm = term;
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calculate();
+  }
+
+  function toggleOption(key, price, row) {
+    addons[key].active = !addons[key].active;
+    const toggleEl = document.getElementById('toggle-' + key);
+    if (addons[key].active) {
+      toggleEl.classList.add('on');
+    } else {
+      toggleEl.classList.remove('on');
+    }
+    calculate();
+  }
+
+  function calculate() {
+    let total = basePrice;
+    for (let k in addons) {
+      if (addons[k].active) total += addons[k].price;
+    }
+
+    const sumFormatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    document.getElementById('res-sum-label').innerText = sumFormatted;
+    document.getElementById('res-type-label').innerText = baseType + (total > basePrice ? ' + Опции' : '');
+    document.getElementById('res-term-label').innerText = '⏱️ Срок: ' + baseTerm;
+
+    // Telegram Bot API 10.4 Widget Data Synchronization
+    try {
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent('widget_data_change', JSON.stringify({
+          total: total,
+          type: baseType,
+          addons: addons
+        }));
+      }
+    } catch(e) {}
+  }
+
+  function sendWidgetResult() {
+    const total = document.getElementById('res-sum-label').innerText;
+    const payload = {
+      action: "order_calc",
+      type: baseType,
+      total: total,
+      addons: Object.keys(addons).filter(k => addons[k].active)
+    };
+
+    // 1. If running inside Telegram Bot API 10.4 Widget Query
+    try {
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent('widget_query', JSON.stringify(payload));
+        return;
+      }
+    } catch(e) {}
+
+    // 2. If running inside standard Telegram WebApp
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.sendData) {
+        window.Telegram.WebApp.sendData(JSON.stringify(payload));
+        return;
+      }
+    } catch(e) {}
+
+    // 3. Fallback: Open direct link to Yuri's bot
+    const text = encodeURIComponent("Здравствуйте, Юрий! Рассчитал в интерактивном виджете проект: " + baseType + " на сумму " + total + ". Готов обсудить аудит и ТЗ.");
+    window.open("https://t.me/radeevich?text=" + text, "_blank");
+  }
+
+  calculate();
+</script>
+
+</body>
+</html>
