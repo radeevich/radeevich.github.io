@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Telegram Bot API 10.4 Native Widget · Yuri Radeevich</title>
+<title>Калькулятор сметы · Юрий Радеевич · Telegram Bot API 10.4</title>
 <style>
   :root {
     --bg: #18222d;
@@ -74,32 +74,51 @@
     color: var(--muted);
   }
 
-  /* Segmented Control */
-  .seg-control {
-    display: flex;
-    background: rgba(0, 0, 0, 0.25);
-    padding: 3px;
-    border-radius: 10px;
-    gap: 4px;
-    margin-bottom: 12px;
+  .step-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    margin: 8px 0 6px;
   }
-  .seg-btn {
-    flex: 1;
-    background: transparent;
-    border: none;
+
+  /* Core Tier Grid */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tier-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
     color: var(--muted);
     font-size: 11px;
     font-weight: 600;
-    padding: 6px 4px;
-    border-radius: 7px;
+    padding: 8px 6px;
+    border-radius: 9px;
     cursor: pointer;
     transition: all 0.2s ease;
-    text-align: center;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
-  .seg-btn.active {
-    background: var(--accent-grad);
+  .tier-btn.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--accent);
     color: #fff;
-    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+  .tier-btn-name {
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+  .tier-btn-price {
+    font-size: 10px;
+    color: var(--green);
+    font-family: monospace;
   }
 
   /* Options list */
@@ -110,8 +129,8 @@
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 8px 10px;
-    margin-bottom: 6px;
+    padding: 7px 10px;
+    margin-bottom: 5px;
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -123,7 +142,7 @@
     flex-direction: column;
   }
   .opt-name {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
     color: #f1f5f9;
   }
@@ -132,8 +151,8 @@
     color: var(--muted);
   }
   .toggle {
-    width: 36px;
-    height: 20px;
+    width: 34px;
+    height: 18px;
     background: #334155;
     border-radius: 999px;
     position: relative;
@@ -145,8 +164,8 @@
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
     background: #fff;
     border-radius: 50%;
     transition: transform 0.2s;
@@ -160,8 +179,8 @@
 
   /* Result Box */
   .result-box {
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
     border-radius: 10px;
     padding: 10px 12px;
     margin-top: 10px;
@@ -185,10 +204,23 @@
     font-weight: 600;
   }
   .res-sum {
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 800;
     color: var(--green);
     font-family: monospace;
+  }
+
+  .guar-pill {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
 
   /* Action button */
@@ -197,10 +229,10 @@
     margin-top: 10px;
     background: var(--accent-grad);
     border: none;
-    color: #fff;
+    color: #06080e;
     font-size: 12px;
-    font-weight: 700;
-    padding: 10px;
+    font-weight: 800;
+    padding: 11px;
     border-radius: 9px;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
@@ -231,7 +263,7 @@
 <div class="widget-box">
   <div class="widget-header">
     <div>
-      <div class="widget-title">Расчёт стоимости решения</div>
+      <div class="widget-title">Конфигуратор сметы проекта</div>
       <div class="widget-subtitle">Инженер Юрий Радеевич · @radeevich</div>
     </div>
     <div class="widget-badge">
@@ -240,18 +272,31 @@
     </div>
   </div>
 
-  <!-- Segmented Control for Core Type -->
-  <div class="seg-control">
-    <button class="seg-btn" onclick="selectType(29900, 'Чат-бот', '2 дня', this)">Чат-бот</button>
-    <button class="seg-btn active" onclick="selectType(59900, 'Mini App', '3-5 дней', this)">Mini App</button>
-    <button class="seg-btn" onclick="selectType(99000, 'TMA + AI', '5 дней', this)">TMA + AI</button>
+  <div class="step-lbl">1. Базовое решение</div>
+  <div class="tiers-grid">
+    <button class="tier-btn" onclick="selectType(29900, 'Чат-бот / Воронка', '3–5 дней', this)">
+      <span class="tier-btn-name">Чат-бот / Воронка</span>
+      <span class="tier-btn-price">29 900 ₽</span>
+    </button>
+    <button class="tier-btn active" onclick="selectType(59900, 'Telegram Mini App', '5–7 дней', this)">
+      <span class="tier-btn-name">Mini App (Хит ⭐)</span>
+      <span class="tier-btn-price">59 900 ₽</span>
+    </button>
+    <button class="tier-btn" onclick="selectType(99000, 'Mini App + AI 24/7', '5 дней', this)">
+      <span class="tier-btn-name">TMA + AI-Консультант</span>
+      <span class="tier-btn-price">99 000 ₽</span>
+    </button>
+    <button class="tier-btn" onclick="selectType(149000, 'B2B Платформа / MVP', '1–2 нед', this)">
+      <span class="tier-btn-name">B2B Платформа / MVP</span>
+      <span class="tier-btn-price">от 149 000 ₽</span>
+    </button>
   </div>
 
-  <!-- Addon Toggles -->
+  <div class="step-lbl">2. Дополнительные модули</div>
   <div class="opt-row" onclick="toggleOption('sbp', 10000, this)">
     <div class="opt-info">
-      <span class="opt-name">Оплата СБП в 1 клик</span>
-      <span class="opt-price">Приём платежей ЮKassa / Т-Банк</span>
+      <span class="opt-name">Оплата СБП / картой в 1 клик</span>
+      <span class="opt-price">Приём платежей ЮKassa / Т-Банк (+10 000 ₽)</span>
     </div>
     <div class="toggle on" id="toggle-sbp"></div>
   </div>
@@ -259,54 +304,67 @@
   <div class="opt-row" onclick="toggleOption('crm', 15000, this)">
     <div class="opt-info">
       <span class="opt-name">Интеграция CRM / МойСклад</span>
-      <span class="opt-price">Мгновенная выгрузка заказов и лидов</span>
+      <span class="opt-price">Автовыгрузка заказов и лидов (+15 000 ₽)</span>
     </div>
     <div class="toggle" id="toggle-crm"></div>
   </div>
 
-  <div class="opt-row" onclick="toggleOption('widget', 12000, this)">
+  <div class="opt-row" onclick="toggleOption('widget', 15000, this)">
     <div class="opt-info">
       <span class="opt-name">Виджет в сообщениях (Bot API 10.4)</span>
-      <span class="opt-price">Интерактив внутри чата без перехода</span>
+      <span class="opt-price">Интерактив внутри чата без перехода (+15 000 ₽)</span>
     </div>
     <div class="toggle on" id="toggle-widget"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('rag', 25000, this)">
+    <div class="opt-info">
+      <span class="opt-name">База знаний RAG без галлюцинаций</span>
+      <span class="opt-price">Обучение AI на документах компании (+25 000 ₽)</span>
+    </div>
+    <div class="toggle" id="toggle-rag"></div>
   </div>
 
   <!-- Result box -->
   <div class="result-box">
     <div class="res-meta">
-      <span class="res-label" id="res-type-label">Mini App + Опции</span>
-      <span class="res-term" id="res-term-label">⏱️ Срок: 3–5 дней</span>
+      <span class="res-label" id="res-type-label">Telegram Mini App + Опции</span>
+      <span class="res-term" id="res-term-label">⏱️ Срок: 5–7 дней</span>
     </div>
-    <div class="res-sum" id="res-sum-label">81 900 ₽</div>
+    <div class="res-sum" id="res-sum-label">84 900 ₽</div>
+  </div>
+
+  <div class="guar-pill">
+    <span>🛡️ 30 дней официальной гарантии · 100% зачёт аудита за 9 900 ₽</span>
   </div>
 
   <button class="action-btn" onclick="sendWidgetResult()">
-    <span>⚡ Зафиксировать смету в Telegram</span>
+    <span>⚡ Зафиксировать смету (аудит 9 900 ₽ в зачёт)</span>
   </button>
 
   <div class="tech-footer">
-    <span>QuickJS Sandbox · 3.4 KB</span>
+    <span>QuickJS Sandbox · 3.8 KB</span>
     <span>0 ms Webview Latency</span>
   </div>
 </div>
 
 <script>
   let basePrice = 59900;
-  let baseType = 'Mini App';
-  let baseTerm = '3–5 дней';
+  let baseType = 'Telegram Mini App';
+  let baseTerm = '5–7 дней';
 
   const addons = {
-    sbp: { active: true, price: 10000 },
-    crm: { active: false, price: 15000 },
-    widget: { active: true, price: 12000 }
+    sbp: { active: true, price: 10000, name: 'СБП в 1 клик' },
+    crm: { active: false, price: 15000, name: 'Интеграция CRM' },
+    widget: { active: true, price: 15000, name: 'Виджет Bot API 10.4' },
+    rag: { active: false, price: 25000, name: 'База знаний RAG' }
   };
 
   function selectType(price, name, term, btn) {
     basePrice = price;
     baseType = name;
     baseTerm = term;
-    document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     calculate();
   }
@@ -333,7 +391,6 @@
     document.getElementById('res-type-label').innerText = baseType + (total > basePrice ? ' + Опции' : '');
     document.getElementById('res-term-label').innerText = '⏱️ Срок: ' + baseTerm;
 
-    // Telegram Bot API 10.4 Widget Data Synchronization
     try {
       if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
         window.TelegramWebviewProxy.postEvent('widget_data_change', JSON.stringify({
@@ -347,14 +404,14 @@
 
   function sendWidgetResult() {
     const total = document.getElementById('res-sum-label').innerText;
+    const activeAddons = Object.values(addons).filter(a => a.active).map(a => a.name);
     const payload = {
       action: "order_calc",
       type: baseType,
       total: total,
-      addons: Object.keys(addons).filter(k => addons[k].active)
+      addons: activeAddons
     };
 
-    // 1. If running inside Telegram Bot API 10.4 Widget Query
     try {
       if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
         window.TelegramWebviewProxy.postEvent('widget_query', JSON.stringify(payload));
@@ -362,7 +419,6 @@
       }
     } catch(e) {}
 
-    // 2. If running inside standard Telegram WebApp
     try {
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.sendData) {
         window.Telegram.WebApp.sendData(JSON.stringify(payload));
@@ -370,8 +426,7 @@
       }
     } catch(e) {}
 
-    // 3. Fallback: Open direct link to Yuri's bot
-    const text = encodeURIComponent("Здравствуйте, Юрий! Рассчитал в интерактивном виджете проект: " + baseType + " на сумму " + total + ". Готов обсудить аудит и ТЗ.");
+    const text = encodeURIComponent("Здравствуйте, Юрий! Рассчитал в калькуляторе смету: " + baseType + " на сумму " + total + " (" + activeAddons.join(', ') + "). Готов обсудить аудит и ТЗ за 9900 со 100% зачётом.");
     window.open("https://t.me/radeevich?text=" + text, "_blank");
   }
 
