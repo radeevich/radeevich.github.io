@@ -309,12 +309,12 @@
     <div class="toggle" id="toggle-crm"></div>
   </div>
 
-  <div class="opt-row" onclick="toggleOption('widget', 15000, this)">
+  <div class="opt-row" onclick="toggleOption('push', 6000, this)">
     <div class="opt-info">
-      <span class="opt-name">Виджет в сообщениях (Bot API 10.4)</span>
-      <span class="opt-price">Интерактив внутри чата без перехода (+15 000 ₽)</span>
+      <span class="opt-name">Push-уведомления и автовозврат корзин</span>
+      <span class="opt-price">Возврат 15–20% ушедших клиентов (+6 000 ₽)</span>
     </div>
-    <div class="toggle on" id="toggle-widget"></div>
+    <div class="toggle on" id="toggle-push"></div>
   </div>
 
   <div class="opt-row" onclick="toggleOption('rag', 25000, this)">
@@ -331,7 +331,7 @@
       <span class="res-label" id="res-type-label">Telegram Mini App + Опции</span>
       <span class="res-term" id="res-term-label">⏱️ Срок: 5–7 дней</span>
     </div>
-    <div class="res-sum" id="res-sum-label">84 900 ₽</div>
+    <div class="res-sum" id="res-sum-label">75 900 ₽</div>
   </div>
 
   <div class="guar-pill">
@@ -356,7 +356,7 @@
   const addons = {
     sbp: { active: true, price: 10000, name: 'СБП в 1 клик' },
     crm: { active: false, price: 15000, name: 'Интеграция CRM' },
-    widget: { active: true, price: 15000, name: 'Виджет Bot API 10.4' },
+    push: { active: true, price: 6000, name: 'Push-уведомления и возврат корзин' },
     rag: { active: false, price: 25000, name: 'База знаний RAG' }
   };
 
