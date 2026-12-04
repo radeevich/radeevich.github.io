@@ -11,16 +11,16 @@
 </head>
 <body>
 <main class="admin-page">
-  <div class="admin-head">
-    <div>
+  <header class="admin-topbar">
+    <div class="admin-brand-col">
       <a class="brand" href="./">TECHNOPERRY · ДЕМО-СТЕНД</a>
-      <h1>Панель менеджера магазина</h1>
+      <h1 class="admin-title">Панель менеджера</h1>
     </div>
-    <div style="display:flex; gap:10px; align-items:center;">
-      <a class="secondary" href="./">← К витрине Mini App</a>
-      <a class="secondary" href="/" style="background:#fff;">Портфолио ↗</a>
+    <div class="admin-nav-btns">
+      <a class="admin-nav-btn primary-nav" href="./">← К витрине Mini App</a>
+      <a class="admin-nav-btn" href="/">Портфолио ↗</a>
     </div>
-  </div>
+  </header>
 
   <div class="admin-hero">
     <b>Демо-панель управления заказами и остатками.</b> В боевом решении заказы падают в Telegram-чат менеджеров и CRM-систему (МойСклад, 1С, RetailCRM). Для демонстрации тестовый ключ: <b>demo-only</b>.
@@ -30,17 +30,17 @@
     <p>Введите тестовый ключ для входа в демо-панель:</p>
     <div class="admin-login">
       <input type="password" id="token" autocomplete="off" placeholder="demo-only" value="demo-only">
-      <button class="secondary" id="login-btn" style="background:#271e5d; color:#fff;">Войти в демо</button>
+      <button class="secondary" id="login-btn" style="background:#271e5d; color:#fff; white-space:nowrap; padding:10px 16px;">Войти в демо</button>
     </div>
     <div id="login-error" class="error"></div>
   </div>
 
   <div id="dashboard" hidden>
-    <div class="admin-head">
-      <p class="subtle">Изменения остатков и цен моментально отражаются в витрине Mini App.</p>
-      <div>
-        <button class="admin-logout" id="refresh">Обновить данные</button> · 
-        <button class="admin-logout" id="logout">Выйти</button>
+    <div class="admin-toolbar">
+      <p class="subtle">Изменения цен и остатков моментально отражаются в витрине Mini App</p>
+      <div class="admin-toolbar-btns">
+        <button class="admin-pill-btn" id="refresh">🔄 Обновить данные</button>
+        <button class="admin-pill-btn logout" id="logout">Выйти</button>
       </div>
     </div>
     <div class="admin-grid">
