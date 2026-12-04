@@ -220,16 +220,24 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 12px 10px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 82px;
+      box-sizing: border-box;
     }
     .proof-val {
-      font-size: 22px;
+      font-size: clamp(17px, 4.5vw, 21px);
       font-weight: 800;
       font-family: var(--font-mono);
       color: var(--primary);
-      line-height: 1.1;
-      margin-bottom: 2px;
+      line-height: 1.15;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      text-align: center;
     }
     .proof-desc {
       font-size: 11px;
@@ -1770,8 +1778,8 @@
 <div class="proof-desc">До первого стенда</div>
 </div>
 <div class="proof-box">
-<div class="proof-val">от 59 900 ₽</div>
-<div class="proof-desc">Фиксированная смета</div>
+<div class="proof-val">59 900&nbsp;₽</div>
+<div class="proof-desc">Фикс-смета под ключ</div>
 </div>
 <div class="proof-box">
 <div class="proof-val">0.4% СБП</div>
@@ -1779,7 +1787,7 @@
 </div>
 <div class="proof-box">
 <div class="proof-val">0 ₽</div>
-<div class="proof-desc">Абонплат навсегда</div>
+<div class="proof-desc">Абонплат (код ваш)</div>
 </div>
 </div>
 <div class="agency-pill-tma">
