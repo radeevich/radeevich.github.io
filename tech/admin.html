@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TechnoPerry · Демо-панель менеджера</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="mock-api.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+<main class="admin-page">
+  <div class="admin-head">
+    <div>
+      <a class="brand" href="./">TECHNOPERRY · ДЕМО-СТЕНД</a>
+      <h1>Панель менеджера магазина</h1>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <a class="secondary" href="./">← К витрине Mini App</a>
+      <a class="secondary" href="/" style="background:#fff;">Портфолио ↗</a>
+    </div>
+  </div>
+
+  <div class="admin-hero">
+    <b>Демо-панель управления заказами и остатками.</b> В боевом решении заказы падают в Telegram-чат менеджеров и CRM-систему (МойСклад, 1С, RetailCRM). Для демонстрации тестовый ключ: <b>demo-only</b>.
+  </div>
+
+  <div id="login">
+    <p>Введите тестовый ключ для входа в демо-панель:</p>
+    <div class="admin-login">
+      <input type="password" id="token" autocomplete="off" placeholder="demo-only" value="demo-only">
+      <button class="secondary" id="login-btn" style="background:#271e5d; color:#fff;">Войти в демо</button>
+    </div>
+    <div id="login-error" class="error"></div>
+  </div>
+
+  <div id="dashboard" hidden>
+    <div class="admin-head">
+      <p class="subtle">Изменения остатков и цен моментально отражаются в витрине Mini App.</p>
+      <div>
+        <button class="admin-logout" id="refresh">Обновить данные</button> · 
+        <button class="admin-logout" id="logout">Выйти</button>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <section class="admin-card">
+        <h2>Заявки из Telegram Mini App</h2>
+        <p>Новая заявка блокирует остаток на 30 мин. «Подтвердить» фиксирует бронь за клиентом, «Отменить» возвращает товар на витрину, «Выдача» списывает со склада.</p>
+        <div id="orders" class="admin-list"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Управление каталогом и ценами</h2>
+        <p>Здесь менеджер может в 1 клик скорректировать остаток или изменить цену из-за колебаний курса валют.</p>
+        <div id="products" class="admin-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4f7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TechnoPerry — Интерактивный демо-стенд Telegram Mini App</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="mock-api.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="stage">
+  <aside class="pitch">
+    <a href="/" style="display:inline-flex; align-items:center; gap:6px; margin-bottom:20px; font-size:12px; font-weight:750; color:#514394; text-decoration:none;">
+      ← В портфолио radeevich.ru
+    </a>
+    <div class="brand big">TECHNOPERRY<span> · ДЕМО TMA</span></div>
+    <h1>Выбор техники.<br>Без ожидания.</h1>
+    <p>Из поста в Telegram-канале — прямо к выбору модификации, проверке наличия и быстрой заявке.</p>
+    
+    <div class="pitch-card">
+      <b>Что решает этот стенд:</b>
+      <p>• <b>-70% рутины менеджеров:</b> клиенты сами выбирают модель, память и цвет вместо 15 сообщений в личке.<br>
+      • <b>Защита от оверсейла:</b> 30-минутный временный холдинг остатка при создании заявки.<br>
+      • <b>Менеджер-панель:</b> мгновенное управление статусами, ценами и складскими остатками.</p>
+    </div>
+
+    <div style="background:#f4f1fa; border-radius:12px; padding:14px; margin:16px 0;">
+      <div style="font-size:11px; font-weight:800; color:#271e5d; margin-bottom:4px;">🔑 ДЕМО-ДОСТУП В АДМИНКУ:</div>
+      <div style="font-size:12px; color:#5b48b0;">Ключ панели: <code style="background:#fff; padding:2px 6px; border-radius:4px; font-weight:bold;">demo-only</code></div>
+      <a class="manager-link" href="admin.html" style="display:inline-block; margin-top:8px;">Открыть панель менеджера ↗</a>
+    </div>
+
+    <p class="muted">Неофициальный демонстрационный концепт. Товары и фото — снимок каталога TechnoPerry. Все заявки тестовые. Разработчик: <b>Юрий Радеевич</b> (<a href="https://t.me/radeevich" target="_blank" style="color:#271e5d; font-weight:700;">@radeevich</a>).</p>
+  </aside>
+
+  <main class="device">
+    <header class="header">
+      <div class="headrow">
+        <a class="brand" href="./">TECHNOPERRY</a>
+        <span class="demo">TMA ДЕМО-СТЕНД</span>
+        <a class="headlink" href="admin.html" aria-label="Панель менеджера" title="Панель менеджера">⚙</a>
+      </div>
+      <div class="notice">Тестовый демо-стенд · проверка корзины и бронирования</div>
+    </header>
+
+    <div id="app" class="app">
+      <div class="loading">Загружаем витрину…</div>
+    </div>
+
+    <nav class="bottom">
+      <button data-tab="home" class="active"><span>⌂</span>Главная</button>
+      <button data-tab="catalog"><span>▦</span>Каталог</button>
+      <button data-tab="history"><span>▤</span>Заявки</button>
+      <a href="admin.html" style="color:#9e9aaa;"><span>⚙</span>Менеджер</a>
+    </nav>
+  </main>
+</div>
+
+<div id="dialog"></div>
+<div id="toast" role="status"></div>
+</body>
+</html>
