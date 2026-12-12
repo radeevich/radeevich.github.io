@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/yuri_radeevich.png" type="image/png">
+
+  <!-- Yandex.Metrika counter -->
+<title>Разработка Telegram Mini App под ключ по России · Юрий Радеевич</title>
+  <meta name="description" content="Разработка Telegram Mini App для бизнеса по России: витрина, корзина, СБП и AI-консультант. Фикс-цена от 59 900 ₽, код в GitHub заказчика, гарантия 30 дней.">
+  <link rel="canonical" href="https://radeevich.ru/telegram-mini-app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Telegram Mini App для бизнеса по России · от 59 900 ₽">
+  <meta property="og:description" content="Магазин или сервис внутри Telegram на FastAPI + React: сценарий оплаты по СБП, исходный код и доступы у заказчика.">
+  <meta property="og:url" content="https://radeevich.ru/telegram-mini-app/">
+  <meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://radeevich.ru/yuri_radeevich.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://radeevich.ru/telegram-mini-app/#service",
+      "name": "Разработка Telegram Mini App под ключ",
+      "serviceType": "Разработка Telegram Mini Apps",
+      "description": "Проектирование и разработка Telegram Mini App для процессов бизнеса: каталог, корзина, оплата по СБП, AI-консультант и интеграции по согласованному ТЗ. Базовый коммерческий сценарий — от 59 900 ₽ и 3–5 рабочих дней; исходный код передаётся заказчику.",
+      "provider": {
+        "@type": "Person",
+        "name": "Юрий Радеевич",
+        "url": "https://radeevich.ru/",
+        "jobTitle": "Telegram-инженер, архитектор AI-систем"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "Telegram Mini App: магазин с оплатой по СБП",
+        "price": "59900",
+        "priceCurrency": "RUB",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "59900",
+          "priceCurrency": "RUB",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://radeevich.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Разработка Telegram Mini App",
+          "item": "https://radeevich.ru/telegram-mini-app/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Как запустить Telegram Mini App за 3–5 рабочих дней",
+      "description": "Процесс разработки Telegram Mini App под ключ: от разбора задачи и фиксированной сметы до деплоя и передачи исходного кода.",
+      "totalTime": "P5D",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Разбор задачи и смета",
+          "text": "20-минутный созвон: что продаём, кто клиент, какие нужны интеграции. На выходе — фиксированная смета и срок запуска."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Прототип экранов",
+          "text": "Схема экранов и логика заказа согласуются до написания кода. Правки на этом этапе бесплатны."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Разработка",
+          "text": "Frontend на React, сервер на FastAPI, оплата по СБП, интеграции с CRM и складом. Промежуточные сборки показываются по ходу работы."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Тестирование и запуск",
+          "text": "Проверка в клиентах Telegram на iOS, Android и Desktop, деплой на сервер, настройка HTTPS и домена."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Передача проекта",
+          "text": "Репозиторий создаётся в вашем GitHub, передаётся документация, проводится созвон с разбором кода. Далее 30 дней гарантии."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое Telegram Mini App простыми словами?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Telegram Mini App — это полноценное веб-приложение, которое открывается внутри Telegram по кнопке в боте. Пользователю не нужно ничего скачивать: витрина, каталог, корзина и оплата работают прямо в мессенджере. Технически это обычный сайт на React, который загружается в WebView Telegram и получает данные пользователя через initData."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит разработка и сколько занимает время?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Магазин с витриной, корзиной и оплатой по СБП — 59 900 ₽ и 3–5 рабочих дней. Чат-бот — 29 900 ₽ за 48 часов. Mini App с AI-консультантом — 99 000 ₽ за 5–7 рабочих дней. B2B-система с 1С — от 149 000 ₽ за 7–10 рабочих дней. Цена фиксируется в договоре до начала работ. Полный состав тарифов — на странице цен."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем это лучше мобильного приложения?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Три отличия, которые влияют на деньги. Первое: нет барьера установки — приложение открывается в один клик из чата, а не после скачивания 80 МБ из стора. Второе: нет комиссии 15–30%, которую Apple и Google удерживают с цифровых продаж. Третье: сроки и стоимость — 3–5 рабочих дней и 59 900 ₽ против 4–6 месяцев и 1 500 000–3 500 000 ₽ у нативного приложения."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужен ли отдельный сервер и сколько он стоит?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, Mini App требует сервер для бэкенда: валидации initData, хранения заказов и обработки платежей. Подходит VPS за 400–700 ₽ в месяц в российском дата-центре или зарубежный, если нет требований по 152-ФЗ. Сервер оформляется на вас. Я не перепродаю инфраструктуру и не беру на неё наценку."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как устроен приём оплаты по СБП?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Приложение создаёт заказ на сервере и получает ссылку на оплату через API банка. Пользователь подтверждает платёж в приложении своего банка по Face ID или отпечатку — без ввода 16 цифр карты. Банк отправляет вебхук на сервер, подпись проверяется по HMAC, заказ переводится в статус «оплачен», а чек по 54-ФЗ уходит клиенту в чат Telegram. Ставка по СБП — обычно 0.4–0.7% против 2.2–3.2% у карточного эквайринга."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где хранятся персональные данные покупателей?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В вашей базе PostgreSQL на вашем сервере. Если бизнес работает с персональными данными российских граждан, сервер размещается в дата-центре на территории РФ — это требование 152-ФЗ. Доступ к базе есть только у вас; при передаче проекта передаются все доступы и инструкции по резервному копированию."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли обновлять каталог без программиста?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В тариф входит админ-панель, где вы меняете товары, цены, остатки и статусы заказов. Если каталог уже ведётся в 1С, МойСклад или Google Таблицах, настраивается автоматическая синхронизация — данные подтягиваются без ручной работы."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Работает ли Mini App на компьютере и в вебе?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Mini App открывается в Telegram Desktop и Telegram Web, а также может работать как обычный сайт в браузере — это тот же React-интерфейс. Именно поэтому Mini App часто используют как замену мобильному приложению и PWA одновременно, не поддерживая три отдельные кодовые базы."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <style>
+
+
+    :root {
+      --bg: #06080e;
+      --bg-surface: #0b0f19;
+      --bg-card: rgba(16, 22, 36, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.32);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --purple: #818cf8;
+      --green: #34d399;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 90% 40%, rgba(129, 140, 248, 0.08), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: #7dd3fc; }
+
+    /* Navigation */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 8, 14, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      width: 100%;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 550;
+    }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04121e !important;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Hero */
+    .landing-hero {
+      text-align: center;
+      max-width: 860px;
+      margin: 20px auto 44px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    h1.hero-title {
+      font-size: clamp(27px, 5vw, 42px);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .hero-desc {
+      font-size: clamp(15px, 2.7vw, 17.5px);
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04121e !important;
+      font-weight: 750;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.28);
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(56, 189, 248, 0.4); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 650;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--border-accent); }
+
+    /* Stats Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 40px 0 54px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num { font-size: 27px; font-weight: 850; color: var(--accent); margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+
+    /* Section Headers */
+    .section-head { text-align: center; max-width: 760px; margin: 60px auto 30px; }
+    .section-eyebrow { font-size: 12px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .section-head h2 { font-size: clamp(22px, 3.8vw, 30px); font-weight: 850; color: #fff; margin-bottom: 10px; }
+    .section-head p { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+
+    /* Text Content Blocks */
+    .prose-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin: 24px 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .prose-block h3 { font-size: 18px; color: #fff; margin: 24px 0 10px; }
+    .prose-block h3:first-child { margin-top: 0; }
+    .prose-block p { margin-bottom: 14px; }
+    .prose-block ul, .prose-block ol { margin: 10px 0 16px 20px; }
+    .prose-block li { margin-bottom: 6px; }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin: 30px 0 50px;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(16, 22, 36, 0.85));
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.12);
+    }
+    .card-popular-badge {
+      position: absolute;
+      top: -11px;
+      right: 18px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04121e;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .pricing-tier { font-size: 11.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .pricing-title { font-size: 18.5px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .pricing-price { font-size: 29px; font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .pricing-price span { font-size: 13.5px; font-weight: 500; color: var(--text-dim); }
+    .pricing-term { font-size: 12.5px; color: var(--green); font-weight: 650; margin-bottom: 18px; }
+    .pricing-features { list-style: none; padding: 0; margin: 0 0 22px; font-size: 13px; color: #cbd5e1; }
+    .pricing-features li { margin-bottom: 9px; display: flex; align-items: flex-start; gap: 8px; line-height: 1.4; }
+    .pricing-features li::before { content: "✓"; color: var(--accent); font-weight: 800; flex-shrink: 0; }
+    .pricing-card .btn-primary { width: 100%; font-size: 13px; padding: 10px 14px; }
+
+    /* Tables */
+    .table-scroll-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+      text-align: right;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .data-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .data-table th {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text);
+      padding: 11px 13px;
+      font-weight: 750;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .highlight-good { color: #34d399 !important; font-weight: 650; }
+    .highlight-bad { color: #f87171 !important; }
+
+    /* FAQ */
+    .faq-grid { display: flex; flex-direction: column; gap: 12px; max-width: 860px; margin: 0 auto; }
+    .faq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .faq-card h3 { font-size: 15px; font-weight: 750; color: #fff; margin-bottom: 8px; }
+    .faq-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin: 0; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 36px 20px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-align: center;
+      width: 100%;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 14px 18px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .site-nav { padding: 10px 16px; }
+      .nav-links { display: none; }
+      .nav-cta { padding: 6px 10px; font-size: 11px; }
+      .container { padding: 20px 14px 60px; }
+      .table-scroll-hint { display: block; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+        padding: 12px 18px;
+        font-size: 13.5px;
+      }
+      .prose-block { padding: 20px 16px; }
+    }
+
+  
+/* ==== /telegram-mini-app/ — компоненты лендинга ==== */
+
+.answer-box {
+  background: linear-gradient(145deg, rgba(16,22,36,.95), rgba(11,15,25,.98));
+  border: 1px solid var(--border-accent);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: clamp(18px,3vw,26px);
+  margin: 0 0 32px;
+}
+.answer-box p { margin: 0 0 10px; font-size: 15.5px; color: var(--text); }
+.answer-box p:last-child { margin-bottom: 0; }
+.answer-box strong { color: #fff; }
+
+/* Калькулятор окупаемости */
+.tco-wrap {
+  background: linear-gradient(145deg, rgba(16,22,36,.95), rgba(11,15,25,.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(18px,3.2vw,30px);
+  margin: 26px 0;
+}
+.tco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+.tco-field { margin-bottom: 18px; }
+.tco-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 7px; }
+.tco-label output { color: var(--accent); font-weight: 800; text-transform: none; letter-spacing: 0; font-size: 14px; font-family: var(--font-mono); }
+.tco-range {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+  background: rgba(255,255,255,.1); border-radius: 4px; outline: none;
+}
+.tco-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(135deg,#0284c7,#38bdf8); cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(56,189,248,.16);
+}
+.tco-range::-moz-range-thumb {
+  width: 20px; height: 20px; border: none; border-radius: 50%;
+  background: linear-gradient(135deg,#0284c7,#38bdf8); cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(56,189,248,.16);
+}
+.tco-select {
+  width: 100%; background: var(--bg); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px; padding: 11px 13px; color: #fff; font-size: 14.5px;
+  font-family: var(--font-sans); outline: none; cursor: pointer;
+}
+.tco-select:focus { border-color: var(--accent); }
+.tco-out { background: rgba(6,8,14,.85); border: 1px solid var(--border-accent); border-radius: 13px; padding: 22px; position: sticky; top: 78px; }
+.tco-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text-muted); }
+.tco-line:first-of-type { padding-top: 0; }
+.tco-line:last-of-type { border-bottom: none; }
+.tco-line b { color: var(--text); font-weight: 700; white-space: nowrap; }
+.tco-line.loss b { color: #f87171; }
+.tco-line.save b { color: var(--green); }
+.tco-total { margin-top: 14px; padding-top: 16px; border-top: 1px solid var(--border-accent); }
+.tco-total small { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-dim); margin-bottom: 5px; }
+.tco-total div { font-size: clamp(24px,3.6vw,33px); font-weight: 800; color: var(--green); letter-spacing: -.02em; line-height: 1.15; }
+.tco-note { font-size: 12.5px; color: var(--text-dim); margin: 10px 0 0; line-height: 1.5; }
+.tco-cta {
+  display: block; width: 100%; text-align: center; margin-top: 16px; padding: 12px 18px;
+  background: linear-gradient(135deg,#0284c7,#38bdf8); color: #04121e;
+  font-weight: 750; font-size: 14.5px; border: none; border-radius: 9px;
+  cursor: pointer; font-family: var(--font-sans);
+  box-shadow: 0 4px 16px rgba(56,189,248,.25);
+}
+.tco-cta:hover { color: #04121e; filter: brightness(1.06); }
+
+/* Кому подходит */
+.fit-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 13px; margin: 22px 0; }
+.fit-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 17px 18px; }
+.fit-card h4 { margin: 0 0 6px; font-size: 15px; color: #fff; display: flex; align-items: center; gap: 8px; }
+.fit-card p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+.fit-card.no { border-color: rgba(248,113,113,.25); }
+
+/* Проблема → решение */
+.ps-grid { display: grid; gap: 11px; margin: 22px 0; }
+.ps-row {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px;
+  padding: 14px 17px; font-size: 14px;
+}
+.ps-row .pain { color: var(--text-muted); }
+.ps-row .pain b { color: #fca5a5; display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+.ps-row .fix b { color: var(--green); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+.ps-row .fix { color: var(--text); }
+.ps-row .arrow { color: var(--accent); font-size: 18px; }
+
+/* Шаги */
+.steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 13px; margin: 24px 0; }
+.step { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.step-num { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .1em; margin-bottom: 8px; }
+.step h4 { margin: 0 0 7px; font-size: 15px; color: #fff; }
+.step p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+.step time { display: inline-block; margin-top: 9px; font-size: 12px; color: var(--green); font-weight: 700; }
+
+/* Что входит */
+.scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 22px 0; }
+.scope { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.scope.in { border-color: rgba(52,211,153,.28); }
+.scope h4 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+.scope.in h4 { color: var(--green); }
+.scope.out h4 { color: #f87171; }
+.scope ul { margin: 0; padding: 0; list-style: none; }
+.scope li { position: relative; padding-left: 22px; font-size: 14px; margin-bottom: 8px; color: var(--text-muted); line-height: 1.5; }
+.scope li:before { position: absolute; left: 0; font-weight: 800; }
+.scope.in li:before { content: "✓"; color: var(--green); }
+.scope.out li:before { content: "—"; color: #f87171; }
+
+/* FAQ */
+.faq-grid { display: grid; gap: 10px; margin: 24px 0; }
+.faq-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+.faq-card summary { cursor: pointer; padding: 15px 18px; font-weight: 650; font-size: 15px; color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; line-height: 1.45; }
+.faq-card summary::-webkit-details-marker { display: none; }
+.faq-card summary:after { content: "+"; color: var(--accent); font-size: 20px; font-weight: 400; line-height: 1; flex: none; }
+.faq-card[open] summary:after { content: "−"; }
+.faq-card[open] summary { color: #fff; }
+.faq-answer { padding: 0 18px 16px; font-size: 14.5px; color: var(--text-muted); line-height: 1.65; }
+.faq-answer p { margin: 0 0 10px; }
+.faq-answer p:last-child { margin: 0; }
+.faq-answer strong { color: var(--text); }
+
+/* Прочее */
+.body-copy { font-size: 15.5px; color: var(--text-muted); line-height: 1.72; }
+.body-copy strong { color: var(--text); }
+.body-copy p { margin: 0 0 14px; }
+.inline-note { font-size: 13px; color: var(--text-dim); border-left: 2px solid var(--border); padding-left: 14px; margin: 18px 0; }
+.demo-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+.demo-card h4 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+.demo-card p { margin: 0 0 12px; font-size: 13.5px; color: var(--text-muted); }
+.demo-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.25); border-radius: 5px; padding: 2px 8px; margin-bottom: 10px; }
+.kbd-err { color: #fca5a5; font-size: 13.5px; margin-top: 10px; display: none; }
+
+@media (max-width: 820px) {
+  .tco-grid { grid-template-columns: 1fr; }
+  .tco-out { position: static; }
+  .scope-grid { grid-template-columns: 1fr; }
+  .ps-row { grid-template-columns: 1fr; gap: 7px; }
+  .ps-row .arrow { display: none; }
+}
+
+  </style>
+  <link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="ic-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="ic-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></symbol><symbol id="ic-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="ic-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+  <path d="M10 6h4" />
+  <path d="M10 10h4" />
+  <path d="M10 14h4" />
+  <path d="M10 18h4" /></symbol><symbol id="ic-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" /></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" /></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+  <circle cx="12" cy="13" r="3" /></symbol><symbol id="ic-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol><symbol id="ic-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="ic-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" /></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol><symbol id="ic-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></symbol><symbol id="ic-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="ic-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></symbol><symbol id="ic-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="ic-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="ic-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 17v5" />
+  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol><symbol id="ic-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" />
+  <path d="M15 8h-5" />
+  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="ic-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" />
+  <circle cx="19" cy="21" r="1" />
+  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol><symbol id="ic-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol><symbol id="ic-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" />
+  <path d="M5 2v2" />
+  <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+  <path d="M8 15a6 6 0 0 0 12 0v-3" />
+  <circle cx="20" cy="10" r="2" /></symbol><symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" /></symbol><symbol id="ic-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></symbol><symbol id="ic-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" /></symbol><symbol id="ic-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+  <path d="m21 2-9.6 9.6" />
+  <circle cx="7.5" cy="15.5" r="5.5" /></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol><symbol id="ic-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" /></symbol><symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol><symbol id="ic-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="ic-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" /></symbol><symbol id="ic-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol><symbol id="ic-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></symbol><symbol id="ic-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+  <polyline points="16 7 22 7 22 13" /></symbol><symbol id="ic-vibrate" viewBox="0 0 24 24"><path d="m2 8 2 2-2 2 2 2-2 2" />
+  <path d="m22 8-2 2 2 2-2 2 2 2" />
+  <rect width="8" height="14" x="8" y="5" rx="1" /></symbol><symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol></svg><style>.ic{width:1.05em;height:1.05em;display:inline-block;flex:none;vertical-align:-0.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img src="/yuri_radeevich.png" alt="Юрий Радеевич">
+      <span>Юрий Радеевич</span>
+    </a>
+    <div class="nav-links">
+      <a href="/telegram-mini-app/" class="active">TMA под ключ</a>
+      <a href="/price/">Тарифы &amp; Цены</a>
+      <a href="/#cases">Кейсы</a>
+      <a href="/blog/">Блог</a>
+    </div>
+    <a href="https://t.me/radeevich" target="_blank" rel="noopener" class="nav-cta">
+      <span>Telegram</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- HERO -->
+    <section class="landing-hero">
+      <span class="hero-badge">Инженерная разработка · обновлено 7 декабря 2026</span>
+      <h1 class="hero-title">Разработка Telegram Mini App под ключ: магазин или сервис внутри Telegram за 3–5 рабочих дней</h1>
+      <p class="hero-desc">
+        Витрина, каталог, корзина и оплата по СБП в один клик — на чистом коде FastAPI + React, без конструкторов и абонентской платы. От 59 900 ₽, исходный код в вашем GitHub с первого дня.
+      </p>
+      <div class="hero-actions">
+        <a href="#tco" class="btn-primary">Посчитать выгоду на своём обороте</a>
+        <a href="/price/" class="btn-secondary">Тарифы и сроки</a>
+      </div>
+    </section>
+
+    <!-- AEO -->
+    <div class="answer-box">
+      <p><strong>Короткий ответ:</strong> Telegram Mini App — это магазин или сервис, который открывается внутри мессенджера по кнопке в боте, без скачивания приложения. Разработка под ключ занимает <strong>3–5 рабочих дней</strong> и стоит <strong>от 59 900 ₽</strong>; оплата по СБП обходится в <strong>0.4–0.7%</strong> против 2.2–3.2% у карточного эквайринга, а комиссия Apple и Google не платится вовсе.</p>
+      <p>Нативное приложение с тем же функционалом стоит 1 500 000–3 500 000 ₽ и делается 4–6 месяцев. Конструктор дешевле на старте, но берёт 11 000–25 000 ₽ в месяц за связку сервисов и не отдаёт исходный код.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">3–5 рабочих дней</div><div class="stat-label">до рабочего стенда</div></div>
+      <div class="stat-card"><div class="stat-num">0.4–0.7%</div><div class="stat-label">ставка эквайринга по СБП</div></div>
+      <div class="stat-card"><div class="stat-num">0 ₽</div><div class="stat-label">комиссий Apple и Google</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">исходного кода у вас</div></div>
+    </div>
+
+    <!-- ЧТО ТАКОЕ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Термины</span>
+      <h2>Что такое Telegram Mini App и зачем это бизнесу</h2>
+    </div>
+    <div class="body-copy">
+      <p><strong>Telegram Mini App (TMA)</strong> — веб-приложение, которое открывается внутри Telegram по кнопке в боте или из меню чата. Технически это обычный сайт на React, который загружается в WebView мессенджера и получает данные пользователя через <code>initData</code>. Пользователю не нужно ничего устанавливать, регистрироваться и вводить пароль: он уже авторизован в Telegram.</p>
+      <p>Разница с чат-ботом принципиальная. Бот — это переписка и кнопки, в нём неудобно смотреть каталог из 200 товаров. Mini App даёт полноценный интерфейс: сетку товаров, фильтры, корзину, личный кабинет, историю заказов. То есть всё, за чем люди обычно идут в интернет-магазин, но без выхода из мессенджера.</p>
+      <p>Для бизнеса это решает три задачи сразу. <strong>Первая</strong> — убирает барьер установки: приложение открывается в один клик, а не после скачивания 80 МБ из стора. <strong>Вторая</strong> — снимает комиссию магазинов приложений: 15–30%, которые Apple и Google удерживают с цифровых продаж, здесь не платятся. <strong>Третья</strong> — даёт канал уведомлений: сообщение от бота читают заметно чаще, чем push-уведомление, которое можно отключить.</p>
+    </div>
+
+    <!-- ПРОБЛЕМА → РЕШЕНИЕ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Задачи</span>
+      <h2>Какую проблему это решает</h2>
+      <p>Ниже — типичные ситуации, с которыми приходят на разработку, и что меняется после запуска.</p>
+    </div>
+
+    <div class="ps-grid">
+      <div class="ps-row">
+        <div class="pain"><b>Было</b>Заказы принимает менеджер в переписке: «пришлите фото», «уточню наличие», «скину реквизиты»</div>
+        <div class="arrow">→</div>
+        <div class="fix"><b>Стало</b>Клиент сам собирает корзину и платит по СБП в один клик. Заказ сразу падает в CRM или админку</div>
+      </div>
+      <div class="ps-row">
+        <div class="pain"><b>Было</b>Маркетплейсы забирают 20–30% с каждого заказа, а база покупателей им и не принадлежит</div>
+        <div class="arrow">→</div>
+        <div class="fix"><b>Стало</b>Свой канал продаж: комиссия только банку по СБП, база и LTV остаются у вас</div>
+      </div>
+      <div class="ps-row">
+        <div class="pain"><b>Было</b>Заявки приходят ночью и в выходные, администратор отвечает утром — клиент уже ушёл</div>
+        <div class="arrow">→</div>
+        <div class="fix"><b>Стало</b>AI-консультант отвечает 24/7 по вашей базе знаний и передаёт диалог человеку, когда нужно</div>
+      </div>
+      <div class="ps-row">
+        <div class="pain"><b>Было</b>Сайт на конструкторе: платная подписка, шаблонные блоки и невозможность сделать свою логику</div>
+        <div class="arrow">→</div>
+        <div class="fix"><b>Стало</b>Чистый код в вашем GitHub: любые интеграции, расчёты и роли — без ежемесячных платежей платформе</div>
+      </div>
+    </div>
+
+    <!-- КОМУ ПОДХОДИТ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Применимость</span>
+      <h2>Кому подходит, а кому — нет</h2>
+      <p>Честно: Mini App нужен не всем. Иногда достаточно бота, а иногда — обычного сайта.</p>
+    </div>
+
+    <div class="fit-grid">
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-shopping-cart"/></svg> Интернет-магазин и доставка</h4>
+        <p>Каталог от 20 до нескольких тысяч позиций, корзина, оплата, статусы заказа. Особенно если сейчас заказы идут в переписке или через агрегатор.</p>
+      </div>
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-calendar"/></svg> Услуги и запись</h4>
+        <p>Салоны, клиники, автосервисы: выбор мастера и времени, предоплата, напоминания. Клиент записывается сам, администратор не тратит день на переписку.</p>
+      </div>
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-building-2"/></svg> B2B и опт</h4>
+        <p>Закрытый кабинет с персональными ценами, лимитами и историей заказов. Интеграция с 1С или МойСклад, выгрузка счетов и закрывающих документов.</p>
+      </div>
+      <div class="fit-card no">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-triangle-alert"/></svg> Когда достаточно бота</h4>
+        <p>Если задача — принять заявку или ответить на вопрос по меню, полноценный интерфейс не нужен: бот за 29 900 ₽ закроет это быстрее и дешевле.</p>
+      </div>
+      <div class="fit-card no">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-triangle-alert"/></svg> Когда нужен сайт</h4>
+        <p>Если основной трафик приходит из поиска и рекламы, а не из Telegram, первым шагом нужен сайт с SEO — Mini App его не заменит.</p>
+      </div>
+      <div class="fit-card no">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-triangle-alert"/></svg> Когда нужен нативный стор</h4>
+        <p>Если критичны системные функции: работа без интернета, тяжёлая графика, фоновые процессы, геолокация в фоне — это уже приложение.</p>
+      </div>
+    </div>
+
+    <!-- СРАВНЕНИЕ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Экономика</span>
+      <h2>Telegram Mini App, нативное приложение или сайт</h2>
+      <p>Сравнение по параметрам, которые влияют на деньги, а не на вкус.</p>
+      <p class="table-scroll-hint">→ таблицу можно прокручивать вбок</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Telegram Mini App</th>
+            <th>Нативное приложение</th>
+            <th>Обычный сайт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Стоимость запуска</strong></td>
+            <td class="highlight-good">От 59 900 ₽</td>
+            <td class="highlight-bad">1 500 000 – 3 500 000 ₽</td>
+            <td>150 000 – 400 000 ₽</td>
+          </tr>
+          <tr>
+            <td><strong>Срок выхода в прод</strong></td>
+            <td class="highlight-good">3–5 рабочих дней</td>
+            <td class="highlight-bad">4–6 месяцев + модерация</td>
+            <td>3–6 недель</td>
+          </tr>
+          <tr>
+            <td><strong>Барьер для пользователя</strong></td>
+            <td class="highlight-good">Один клик из чата, без установки</td>
+            <td class="highlight-bad">Скачать 80–150 МБ, регистрация</td>
+            <td>Ввести адрес, логин и пароль</td>
+          </tr>
+          <tr>
+            <td><strong>Комиссия магазинов приложений</strong></td>
+            <td class="highlight-good">0%</td>
+            <td class="highlight-bad">15–30% с цифровых продаж</td>
+            <td>Не применимо</td>
+          </tr>
+          <tr>
+            <td><strong>Канал уведомлений</strong></td>
+            <td class="highlight-good">Сообщение от бота в чат</td>
+            <td>Push, который отключают</td>
+            <td>SMS от 3 ₽ за штуку или email</td>
+          </tr>
+          <tr>
+            <td><strong>Обновление продукта</strong></td>
+            <td class="highlight-good">Выкатил на сервер — все видят сразу</td>
+            <td class="highlight-bad">Релиз, ревью стора, ожидание</td>
+            <td>Выкатил на сервер</td>
+          </tr>
+          <tr>
+            <td><strong>Работа без интернета</strong></td>
+            <td class="highlight-bad">Нет</td>
+            <td class="highlight-good">Да</td>
+            <td class="highlight-bad">Нет</td>
+          </tr>
+          <tr>
+            <td><strong>Поисковый трафик из Яндекса</strong></td>
+            <td class="highlight-bad">Ограничен</td>
+            <td class="highlight-bad">Ограничен</td>
+            <td class="highlight-good">Основной канал</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="inline-note">Цифры по нативной разработке — публичные вилки студий на 2026 год; стоимость сайта — диапазон от лендинга до корпоративного сайта с каталогом.</p>
+
+    <!-- КАЛЬКУЛЯТОР -->
+    <div class="section-head" id="tco">
+      <span class="section-eyebrow">Калькулятор</span>
+      <h2>Сколько вы теряете на комиссиях прямо сейчас</h2>
+      <p>Подставьте свой оборот и текущий канал продаж — увидите разницу в деньгах за год. Расчёт строится на разнице ставок, а не на обещаниях роста выручки.</p>
+    </div>
+
+    <div class="tco-wrap">
+      <div class="tco-grid">
+        <div>
+          <div class="tco-field">
+            <label class="tco-label" for="tcoTurnover">Оборот в месяц: <output id="tcoTurnoverOut">1 000 000 ₽</output></label>
+            <input type="range" class="tco-range" id="tcoTurnover" min="100000" max="10000000" step="100000" value="1000000">
+          </div>
+
+          <div class="tco-field">
+            <label class="tco-label" for="tcoChannel">Текущий канал продаж</label>
+            <select class="tco-select" id="tcoChannel">
+              <option value="0.30" selected>Маркетплейс или агрегатор доставки — 30% с заказа</option>
+              <option value="0.25">Маркетплейс с льготной категорией — 25%</option>
+              <option value="0.20">Агрегатор еды — 20%</option>
+              <option value="0.09">Менеджер в переписке + эквайринг — около 9% (с учётом времени менеджера)</option>
+              <option value="0.027">Свой сайт с карточным эквайрингом — 2.7%</option>
+            </select>
+          </div>
+
+          <div class="tco-field">
+            <label class="tco-label" for="tcoSbp">Ставка эквайринга по СБП</label>
+            <select class="tco-select" id="tcoSbp">
+              <option value="0.004">0.4% — крупный банк, большой оборот</option>
+              <option value="0.007" selected>0.7% — типовая ставка для среднего бизнеса</option>
+              <option value="0.015">1.5% — консервативный расчёт</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tco-out">
+          <div class="tco-line"><span>Оборот за год</span><b id="tcoYear">12 000 000 ₽</b></div>
+          <div class="tco-line loss"><span>Комиссии сейчас, за год</span><b id="tcoNow">3 600 000 ₽</b></div>
+          <div class="tco-line save"><span>Комиссия по СБП, за год</span><b id="tcoAfter">84 000 ₽</b></div>
+          <div class="tco-total">
+            <small>Остаётся у вас за год</small>
+            <div id="tcoSave">3 516 000 ₽</div>
+          </div>
+          <p class="tco-note">Разовые затраты: разработка 59 900 ₽ + сервер около 6 000 ₽ за год. Не учтены налоги и эквайринг внутри маркетплейса — только разница ставок.</p>
+          <button type="button" class="tco-cta" id="tcoSend">Подставить расчёт в заявку ↓</button>
+        </div>
+      </div>
+    </div>
+    <p class="inline-note">Калькулятор считает только разницу в ставках комиссий. Он не обещает роста выручки: конверсия зависит от продукта, ассортимента и цены, а не только от канала.</p>
+
+    <!-- ТАРИФЫ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Стоимость</span>
+      <h2>Сколько стоит разработка</h2>
+      <p>Фиксированные тарифы без «цена по запросу». Полная таблица с составом работ — на <a href="/price/">странице тарифов</a>.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div>
+          <div class="pricing-tier">Чат-бот</div>
+          <div class="pricing-title">Бот и воронка</div>
+          <div class="pricing-price">29 900 ₽</div>
+          <div class="pricing-term">⏱ 48 часов</div>
+          <ul class="pricing-features">
+            <li>Квалификация лидов и сбор заявок</li>
+            <li>Меню услуг и расписание</li>
+            <li>Выгрузка в Telegram и Google Таблицы</li>
+          </ul>
+        </div>
+        <a href="/price/" class="btn-secondary">Подробнее</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <span class="card-popular-badge">Хит</span>
+        <div>
+          <div class="pricing-tier">Mini App</div>
+          <div class="pricing-title">Магазин с оплатой по СБП</div>
+          <div class="pricing-price">59 900 ₽</div>
+          <div class="pricing-term">⏱ 3–5 рабочих дней</div>
+          <ul class="pricing-features">
+            <li>Витрина, каталог, корзина, оформление</li>
+            <li>Оплата по СБП и чек по 54-ФЗ</li>
+            <li>Админ-панель и выгрузка заказов</li>
+          </ul>
+        </div>
+        <a href="/price/" class="btn-primary">Подробнее</a>
+      </div>
+
+      <div class="pricing-card">
+        <div>
+          <div class="pricing-tier">Mini App + AI</div>
+          <div class="pricing-title">Магазин с AI-консультантом</div>
+          <div class="pricing-price">99 000 ₽</div>
+          <div class="pricing-term">⏱ 5–7 рабочих дней</div>
+          <ul class="pricing-features">
+            <li>Всё из тарифа «Магазин»</li>
+            <li>AI-ассистент 24/7 по вашей базе</li>
+            <li>Передача диалога менеджеру</li>
+          </ul>
+        </div>
+        <a href="/price/" class="btn-secondary">Подробнее</a>
+      </div>
+    </div>
+
+    <!-- ПРОЦЕСС -->
+    <div class="section-head">
+      <span class="section-eyebrow">Процесс</span>
+      <h2>Как проходит разработка</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Разбор и смета</h4>
+        <p>20-минутный созвон: что продаём, кто клиент, какие интеграции нужны. Фиксирую смету и срок.</p>
+        <time>1 день</time>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Прототип</h4>
+        <p>Схема экранов и логика заказа. Согласуем до кода — правки на этом этапе бесплатны.</p>
+        <time>1 день</time>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Разработка</h4>
+        <p>React, FastAPI, PostgreSQL, оплата по СБП, интеграции. Промежуточные сборки показываю по ходу.</p>
+        <time>2–5 дней</time>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Запуск и передача</h4>
+        <p>Тесты на iOS, Android и Desktop, деплой, репозиторий в ваш GitHub, созвон с разбором кода.</p>
+        <time>1 день</time>
+      </div>
+    </div>
+
+    <!-- СТЕК -->
+    <div class="section-head">
+      <span class="section-eyebrow">Технологии</span>
+      <h2>На чём это работает</h2>
+    </div>
+    <div class="body-copy">
+      <p><strong>Frontend:</strong> React 18 + TypeScript, Telegram WebApp SDK. Интерфейс подстраивается под тему клиента — светлую или тёмную — и работает в Telegram на iOS, Android, Desktop и в Web.</p>
+      <p><strong>Backend:</strong> FastAPI на Python, PostgreSQL, Redis для корзины и временных резервов. Ключевой элемент безопасности — проверка подписи <code>initData</code> по HMAC-SHA256 на сервере: без неё клиент мог бы подменить свой идентификатор и цены. Подробный разбор — в статье <a href="/blog/telegram-mini-app-architecture-fastapi-react/">про архитектуру Mini App на FastAPI и React</a>.</p>
+      <p><strong>Защита от оверсейла:</strong> остатки резервируются на 30 минут в транзакции с <code>SELECT FOR UPDATE</code>, поэтому два покупателя не могут купить последний товар одновременно. Правила и оплата разобраны в материале <a href="/blog/sbp-payments-telegram-mini-app/">про приём платежей по СБП</a>.</p>
+      <p><strong>Инфраструктура:</strong> Docker, сервер в РФ (для работы с персональными данными по 152-ФЗ) или зарубежный VPS. Перенос каталога из 1С, МойСклад или таблиц — в статье <a href="/blog/catalog-migration-tma/">про миграцию каталога</a>.</p>
+    </div>
+
+    <!-- ГРАНИЦЫ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Границы</span>
+      <h2>Что входит в разработку, а что нет</h2>
+    </div>
+
+    <div class="scope-grid">
+      <div class="scope in">
+        <h4>Входит</h4>
+        <ul>
+          <li>Проектирование экранов и сценариев</li>
+          <li>Интерфейс на React, адаптив и темы Telegram</li>
+          <li>Сервер на FastAPI + PostgreSQL</li>
+          <li>Оплата по СБП и чеки по 54-ФЗ</li>
+          <li>Валидация initData и защита от оверсейла</li>
+          <li>Интеграции с CRM и складом — по тарифу</li>
+          <li>Тесты на iOS, Android и Desktop</li>
+          <li>Деплой, домен, HTTPS, передача в ваш GitHub</li>
+          <li>30 дней гарантийных исправлений</li>
+        </ul>
+      </div>
+      <div class="scope out">
+        <h4>Не входит</h4>
+        <ul>
+          <li>Сервер: 400–700 ₽ в месяц — оформляется на вас</li>
+          <li>Домен: около 200 ₽ в год</li>
+          <li>Эквайринг: тариф банка, обычно 0.4–0.7% по СБП</li>
+          <li>Платная модель LLM для AI-консультанта</li>
+          <li>Дизайн-макет по брендбуку — от 20 000 ₽</li>
+          <li>Контент: фото, тексты, описания товаров</li>
+          <li>Юридические тексты оферты и политики</li>
+          <li>Продвижение и реклама</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ДЕМО -->
+    <div class="section-head">
+      <span class="section-eyebrow">Демо-стенды</span>
+      <h2>Посмотрите, как это выглядит</h2>
+      <p>Это мои демонстрационные стенды, а не клиентские проекты с замерами конверсии. Они показывают интерфейс и логику работы — открываются внутри Telegram и в браузере.</p>
+    </div>
+
+    <div class="pricing-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <div class="demo-card">
+        <span class="demo-tag">Демо · E-commerce</span>
+        <h4>Магазин с оплатой по СБП</h4>
+        <p>Каталог, корзина, оформление заказа и оплата в один клик.</p>
+        <a href="https://t.me/radeevich_bot/app" target="_blank" rel="noopener">Открыть в Telegram ↗</a>
+      </div>
+      <div class="demo-card">
+        <span class="demo-tag">Демо · E-commerce &amp; Услуги</span>
+        <h4>Aroma Atelier · Парфюмерия</h4>
+        <p>Каталог отливантов, выбор 1/5/10 мл, сбор сетов и защита остатков.</p>
+        <a href="/parfum/">Открыть стенд ↗</a>
+      </div>
+      <div class="demo-card">
+        <span class="demo-tag">Демо · B2B</span>
+        <h4>Техника и опт</h4>
+        <p>Второй стенд с другой структурой каталога и логикой заявки.</p>
+        <a href="/tech/">Открыть стенд ↗</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section-head">
+      <span class="section-eyebrow">Вопросы</span>
+      <h2>Частые вопросы о разработке Mini App</h2>
+    </div>
+
+    <div class="faq-grid">
+      <details class="faq-card">
+        <summary>Что такое Telegram Mini App простыми словами?</summary>
+        <div class="faq-answer">
+          <p>Telegram Mini App — это полноценное веб-приложение, которое открывается внутри Telegram по кнопке в боте. Пользователю не нужно ничего скачивать: витрина, каталог, корзина и оплата работают прямо в мессенджере.</p>
+          <p>Технически это обычный сайт на React, который загружается в WebView Telegram и получает данные пользователя через <code>initData</code>.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Сколько стоит разработка и сколько занимает время?</summary>
+        <div class="faq-answer">
+          <p>Магазин с витриной, корзиной и оплатой по СБП — <strong>59 900 ₽</strong> и <strong>3–5 рабочих дней</strong>. Чат-бот — 29 900 ₽ за 48 часов. Mini App с AI-консультантом — 99 000 ₽ за 5–7 рабочих дней. B2B-система с 1С — от 149 000 ₽ за 7–10 рабочих дней.</p>
+          <p>Цена фиксируется в договоре до начала работ. Полный состав тарифов — на <a href="/price/">странице цен</a>.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Чем это лучше мобильного приложения?</summary>
+        <div class="faq-answer">
+          <p>Три отличия, которые влияют на деньги. Первое: нет барьера установки — приложение открывается в один клик из чата, а не после скачивания 80 МБ из стора.</p>
+          <p>Второе: нет комиссии 15–30%, которую Apple и Google удерживают с цифровых продаж. Третье: сроки и стоимость — 3–5 рабочих дней и 59 900 ₽ против 4–6 месяцев и 1 500 000–3 500 000 ₽ у нативного приложения.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Нужен ли отдельный сервер и сколько он стоит?</summary>
+        <div class="faq-answer">
+          <p>Да, Mini App требует сервер для бэкенда: валидации initData, хранения заказов и обработки платежей. Подходит VPS за <strong>400–700 ₽ в месяц</strong> в российском дата-центре или зарубежный, если нет требований по 152-ФЗ.</p>
+          <p>Сервер оформляется на вас. Я не перепродаю инфраструктуру и не беру на неё наценку.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Как устроен приём оплаты по СБП?</summary>
+        <div class="faq-answer">
+          <p>Приложение создаёт заказ на сервере и получает ссылку на оплату через API банка. Пользователь подтверждает платёж в приложении своего банка по Face ID или отпечатку — без ввода 16 цифр карты.</p>
+          <p>Банк отправляет вебхук на сервер, подпись проверяется по HMAC, заказ переводится в статус «оплачен», а чек по 54-ФЗ уходит клиенту в чат Telegram. Ставка по СБП — обычно <strong>0.4–0.7%</strong> против 2.2–3.2% у карточного эквайринга.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Где хранятся персональные данные покупателей?</summary>
+        <div class="faq-answer">
+          <p>В вашей базе PostgreSQL на вашем сервере. Если бизнес работает с персональными данными российских граждан, сервер размещается в дата-центре на территории РФ — это требование 152-ФЗ.</p>
+          <p>Доступ к базе есть только у вас; при передаче проекта передаются все доступы и инструкции по резервному копированию.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Можно ли обновлять каталог без программиста?</summary>
+        <div class="faq-answer">
+          <p>Да. В тариф входит админ-панель, где вы меняете товары, цены, остатки и статусы заказов.</p>
+          <p>Если каталог уже ведётся в 1С, МойСклад или Google Таблицах, настраивается автоматическая синхронизация — данные подтягиваются без ручной работы.</p>
+        </div>
+      </details>
+
+      <details class="faq-card">
+        <summary>Работает ли Mini App на компьютере и в вебе?</summary>
+        <div class="faq-answer">
+          <p>Да. Mini App открывается в Telegram Desktop и Telegram Web, а также может работать как обычный сайт в браузере — это тот же React-интерфейс.</p>
+          <p>Именно поэтому Mini App часто используют как замену мобильному приложению и PWA одновременно, не поддерживая три отдельные кодовые базы.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ФОРМА -->
+    <div class="lead-form-section" id="order-form" style="margin: 50px 0 20px;">
+      <div style="background: linear-gradient(145deg, rgba(16, 22, 36, 0.95), rgba(11, 15, 25, 0.98)); border: 1px solid var(--border-accent); border-radius: 16px; padding: clamp(20px, 3.5vw, 36px); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);">
+        <div style="text-align: center; max-width: 580px; margin: 0 auto 22px;">
+          <span style="font-size: 11px; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; background: rgba(56, 189, 248, 0.1); padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px;">Прямой контакт</span>
+          <h2 style="font-size: clamp(21px, 3.2vw, 27px); margin: 0 0 9px; letter-spacing: -.02em;">Обсудим ваш проект</h2>
+          <p style="color: var(--text-muted); font-size: 14.5px; margin: 0;">Напишите пару строк о задаче — вернусь с оценкой и сроком. Обычно это занимает 15–30 минут.</p>
+        </div>
+
+        <form id="leadCaptureForm" onsubmit="handleLandingLead(event)" style="max-width: 580px; margin: 0 auto;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label for="leadName" style="display: block; font-size: 12px; font-weight: 650; color: #cbd5e1; margin-bottom: 5px;">Ваше имя</label>
+              <input type="text" name="website" id="leadWebsite" style="display:none !important;" tabindex="-1" autocomplete="off">
+          <input type="text" id="leadName" name="name" required placeholder="Константин" autocomplete="name" style="width: 100%; background: #06080e; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 11px 13px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+            </div>
+            <div>
+              <label for="leadContact" style="display: block; font-size: 12px; font-weight: 650; color: #cbd5e1; margin-bottom: 5px;">Telegram или телефон</label>
+              <input type="text" id="leadContact" name="contact" required placeholder="@username или +7..." autocomplete="tel" style="width: 100%; background: #06080e; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 11px 13px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+            </div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <label for="leadTier" style="display: block; font-size: 12px; font-weight: 650; color: #cbd5e1; margin-bottom: 5px;">Что интересует</label>
+            <select id="leadTier" name="tier" style="width: 100%; background: #06080e; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 11px 13px; color: #fff; font-size: 14px; outline: none; box-sizing: border-box;">
+              <option value="TMA Магазин (59 900 ₽)" selected>Telegram Mini App магазин под ключ (59 900 ₽)</option>
+              <option value="Чат-бот и воронка (29 900 ₽)">Чат-бот записи и квалификации (29 900 ₽)</option>
+              <option value="Mini App + AI-Консультант (99 000 ₽)">Mini App + AI-консультант 24/7 (99 000 ₽)</option>
+              <option value="B2B Кастом и 1С (от 149 000 ₽)">B2B-система, интеграция с 1С/МойСклад (от 149 000 ₽)</option>
+              <option value="Экспресс-аудит и ТЗ (9 900 ₽)">Экспресс-аудит и ТЗ за 24–48 часов (9 900 ₽)</option>
+              <option value="Свой вариант / нужна консультация">Свой вариант — нужна консультация</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label for="leadTask" style="display: block; font-size: 12px; font-weight: 650; color: #cbd5e1; margin-bottom: 5px;">Кратко о задаче или ссылка на сайт / канал</label>
+            <textarea id="leadTask" name="task" rows="3" placeholder="Магазин косметики, 150 товаров, нужна оплата по СБП и выгрузка в МойСклад..." style="width: 100%; background: #06080e; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 11px 13px; color: #fff; font-size: 14px; outline: none; resize: vertical; box-sizing: border-box;"></textarea>
+          </div>
+
+          <button type="submit" id="leadSubmitBtn" style="width: 100%; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #04121e; border: none; font-size: 15px; font-weight: 750; border-radius: 10px; padding: 13px 20px; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.28);">
+            Отправить заявку →
+          </button>
+
+          <div id="leadSuccessMsg" style="display: none; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); border-radius: 8px; padding: 14px; text-align: center; color: #34d399; font-size: 14px; font-weight: 650; margin-top: 14px;">
+            ✅ Заявка отправлена. Я свяжусь с вами в течение 15–30 минут в Telegram.
+          </div>
+
+          <div id="leadErrorMsg" class="kbd-err">
+            Не удалось отправить заявку — сервер не отвечает. Напишите напрямую в Telegram, сообщение не потеряется.
+          </div>
+
+          <div style="text-align: center; margin-top: 14px;">
+            <a href="https://t.me/radeevich" target="_blank" rel="noopener" style="color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+              <span>Или написать напрямую в Telegram @radeevich</span>
+              <span>↗</span>
+            </a>
+          </div>
+          <p style="font-size: 11.5px; color: var(--text-dim); text-align: center; margin: 12px 0 0; line-height: 1.5;">
+            Нажимая «Отправить заявку», вы соглашаетесь с
+            <a href="/legal/privacy/" style="color: var(--text-muted); text-decoration: underline;">политикой обработки персональных данных</a>.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- ПЕРЕЛИНКОВКА -->
+    <div class="section-head">
+      <span class="section-eyebrow">База знаний</span>
+      <h2>Разобраться глубже</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-file-text"/></svg> Архитектура на FastAPI и React</h4>
+        <p>Валидация initData, защита от оверсейла, zero-cost serverless.</p>
+        <p style="margin-top:10px;"><a href="/blog/telegram-mini-app-architecture-fastapi-react/">Читать →</a></p>
+      </div>
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-credit-card"/></svg> Приём платежей по СБП</h4>
+        <p>Комиссия 0.4–0.7%, вебхуки, чеки по 54-ФЗ.</p>
+        <p style="margin-top:10px;"><a href="/blog/sbp-payments-telegram-mini-app/">Читать →</a></p>
+      </div>
+      <div class="fit-card">
+        <h4><svg class="ic" aria-hidden="true"><use href="#ic-package"/></svg> Перенос каталога в TMA</h4>
+        <p>Синхронизация с 1С, МойСклад и Google Таблицами.</p>
+        <p style="margin-top:10px;"><a href="/blog/catalog-migration-tma/">Читать →</a></p>
+      </div>
+      <div class="fit-card">
+        <h4>⚖️ TMA против мобильного приложения</h4>
+        <p>Сравнение стоимости, конверсии и LTV в 2026 году.</p>
+        <p style="margin-top:10px;"><a href="/blog/tma-vs-mobile-app-2026/">Читать →</a></p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/price/">Цены и условия</a></li><li><a href="/cases/">Демо-стенды</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Инженерный блог</a></li><li><a href="/services/catalog-orders/">Магазин и заказы</a></li><li><a href="/services/online-booking/">Запись и бронь</a></li><li><a href="/services/b2b-cabinet/">B2B-кабинет</a></li></ul>
+  <a class="snl-tg" href="https://t.me/radeevich" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg> Написать в Telegram</a>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="/">Главная</a>
+    <a href="/telegram-mini-app/">Разработка TMA</a>
+    <a href="/price/">Цены &amp; Тарифы</a>
+    <a href="/blog/">Инженерный блог</a>
+    <a href="/legal/offer/">Публичная оферта</a>
+    <a href="/legal/privacy/">Политика конфиденциальности</a>
+    <a href="https://t.me/radeevich" target="_blank" rel="noopener">Telegram (@radeevich)</a>
+  </div>
+  <p>© 2026 Юрий Радеевич · интегратор AI-решений и fullstack-архитектор. Работаю удалённо по России.</p>
+</footer>
+
+</body>
+</html>

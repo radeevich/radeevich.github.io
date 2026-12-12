@@ -1,0 +1,96 @@
+{
+  "_comment": "ЕДИНЫЙ ИСТОЧНИК КОММЕРЧЕСКИХ ФАКТОВ. Значения сверены с radeevich.ru/price/ и radeevich.ru/ (тарифные карточки) по состоянию на релиз 9f0e011. Любая правка цен/сроков начинается здесь, затем scripts/check_consistency.py проверяет, что все поверхности совпадают.",
+  "positioning": "интегратор AI-решений и fullstack-архитектор",
+  "offers": [
+    {
+      "id": "audit",
+      "level": 0,
+      "name": "Экспресс-аудит и ТЗ",
+      "price": 9900,
+      "price_label": "9 900 ₽",
+      "price_type": "fixed",
+      "term_label": "24–48 часов",
+      "term_days_working": null,
+      "credit": "100% засчитывается при старте"
+    },
+    {
+      "id": "start",
+      "level": 1,
+      "name": "Чат-бот, квиз или воронка",
+      "price": 29900,
+      "price_label": "29 900 ₽",
+      "price_type": "fixed",
+      "term_label": "48 часов",
+      "term_days_working": null
+    },
+    {
+      "id": "sales",
+      "level": 2,
+      "name": "Mini App-магазин / Telegram Mini App с СБП",
+      "price": 59900,
+      "price_label": "59 900 ₽",
+      "price_type": "fixed",
+      "term_label": "3–5 рабочих дней",
+      "term_days_working": [3, 5]
+    },
+    {
+      "id": "system",
+      "level": 3,
+      "name": "Mini App + AI-Консультант",
+      "price": 99000,
+      "price_label": "99 000 ₽",
+      "price_type": "fixed",
+      "term_label": "5–7 рабочих дней",
+      "term_days_working": [5, 7]
+    },
+    {
+      "id": "custom",
+      "level": 4,
+      "name": "B2B / MVP / платформа под ТЗ",
+      "price": 149000,
+      "price_label": "от 149 000 ₽",
+      "price_type": "from",
+      "term_label": "7–10 рабочих дней",
+      "term_days_working": [7, 10]
+    }
+  ],
+  "terms": {
+    "warranty_days": 30,
+    "warranty_label": "30 дней, только ошибки согласованного ТЗ",
+    "payment": "50/50",
+    "payment_label": "стенд проверяется перед приёмкой и финальными 50%",
+    "sbp_percent": "0,4–0,7%",
+    "sbp_note": "зависит от банка и категории бизнеса",
+    "server_from_label": "от 400 ₽/мес",
+    "constructor_range_label": "11 000–25 000 ₽/мес",
+    "constructor_note": "ориентир сравнения, не обещание экономии",
+    "support_1st_month": "1-й месяц поддержки включён при заказе от 59 900 ₽",
+    "support_after_tiers": "4 900 / 9 900 / 19 900 ₽/мес, по желанию"
+  },
+  "banned_claims": [
+    {"pattern": "заменяет\\s+\\d+\\s*%", "reason": "KPI без первичного источника"},
+    {"pattern": "заменя[а-я]*\\s+(?:\\d+\\s*%|70\\s*процент)", "reason": "KPI без первичного источника"},
+    {"pattern": "(?:в|до)\\s+\\d+\\s*[–-]\\s*\\d+\\s*раз\\s+дешевле", "reason": "непроверяемое сравнение"},
+    {"pattern": "\\d+\\s*секунд[а-я]*\\s+без\\s+менеджера", "reason": "непроверяемая метрика"},
+    {"pattern": "0\\s*%\\s*оверсейла", "reason": "абсолютная гарантия"},
+    {"pattern": "\\$\\s*\\d[\\d\\s\\.,]*\\s*[KКк]\\+?\\s*(?:ежемесячн|в месяц)", "reason": "выдуманный клиентский KPI"},
+    {"pattern": "экономи[а-я]*\\s+(?:свыше\\s+)?[\\d\\s]{3,}\\s*₽", "reason": "обещание экономии без источника"},
+    {"pattern": "средний\\s+чек\\s+вырос", "reason": "KPI без первичного источника"},
+    {"pattern": "возврат\\s+\\d+\\s*[–-]\\s*\\d+\\s*%\\s+ушедших", "reason": "KPI без первичного источника"},
+    {"pattern": "окупаемост[а-я]*\\s+за\\s+\\d", "reason": "обещание окупаемости"},
+    {"pattern": "\\b\\d+\\s*мс\\s+(?:latency|отклик)", "reason": "непроверяемая метрика"},
+    {"pattern": "до\\s+70\\s*%\\s+чека", "reason": "агрессивное сравнение без источника"}
+  ],
+  "banned_durations": [
+    {"pattern": "(?<!рабочих )(?<!рабочих\\s)3\\s*[–-]\\s*5\\s*дней", "canonical": "3–5 рабочих дней", "note": "срок уровня 2"},
+    {"pattern": "(?<!рабочих )5\\s*[–-]\\s*7\\s*дней", "canonical": "5–7 рабочих дней", "note": "срок уровня 3"},
+    {"pattern": "(?<!рабочих )7\\s*[–-]\\s*10\\s*дней", "canonical": "7–10 рабочих дней", "note": "срок уровня 4"},
+    {"pattern": "\\b72\\s*час", "canonical": "3–5 рабочих дней", "note": "устаревший срок уровня 2"},
+    {"pattern": "\\b1\\s*[–-]\\s*2\\s*недел", "canonical": "7–10 рабочих дней", "note": "устаревший срок уровня 4"},
+    {"pattern": "(?<!\\d\\s)24\\s*часа(?!.*маринован)", "canonical": "24–48 часов", "note": "срок уровня 0"}
+  ],
+  "generated_blocks": [
+    {"file": "llms.txt", "region": "pricing"},
+    {"file": "llms-full.txt", "region": "pricing"}
+  ]
+}

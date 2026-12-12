@@ -1,0 +1,72 @@
+name: check-consistency
+
+# Единый контроль коммерческих фактов и технической целостности сайта.
+# Пока GitHub Pages — единственный путь в прод, эта проверка нужна на каждом PR и push.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  facts:
+    name: Цены, сроки и заявления
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Проверка согласованности фактов
+        run: python3 scripts/check_consistency.py
+
+      - name: Валидация JSON-файлов
+        run: python3 -c "import json;[json.load(open(f,encoding='utf-8')) for f in ['pricing.json','scripts/canonical_facts.json','scripts/blog_content_queue.json','blog/_articles.json','scripts/services_data.json']]"
+
+      - name: Блог собран из blog/_articles.json
+        run: python3 scripts/build_blog.py --check
+
+      - name: Сервисные страницы собраны из services_data.json
+        run: python3 scripts/build_services.py --check
+
+      - name: Блок переходов на месте на всех страницах
+        run: python3 scripts/site_nav.py --check
+
+      - name: Версии CSS в ссылках актуальны
+        run: python3 scripts/version_assets.py --check
+
+      - name: sitemap.xml актуален, lastmod на месте
+        run: python3 scripts/build_sitemap.py --check
+
+      - name: Счётчик Метрики на всех страницах
+        run: python3 scripts/install_metrika.py --check
+
+  markup:
+    name: Разметка и скрипты
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: JSON-LD, inline-скрипты, внутренние ссылки
+        run: python3 scripts/check_markup.py
+
+  deny-claims:
+    name: Запрещённые заявления
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep по денилисту заявлений
+        run: |
+          python3 scripts/check_consistency.py --strict 2>&1 | tail -40
+          python3 scripts/check_consistency.py --strict >/dev/null

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сколько стоит Telegram Mini App: как формируется смета · Блог Юрия Радеевича</title>
+<meta name="description" content="Из чего складывается стоимость Telegram Mini App: состав работ, часы, интеграции и что считать до старта. Без обещаний окупаемости.">
+<link rel="canonical" href="https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Сколько стоит Telegram Mini App: как формируется смета">
+<meta property="og:description" content="Из чего складывается стоимость Telegram Mini App: состав работ, часы, интеграции и что считать до старта. Без обещаний окупаемости.">
+<meta property="og:url" content="https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/">
+<meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type": "TechArticle", "headline": "Сколько стоит Telegram Mini App: как формируется смета", "description": "Из чего складывается стоимость Telegram Mini App: состав работ, часы, интеграции и что считать до старта. Без обещаний окупаемости.", "inLanguage": "ru-RU", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/", "author": {"@type": "Person", "name": "Юрий Радеевич", "url": "https://radeevich.ru/", "jobTitle": "Интегратор AI-решений и fullstack-архитектор"}, "publisher": {"@type": "Person", "name": "Юрий Радеевич"}},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли уложиться в меньшую сумму?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если сократить первую версию: например, начать с каталога и заявки без онлайн-оплаты, а оплату добавить вторым этапом. Это честнее, чем сжимать срок или убирать проверки."}}, {"@type": "Question", "name": "Зачем платить за аудит и ТЗ?", "acceptedAnswer": {"@type": "Answer", "text": "Аудит фиксирует процесс, источник данных, роли и границы первой версии. Итог — документ, по которому можно сравнивать подрядчиков. Сумма засчитывается при старте разработки."}}, {"@type": "Question", "name": "Почему сроки указаны в рабочих днях?", "acceptedAnswer": {"@type": "Answer", "text": "Потому что выходные и праздники не являются рабочим временем. Формулировка без слова «рабочих» звучит короче, но обещает больше: если между стартом и сдачей попадают выходные, календарный срок и срок в рабочих днях расходятся."}}, {"@type": "Question", "name": "Входит ли поддержка после сдачи?", "acceptedAnswer": {"@type": "Answer", "text": "30 дней гарантии на ошибки согласованного ТЗ. При заказе от 59 900 ₽ в пакет включён первый месяц поддержки; далее — по выбору."}}]}]}</script>
+<style>
+:root{--bg:#070b14;--card:#101827;--text:#edf5ff;--muted:#a7b6cc;--line:#24324a;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Arial,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}
+header,footer{padding:24px 0;color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:var(--accent)}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+article{padding:48px 0}
+.tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;margin:14px 0 17px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.28;margin:0 0 12px}
+.lead{font-size:19px;color:#d2def0;margin-bottom:30px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.notice{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;color:#d7e6f8;margin-bottom:26px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:10px}
+.table-hint{display:none;font-size:12px;color:var(--muted);margin:16px 0 -10px}
+@media(max-width:680px){.table-hint{display:block}}
+.data-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(56,189,248,.08);font-weight:700}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:rgba(56,189,248,.1);padding:1px 5px;border-radius:4px;font-size:.92em}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(16,24,39,.6)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:#c7d5e6}
+.related ul{padding-left:20px}
+.cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03111c;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+@media(max-width:580px){header{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<div class="wrap">
+<header>
+<a class="brand" href="/">Юрий Радеевич</a>
+<span><a href="/blog/">Блог</a> · <a href="/price/">Цены</a> · <a href="/checklist/">Чек-лист</a></span>
+</header>
+<article>
+<div class="tag">Бизнес & Смета · 17 ноября 2026 · ⏱️ 4 мин чтения</div>
+<h1>Сколько стоит Telegram Mini App: как формируется смета</h1>
+<p class="lead">Стоимость Mini App — это не цена «за приложение», а сумма конкретных работ: интерфейс, серверная часть, оплата, интеграции и приёмка. Ниже — как читать любую смету, включая мою.</p>
+<div class="notice">Разбор описывает структуру затрат. Он не является прогнозом окупаемости, выручки или экономии: итоговый состав работ зависит от вашего процесса.</div>
+<section><h2>Почему «цена за Mini App» ничего не значит</h2><p>В запросах на разработку обычно приходит одна цифра: «сколько стоит Mini App». Ответить на неё честно нельзя, потому что за одинаковыми словами скрываются разные продукты. Витрина из десяти товаров с оплатой и оптовый кабинет с дилерскими ценами, 1С и ролями — это разные системы, хотя обе открываются внутри Telegram.</p><p>Поэтому смета начинается не с цены, а с границ: какие сценарии входят в первую версию, какие остаются за рамками, что считается результатом приёмки.</p></section><section><h2>Из чего состоит смета</h2><p>Практически любая оценка раскладывается на пять блоков. Если в смете какого-то блока нет, скорее всего он «забыт» и появится позже как доплата.</p><div class="table-hint">← таблицу можно прокрутить вбок →</div><div class="table-scroll"><table class="data-table"><thead><tr><th>Блок</th><th>Что включает</th><th>От чего зависит объём</th></tr></thead><tbody><tr><td>Интерфейс</td><td>Каталог, карточка, корзина, заказ, состояния ошибок</td><td>Число экранов и вариантов товара</td></tr><tr><td>Серверная часть</td><td>API, база данных, заказы, остатки</td><td>Наличие резервирования и статусов</td></tr><tr><td>Оплата</td><td>СБП или эквайринг, вебхуки, чеки</td><td>Банк, схема фискализации</td></tr><tr><td>Интеграции</td><td>1С, МойСклад, CRM, таблицы</td><td>Наличие API и качество данных</td></tr><tr><td>Приёмка</td><td>Тестовый стенд, документация, передача</td><td>Требования заказчика к документам</td></tr></tbody></table></div></section><section><h2>Опубликованные цены и что за ними</h2><p>Мои базовые ориентиры опубликованы открыто, чтобы не начинать разговор с «зависит»:</p><ul><li><b>Экспресс-аудит и ТЗ — 9 900 ₽, 24–48 часов.</b> Сумма засчитывается при старте разработки.</li><li><b>Чат-бот, квиз или воронка — 29 900 ₽, 48 часов.</b> Сценарий без витрины и корзины.</li><li><b>Mini App-магазин с оплатой по СБП — 59 900 ₽, 3–5 рабочих дней.</b> Каталог, корзина, оплата, базовая админка.</li><li><b>Mini App + AI-консультант — 99 000 ₽, 5–7 рабочих дней.</b> Добавляется работа с базой знаний и правилами эскалации.</li><li><b>B2B-кабинет или MVP — от 149 000 ₽, 7–10 рабочих дней.</b> Роли, документы, интеграции, индивидуальная архитектура.</li></ul><p>Это стоимость базового состава, а не «всё включено». Отклонения в обе стороны возникают из-за интеграций и объёма данных — и фиксируются до старта, а не после.</p></section><section><h2>Что обычно не входит и почему это нормально</h2><p>Список того, что не входит, важнее списка того, что входит, — он защищает обе стороны:</p><ul><li><b>Сервер и внешние сервисы</b> — оплачиваются заказчиком напрямую. Ориентир — от 400 ₽/мес, точная сумма зависит от нагрузки.</li><li><b>Комиссия эквайринга</b> — отдельная ставка банка. По СБП ориентир 0,4–0,7% и зависит от банка и категории бизнеса.</li><li><b>Контент</b> — тексты, фото, описания товаров. Если их нет, это отдельный этап.</li><li><b>Работы вне согласованного ТЗ</b> — оцениваются отдельно после приёмки.</li></ul></section><section><h2>Пять вопросов, которые проверяют любую смету</h2><ol><li>Покажите список экранов и сценариев, которые входят в цену.</li><li>Что именно входит в приёмку и по каким критериям её проводят?</li><li>Какие интеграции входят, а какие оцениваются отдельно?</li><li>Что будет, если в процессе обнаружится, что данных в 1С нет в нужном виде?</li><li>Кому принадлежит код и доступы после сдачи?</li></ol><p>Если на любой из вопросов отвечают «обсудим позже» — это риск, а не гибкость. Пятый вопрос у меня имеет однозначный ответ: 100% кода, базы и документации передаются заказчику.</p></section><section><h2>Как сравнить два предложения корректно</h2><p>Сравнивать нужно не итоговую цифру, а состав при одинаковой задаче. Два предложения сопоставимы, если совпадают: список сценариев, набор интеграций, требования к приёмке и условия владения кодом. Если этого нет, меньшая цифра чаще означает меньший объём, а не более выгодную цену.</p><p>Отдельно стоит уточнить регулярные расходы: платформа-конструктор обычно требует ежемесячной платы (ориентир рынка — 11 000–25 000 ₽/мес), а собственный код — оплату сервера. Это разные модели владения, а не «дороже» и «дешевле».</p></section>
+<section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Можно ли уложиться в меньшую сумму?</summary><p>Да, если сократить первую версию: например, начать с каталога и заявки без онлайн-оплаты, а оплату добавить вторым этапом. Это честнее, чем сжимать срок или убирать проверки.</p></details><details class="faq"><summary>Зачем платить за аудит и ТЗ?</summary><p>Аудит фиксирует процесс, источник данных, роли и границы первой версии. Итог — документ, по которому можно сравнивать подрядчиков. Сумма засчитывается при старте разработки.</p></details><details class="faq"><summary>Почему сроки указаны в рабочих днях?</summary><p>Потому что выходные и праздники не являются рабочим временем. Формулировка без слова «рабочих» звучит короче, но обещает больше: если между стартом и сдачей попадают выходные, календарный срок и срок в рабочих днях расходятся.</p></details><details class="faq"><summary>Входит ли поддержка после сдачи?</summary><p>30 дней гарантии на ошибки согласованного ТЗ. При заказе от 59 900 ₽ в пакет включён первый месяц поддержки; далее — по выбору.</p></details></section>
+<section class="related"><h2>Смежный сценарий</h2><p><a href="/services/online-booking/">Запись и бронь в Telegram →</a> — состав работ, границы и условия по этому направлению.</p></section>
+<section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/tma-vs-mobile-app-2026/">Telegram Mini App и мобильное приложение: как выбрать формат</a></li><li><a href="/blog/catalog-migration-tma/">Перенос каталога в Telegram Mini App: вопросы к 1С, МойСклад и таблицам</a></li></ul></section>
+<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=skolko-stoit-telegram-mini-app">Посмотреть условия и состав работ →</a>
+</article>
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer>Юрий Радеевич · интегратор AI-решений и fullstack-архитектор · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
+</div>
+</body>
+</html>

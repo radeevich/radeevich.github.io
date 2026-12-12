@@ -1,0 +1,152 @@
+
+/* Exo 2 только для заголовков — те же локальные файлы, что и на основном сайте.
+   Вариативный шрифт: два файла по 60 КБ покрывают начертания 600–800. */
+@font-face {
+  font-family: "Exo 2";
+  src: url("/assets/fonts/exo2-var-cyrillic.woff2") format("woff2-variations"),
+       url("/assets/fonts/exo2-var-cyrillic.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Exo 2";
+  src: url("/assets/fonts/exo2-var-latin.woff2") format("woff2-variations"),
+       url("/assets/fonts/exo2-var-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+h1, h2, h3, h4 { font-family: "Exo 2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; letter-spacing: -0.01em; }
+/* Signal TMA skin — lightweight, local-only and safe for Telegram WebView. */
+:root {
+  --tma-ink: #050911;
+  --tma-panel: rgba(10, 21, 35, .84);
+  --tma-line: rgba(116, 219, 255, .17);
+  --tma-cyan: #68dcff;
+  --tma-ice: #effaff;
+  --tma-lime: #a7ffbd;
+}
+
+body.mode-tma {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--tma-ink) !important;
+  background-image:
+    radial-gradient(ellipse 100% 36% at 50% -5%, rgba(65, 184, 255, .19), transparent 72%),
+    radial-gradient(ellipse 55% 25% at 110% 32%, rgba(119, 255, 182, .07), transparent 70%) !important;
+}
+body.mode-tma::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background-image:
+    linear-gradient(rgba(140, 224, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 224, 255, .07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, black, transparent 76%);
+}
+
+.top-bar {
+  position: relative;
+  padding: 10px 0 17px !important;
+  border-bottom-color: var(--tma-line) !important;
+}
+.top-bar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tma-cyan), transparent);
+}
+.avatar-sm {
+  border-color: rgba(104, 220, 255, .7) !important;
+  box-shadow: 0 0 18px rgba(94, 213, 255, .22) !important;
+}
+.brand-title { letter-spacing: -.02em; }
+.brand-subtitle { color: #9cc9dd !important; letter-spacing: .05em; }
+.status-pill {
+  color: var(--tma-lime) !important;
+  background: rgba(167, 255, 189, .07) !important;
+  border-color: rgba(167, 255, 189, .24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.status-pill .beacon { background: var(--tma-lime) !important; box-shadow: 0 0 9px var(--tma-lime) !important; }
+
+#tab-home { position: relative; }
+#tab-home::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -32px;
+  right: -92px;
+  width: 255px;
+  height: 255px;
+  border: 1px solid rgba(104, 220, 255, .13);
+  border-radius: 50%;
+  box-shadow: 0 0 0 28px rgba(104, 220, 255, .025), 0 0 0 56px rgba(104, 220, 255, .018);
+}
+.hero-kicker {
+  width: fit-content;
+  padding: 6px 9px;
+  border: 1px solid rgba(104, 220, 255, .25);
+  border-radius: 999px;
+  background: rgba(8, 26, 40, .48);
+}
+.hero-h1 {
+  font-size: clamp(27px, 8.2vw, 39px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.052em !important;
+  text-wrap: balance;
+}
+.hero-h1 span.gradient {
+  background: linear-gradient(108deg, #e5f8ff, #68dcff 55%, #a7ffbd) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+.hero-p { color: #b8cbd9 !important; }
+.hero-manifest-pill-tma,
+.agency-pill-tma {
+  border-color: rgba(104, 220, 255, .2) !important;
+  background: rgba(10, 28, 42, .68) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.proof-box, .tw-card, .bento-tma-card, .tma-tier-card, .sla-tma-card,
+.case-tma-card, .calc-result-panel, .loss-tma-input-card, .loss-tma-res-card,
+.tco-card-tma, .about-author-card, .cyber-card, .finder-box-tma {
+  border-color: var(--tma-line) !important;
+  background-color: var(--tma-panel) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 13px 30px rgba(0,0,0,.16);
+}
+.proof-box:nth-child(1), .proof-box:nth-child(2) { background-image: linear-gradient(145deg, rgba(69, 186, 255, .13), transparent 72%) !important; }
+.proof-val { color: var(--tma-ice) !important; letter-spacing: -.04em; }
+.tw-card { overflow: hidden; position: relative; }
+/* .tw-card::after (светящаяся нить на right:12%) удалён: проходила вертикалью
+   через цену и заголовок и читалась как дефект. Не возвращать без проверки
+   скриншота карточки. */
+.bento-tma-card, .tma-tier-card, .case-tma-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.bento-tma-card:active, .tma-tier-card:active, .case-tma-card:active { transform: scale(.985); border-color: rgba(104,220,255,.5) !important; }
+
+.bottom-nav {
+  border-top-color: rgba(104, 220, 255, .16) !important;
+  background: rgba(5, 13, 22, .92) !important;
+  box-shadow: 0 -16px 34px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.035);
+  backdrop-filter: blur(17px);
+  -webkit-backdrop-filter: blur(17px);
+}
+.nav-tab-btn { color: #8da4b7 !important; }
+.nav-tab-btn.active { color: var(--tma-cyan) !important; }
+.nav-tab-btn.active::before { background: var(--tma-cyan) !important; box-shadow: 0 0 10px var(--tma-cyan); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

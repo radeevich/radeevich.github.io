@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, follow">
+<title>Калькулятор сметы · Юрий Радеевич · Telegram Bot API 10.4</title>
+<style>
+  :root {
+    --bg: #18222d;
+    --card: #213040;
+    --accent: #38bdf8;
+    --accent-grad: linear-gradient(135deg, #0284c7, #38bdf8);
+    --green: #4ade80;
+    --text: #ffffff;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow-x: hidden;
+  }
+  .widget-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  }
+  .widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .widget-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .widget-pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+  }
+  .widget-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .widget-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .step-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    margin: 8px 0 6px;
+  }
+
+  /* Core Tier Grid */
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tier-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tier-btn.active {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  }
+  .tier-btn-name {
+    font-weight: 700;
+    color: #f1f5f9;
+  }
+  .tier-btn-price {
+    font-size: 10px;
+    color: var(--green);
+    font-family: monospace;
+  }
+
+  /* Options list */
+  .opt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 10px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .opt-row:active {
+    background: rgba(255, 255, 255, 0.07);
+  }
+  .opt-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .opt-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #f1f5f9;
+  }
+  .opt-price {
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .toggle {
+    width: 34px;
+    height: 18px;
+    background: #334155;
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.2s;
+  }
+  .toggle.on {
+    background: var(--green);
+  }
+  .toggle.on::after {
+    transform: translateX(16px);
+  }
+
+  /* Result Box */
+  .result-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .res-meta {
+    display: flex;
+    flex-direction: column;
+  }
+  .res-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .res-term {
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 600;
+  }
+  .res-sum {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--green);
+    font-family: monospace;
+  }
+
+  .guar-pill {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  /* Action button */
+  .action-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--accent-grad);
+    border: none;
+    color: #06080e;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 11px;
+    border-radius: 9px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    transition: transform 0.1s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .action-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+  }
+
+  .tech-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 9px;
+    color: #64748b;
+    font-family: monospace;
+  }
+</style>
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+
+<div class="widget-box">
+  <div class="widget-header">
+    <div>
+      <div class="widget-title">Конфигуратор сметы проекта</div>
+      <div class="widget-subtitle">Инженер Юрий Радеевич · @radeevich</div>
+    </div>
+    <div class="widget-badge">
+      <span class="widget-pulse"></span>
+      Bot API 10.4
+    </div>
+  </div>
+
+  <div class="step-lbl">1. Базовое решение</div>
+  <div class="tiers-grid">
+    <button class="tier-btn" onclick="selectType(29900, 'Чат-бот / Воронка', '48 часов', this)">
+      <span class="tier-btn-name">Чат-бот / Воронка</span>
+      <span class="tier-btn-price">29 900 ₽</span>
+    </button>
+    <button class="tier-btn active" onclick="selectType(59900, 'Telegram Mini App', '3–5 рабочих дней', this)">
+      <span class="tier-btn-name">Mini App (Хит ⭐)</span>
+      <span class="tier-btn-price">59 900 ₽</span>
+    </button>
+    <button class="tier-btn" onclick="selectType(99000, 'Mini App + AI 24/7', '5 дней', this)">
+      <span class="tier-btn-name">TMA + AI-Консультант</span>
+      <span class="tier-btn-price">99 000 ₽</span>
+    </button>
+    <button class="tier-btn" onclick="selectType(149000, 'B2B Платформа / MVP', '1–2 нед', this)">
+      <span class="tier-btn-name">B2B Платформа / MVP</span>
+      <span class="tier-btn-price">от 149 000 ₽</span>
+    </button>
+  </div>
+
+  <div class="step-lbl">2. Дополнительные модули</div>
+  <div class="opt-row" onclick="toggleOption('sbp', 10000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Оплата СБП / картой в 1 клик</span>
+      <span class="opt-price">Доп. опция: приём платежей ЮKassa / Т-Банк (+10 000 ₽)</span>
+    </div>
+    <div class="toggle on" id="toggle-sbp"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('crm', 15000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Интеграция CRM / МойСклад</span>
+      <span class="opt-price">Доп. опция: автовыгрузка заказов и лидов (+15 000 ₽)</span>
+    </div>
+    <div class="toggle" id="toggle-crm"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('push', 6000, this)">
+    <div class="opt-info">
+      <span class="opt-name">Push-уведомления и автовозврат корзин</span>
+      <span class="opt-price">Доп. опция: напоминания о корзине (+6 000 ₽)</span>
+    </div>
+    <div class="toggle on" id="toggle-push"></div>
+  </div>
+
+  <div class="opt-row" onclick="toggleOption('rag', 25000, this)">
+    <div class="opt-info">
+      <span class="opt-name">База знаний RAG без галлюцинаций</span>
+      <span class="opt-price">Доп. опция: обучение AI на документах компании (+25 000 ₽)</span>
+    </div>
+    <div class="toggle" id="toggle-rag"></div>
+  </div>
+
+  <!-- Result box -->
+  <div class="result-box">
+    <div class="res-meta">
+      <span class="res-label" id="res-type-label">Telegram Mini App + Опции</span>
+      <span class="res-term" id="res-term-label">⏱️ Срок: 3–5 рабочих дней</span>
+    </div>
+    <div class="res-sum" id="res-sum-label">75 900 ₽</div>
+  </div>
+
+  <div class="guar-pill">
+    <span>🛡️ 30 дней официальной гарантии · 100% зачёт аудита за 9 900 ₽</span>
+  </div>
+
+  <button class="action-btn" onclick="sendWidgetResult()">
+    <span>⚡ Зафиксировать смету (аудит 9 900 ₽ в зачёт)</span>
+  </button>
+
+  <div class="tech-footer">
+    <span>QuickJS Sandbox · 3.8 KB</span>
+    <span>0 ms Webview Latency</span>
+  </div>
+</div>
+
+<script>
+  let basePrice = 59900;
+  let baseType = 'Telegram Mini App';
+  let baseTerm = '3–5 рабочих дней';
+
+  const addons = {
+    sbp: { active: true, price: 10000, name: 'СБП в 1 клик' },
+    crm: { active: false, price: 15000, name: 'Интеграция CRM' },
+    push: { active: true, price: 6000, name: 'Push-уведомления и возврат корзин' },
+    rag: { active: false, price: 25000, name: 'База знаний RAG' }
+  };
+
+  function selectType(price, name, term, btn) {
+    basePrice = price;
+    baseType = name;
+    baseTerm = term;
+    document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    calculate();
+  }
+
+  function toggleOption(key, price, row) {
+    addons[key].active = !addons[key].active;
+    const toggleEl = document.getElementById('toggle-' + key);
+    if (addons[key].active) {
+      toggleEl.classList.add('on');
+    } else {
+      toggleEl.classList.remove('on');
+    }
+    calculate();
+  }
+
+  function calculate() {
+    let total = basePrice;
+    for (let k in addons) {
+      if (addons[k].active) total += addons[k].price;
+    }
+
+    const sumFormatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    document.getElementById('res-sum-label').innerText = sumFormatted;
+    document.getElementById('res-type-label').innerText = baseType + (total > basePrice ? ' + Опции' : '');
+    document.getElementById('res-term-label').innerText = '⏱️ Срок: ' + baseTerm;
+
+    try {
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent('widget_data_change', JSON.stringify({
+          total: total,
+          type: baseType,
+          addons: addons
+        }));
+      }
+    } catch(e) {}
+  }
+
+  function sendWidgetResult() {
+    const total = document.getElementById('res-sum-label').innerText;
+    const activeAddons = Object.values(addons).filter(a => a.active).map(a => a.name);
+    const payload = {
+      action: "order_calc",
+      type: baseType,
+      total: total,
+      addons: activeAddons
+    };
+
+    try {
+      if (window.TelegramWebviewProxy && typeof window.TelegramWebviewProxy.postEvent === 'function') {
+        window.TelegramWebviewProxy.postEvent('widget_query', JSON.stringify(payload));
+        return;
+      }
+    } catch(e) {}
+
+    try {
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.sendData) {
+        window.Telegram.WebApp.sendData(JSON.stringify(payload));
+        return;
+      }
+    } catch(e) {}
+
+    const text = encodeURIComponent("Здравствуйте, Юрий! Рассчитал в калькуляторе смету: " + baseType + " на сумму " + total + " (" + activeAddons.join(', ') + "). Готов обсудить аудит и ТЗ за 9900 со 100% зачётом.");
+    window.open("https://t.me/radeevich?text=" + text, "_blank");
+  }
+
+  calculate();
+</script>
+
+</body>
+</html>

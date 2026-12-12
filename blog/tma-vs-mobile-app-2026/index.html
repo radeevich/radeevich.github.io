@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Mini App и мобильное приложение: как выбрать формат · Блог Юрия Радеевича</title>
+<meta name="description" content="Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.">
+<link rel="canonical" href="https://radeevich.ru/blog/tma-vs-mobile-app-2026/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Telegram Mini App и мобильное приложение: как выбрать формат">
+<meta property="og:description" content="Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.">
+<meta property="og:url" content="https://radeevich.ru/blog/tma-vs-mobile-app-2026/">
+<meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type": "TechArticle", "headline": "Telegram Mini App и мобильное приложение: как выбрать формат", "description": "Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.", "inLanguage": "ru-RU", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://radeevich.ru/blog/tma-vs-mobile-app-2026/", "author": {"@type": "Person", "name": "Юрий Радеевич", "url": "https://radeevich.ru/", "jobTitle": "Интегратор AI-решений и fullstack-архитектор"}, "publisher": {"@type": "Person", "name": "Юрий Радеевич"}},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли потом сделать нативное приложение из Mini App?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Если серверная часть отделена от клиента, новый клиент подключается к тому же API. Поэтому архитектуру стоит проектировать так, чтобы клиент не был единственным."}}, {"@type": "Question", "name": "Правда ли, что Mini App дешевле в разработке?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно клиентская часть обходится меньше, потому что не нужно делать и сопровождать две платформы. Но итог зависит от состава работ и интеграций, поэтому сравнивать нужно сметы, а не лозунги."}}, {"@type": "Question", "name": "Нужен ли Mini App свой сервер?", "acceptedAnswer": {"@type": "Answer", "text": "Да, для валидации initData, хранения заказов и обработки платежей. Ориентир расходов — от 400 ₽/мес."}}, {"@type": "Question", "name": "Что будет, если Telegram изменит правила?", "acceptedAnswer": {"@type": "Answer", "text": "Это реальный риск зависимости от платформы. Снижается тем, что код и данные остаются у заказчика, а серверная часть не привязана к Telegram."}}]}]}</script>
+<style>
+:root{--bg:#070b14;--card:#101827;--text:#edf5ff;--muted:#a7b6cc;--line:#24324a;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Arial,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}
+header,footer{padding:24px 0;color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:var(--accent)}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+article{padding:48px 0}
+.tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;margin:14px 0 17px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.28;margin:0 0 12px}
+.lead{font-size:19px;color:#d2def0;margin-bottom:30px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.notice{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;color:#d7e6f8;margin-bottom:26px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:10px}
+.table-hint{display:none;font-size:12px;color:var(--muted);margin:16px 0 -10px}
+@media(max-width:680px){.table-hint{display:block}}
+.data-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(56,189,248,.08);font-weight:700}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:rgba(56,189,248,.1);padding:1px 5px;border-radius:4px;font-size:.92em}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(16,24,39,.6)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:#c7d5e6}
+.related ul{padding-left:20px}
+.cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03111c;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+@media(max-width:580px){header{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<div class="wrap">
+<header>
+<a class="brand" href="/">Юрий Радеевич</a>
+<span><a href="/blog/">Блог</a> · <a href="/price/">Цены</a> · <a href="/checklist/">Чек-лист</a></span>
+</header>
+<article>
+<div class="tag">Бизнес & Выбор формата · 17 ноября 2026 · ⏱️ 3 мин чтения</div>
+<h1>Telegram Mini App и мобильное приложение: как выбрать формат</h1>
+<p class="lead">Mini App и нативное приложение решают разные задачи и стоят по-разному не потому, что одно «лучше», а потому что у них разные ограничения. Ниже — как выбрать осознанно.</p>
+<div class="notice">Материал описывает подход к выбору формата. Он не является гарантией конверсии, экономии или универсального срока разработки.</div>
+<section><h2>Начните с пути клиента, а не с технологии</h2><p>Первый вопрос звучит так: где уже находится аудитория и сколько шагов ей нужно сделать до покупки. Если клиенты общаются в Telegram, Mini App убирает установку приложения из цепочки: человек нажимает кнопку в боте и сразу оказывается в интерфейсе.</p><p>Если же продукт требует аппаратных возможностей, фоновой работы, push-уведомлений вне мессенджера или распространения через сторы — нативное приложение может быть оправдано. Выбор не сводится к «дешевле» и «быстрее».</p></section><section><h2>Сравнение по существу, а не по ярлыкам</h2><div class="table-hint">← таблицу можно прокрутить вбок →</div><div class="table-scroll"><table class="data-table"><thead><tr><th>Критерий</th><th>Telegram Mini App</th><th>Нативное приложение</th></tr></thead><tbody><tr><td>Как попадает к пользователю</td><td>Кнопка в боте или меню чата</td><td>Установка из App Store / Google Play</td></tr><tr><td>Обновления</td><td>Мгновенно, на стороне сервера</td><td>Через ревью и обновление у пользователя</td></tr><tr><td>Платежи</td><td>СБП или эквайринг напрямую</td><td>Встроенные покупки с комиссией стора для цифровых товаров</td></tr><tr><td>Доступ к устройству</td><td>Ограничен WebView</td><td>Полный</td></tr><tr><td>Владение кодом</td><td>Код и база у заказчика</td><td>Код и база у заказчика</td></tr><tr><td>Основная сложность</td><td>Серверная валидация и оплата</td><td>Две платформы, ревью, релизный цикл</td></tr></tbody></table></div></section><section><h2>Платежи: где возникает разница</h2><p>Для физических товаров и услуг разница в платёжных сценариях обычно невелика: и там, и там работает эквайринг или СБП. Существенное различие появляется на цифровых товарах: правила магазинов приложений требуют использовать встроенные покупки и удерживают комиссию (по публичным правилам — в диапазоне 15–30% в зависимости от условий и программы разработчика).</p><p>В Mini App платёж идёт напрямую через банк: по СБП ориентир 0,4–0,7% и зависит от банка и категории бизнеса. Это не «бесплатно», а другая схема — и её нужно проверять под конкретный продукт, а не переносить из статьи.</p></section><section><h2>Когда нативное приложение всё ещё нужно</h2><p>Есть сценарии, где Mini App объективно проигрывает:</p><ul><li>нужна работа в фоне — трекинг, геозоны, синхронизация без открытого окна;</li><li>критичны push-уведомления вне мессенджера;</li><li>продукт должен работать независимо от Telegram;</li><li>требуется доступ к Bluetooth, камере в нестандартном режиме или платёжным терминалам;</li><li>бизнес-модель строится на присутствии в сторе как на канале.</li></ul><p>Если хотя бы два пункта про вас — обсуждать стоит нативное приложение, а не Mini App.</p></section><section><h2>Как сравнивать сметы между форматами</h2><p>Сравнивать нужно одинаковый состав: интерфейс, серверная часть, оплата, авторизация, данные, интеграции и поддержка. Часто серверная часть у форматов общая — тогда разница сводится к клиентской части и релизному циклу.</p><p>Мои опубликованные ориентиры: Mini App-магазин с СБП — 59 900 ₽, 3–5 рабочих дней; Mini App с AI-консультантом — 99 000 ₽, 5–7 рабочих дней. Нативное приложение в эти рамки не входит и оценивается отдельно по составу.</p></section>
+<section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Можно ли потом сделать нативное приложение из Mini App?</summary><p>Да. Если серверная часть отделена от клиента, новый клиент подключается к тому же API. Поэтому архитектуру стоит проектировать так, чтобы клиент не был единственным.</p></details><details class="faq"><summary>Правда ли, что Mini App дешевле в разработке?</summary><p>Обычно клиентская часть обходится меньше, потому что не нужно делать и сопровождать две платформы. Но итог зависит от состава работ и интеграций, поэтому сравнивать нужно сметы, а не лозунги.</p></details><details class="faq"><summary>Нужен ли Mini App свой сервер?</summary><p>Да, для валидации initData, хранения заказов и обработки платежей. Ориентир расходов — от 400 ₽/мес.</p></details><details class="faq"><summary>Что будет, если Telegram изменит правила?</summary><p>Это реальный риск зависимости от платформы. Снижается тем, что код и данные остаются у заказчика, а серверная часть не привязана к Telegram.</p></details></section>
+<section class="related"><h2>Смежный сценарий</h2><p><a href="/services/b2b-cabinet/">B2B-кабинет и MVP →</a> — состав работ, границы и условия по этому направлению.</p></section>
+<section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/skolko-stoit-telegram-mini-app/">Сколько стоит Telegram Mini App: как формируется смета</a></li><li><a href="/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a></li></ul></section>
+<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=tma-vs-mobile-app-2026">Посмотреть условия и состав работ →</a>
+</article>
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer>Юрий Радеевич · интегратор AI-решений и fullstack-архитектор · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
+</div>
+</body>
+</html>

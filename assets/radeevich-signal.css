@@ -1,0 +1,444 @@
+/* ============================================================================
+   Exo 2 — только для заголовков. Гибрид, а не смена темы.
+   Локальные файлы, без обращений к Google: страница не зависит от внешней
+   сети и не отдаёт IP посетителя третьей стороне (152-ФЗ).
+   Вариативный шрифт: все начертания в одном файле, поэтому 2 файла по 60 КБ,
+   а не 6 нарезок. unicode-range — браузер грузит кириллицу только если она
+   на странице есть.
+   Основной текст остаётся системным: он читается лучше и весит 0 КБ.
+   ============================================================================ */
+@font-face {
+  font-family: "Exo 2";
+  src: url("/assets/fonts/exo2-var-cyrillic.woff2") format("woff2-variations"),
+       url("/assets/fonts/exo2-var-cyrillic.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Exo 2";
+  src: url("/assets/fonts/exo2-var-latin.woff2") format("woff2-variations"),
+       url("/assets/fonts/exo2-var-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+     U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --font-display: "Exo 2", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, h4,
+.hero-title, .section-title, .proc-title, .tier-name, .case-title,
+.blog-card h3, .faq-question, .snl-t {
+  font-family: var(--font-display);
+}
+
+/* Exo 2 шире системного шрифта: без этого заголовок на телефоне начнёт
+   переноситься иначе. Компенсируем трекингом, а не размером кегля. */
+.hero-title, .section-title { letter-spacing: -0.015em; }
+h3, h4, .proc-title, .case-title { letter-spacing: -0.005em; }
+
+@media (max-width: 640px) {
+  .hero-title { letter-spacing: -0.005em; }
+}
+
+/* Radeevich Signal System — shared visual layer for public marketing pages.
+   Uses CSS only: no third-party scripts, fonts, trackers or image requests. */
+:root {
+  --signal-ink: #050911;
+  --signal-surface: #09111d;
+  --signal-panel: rgba(10, 20, 34, 0.82);
+  --signal-line: rgba(140, 220, 255, 0.15);
+  --signal-cyan: #63d7ff;
+  --signal-ice: #e9f7ff;
+  --signal-lime: #a8ffbb;
+  --signal-muted: #9db1c7;
+  --signal-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html { background: var(--signal-ink); }
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--signal-ink) !important;
+  background-image:
+    radial-gradient(ellipse 62% 38% at 50% -8%, rgba(69, 182, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 28% at 100% 38%, rgba(86, 255, 188, 0.07), transparent 72%),
+    radial-gradient(ellipse 38% 24% at 0 78%, rgba(78, 125, 255, 0.08), transparent 74%) !important;
+  color: var(--signal-ice);
+  font-family: var(--signal-font) !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.26;
+  background-image:
+    linear-gradient(rgba(145, 221, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(145, 221, 255, 0.075) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: min(72vw, 980px);
+  height: min(72vw, 980px);
+  top: -48vw;
+  left: 50%;
+  border: 1px solid rgba(120, 217, 255, 0.11);
+  border-radius: 50%;
+  box-shadow: 0 0 0 110px rgba(74, 163, 255, 0.018), 0 0 0 220px rgba(74, 163, 255, 0.014);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: signal-breathe 12s ease-in-out infinite;
+}
+
+@keyframes signal-breathe {
+  0%, 100% { opacity: 0.46; transform: translateX(-50%) scale(0.96); }
+  50% { opacity: 0.86; transform: translateX(-50%) scale(1.035); }
+}
+@keyframes signal-sweep {
+  0%, 16% { transform: translateY(-118%); opacity: 0; }
+  21% { opacity: 0.8; }
+  58% { opacity: 0.2; }
+  100% { transform: translateY(430%); opacity: 0; }
+}
+@keyframes signal-glint {
+  0%, 100% { transform: translateX(-130%) rotate(14deg); }
+  42%, 60% { transform: translateX(230%) rotate(14deg); }
+}
+
+/* Header: compact command bar, with full navigation kept in the native details menu. */
+.nav-wrapper,
+.site-nav {
+  border-bottom-color: rgba(137, 219, 255, 0.13) !important;
+  background: rgba(4, 10, 18, 0.78) !important;
+  box-shadow: 0 12px 38px rgba(0, 0, 0, 0.18);
+}
+.nav-wrapper::after,
+.site-nav::after {
+  content: "";
+  position: absolute;
+  right: 5%;
+  bottom: -1px;
+  width: min(250px, 28vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--signal-cyan), transparent);
+  opacity: 0.72;
+}
+.nav-brand { letter-spacing: -0.015em; }
+.brand-avatar,
+.nav-brand img { border-color: rgba(99, 215, 255, 0.7) !important; box-shadow: 0 0 22px rgba(99, 215, 255, 0.18) !important; }
+.brand-text span:not(.brand-name) { color: #9bb2c9 !important; letter-spacing: 0.045em; }
+.nav-links { gap: clamp(11px, 1.45vw, 19px) !important; }
+.nav-link {
+  color: #afc0d0 !important;
+  position: relative;
+  font-size: 12.5px !important;
+  letter-spacing: 0.01em;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  background: var(--signal-cyan);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .22s ease;
+}
+.nav-link:hover { color: var(--signal-ice) !important; }
+.nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav-cta {
+  border-color: rgba(99, 215, 255, 0.52) !important;
+  background: linear-gradient(135deg, rgba(99, 215, 255, 0.19), rgba(99, 215, 255, 0.055)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 25px rgba(67, 187, 255, 0.11) !important;
+}
+.nav-cta:hover { background: var(--signal-cyan) !important; color: #061019 !important; }
+
+.nav-more { position: relative; }
+.nav-more > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  color: #afc0d0;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .18s ease;
+}
+.nav-more > summary::-webkit-details-marker { display: none; }
+.nav-more > summary::after { content: "+"; color: var(--signal-cyan); font-size: 17px; font-weight: 400; line-height: 1; }
+.nav-more[open] > summary,
+.nav-more > summary:hover { color: var(--signal-ice); }
+.nav-more[open] > summary::after { content: "−"; }
+.nav-more-panel {
+  position: absolute;
+  top: calc(100% + 19px);
+  right: -14px;
+  width: 244px;
+  padding: 8px;
+  background: rgba(7, 16, 28, 0.96);
+  border: 1px solid rgba(123, 218, 255, 0.22);
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(18px);
+}
+.nav-more-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 11px;
+  color: #b9c9d8;
+  text-decoration: none;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.nav-more-panel a::after { content: "↗"; color: var(--signal-cyan); opacity: .75; }
+.nav-more-panel a:hover { color: white; background: rgba(99, 215, 255, 0.1); }
+
+/* Cards use depth and a quiet technical edge, without changing their content or behaviour. */
+.case-card, .tier-card, .service-card, .path-card, .proof-card, .guar-card,
+.qg-card, .segment-card, .agency-card, .blog-card, .article-card, .faq-item,
+.calc-card, .form-card, .content-card, .checklist-card {
+  border-color: rgba(145, 221, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 14px 36px rgba(0,0,0,.13);
+}
+.case-card:hover, .tier-card:hover, .service-card:hover, .segment-card:hover,
+.blog-card:hover, .article-card:hover {
+  border-color: rgba(99, 215, 255, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), 0 18px 48px rgba(0,0,0,.25), 0 0 30px rgba(77, 193, 255, .06);
+}
+.section-eyebrow, .page-kicker, .breadcrumbs, .hero-kicker { letter-spacing: .13em !important; }
+.section-title, h1, h2 { text-wrap: balance; }
+
+/* Primary page entrance: a distinct calm "signal field", not a copy of another studio. */
+body.mode-web .hero {
+  isolation: isolate;
+  max-width: 1224px;
+  min-height: 545px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 68px 50px 62px;
+  border: 1px solid rgba(123, 218, 255, 0.17);
+  border-radius: 28px;
+  background:
+    linear-gradient(117deg, rgba(8, 21, 36, .94), rgba(7, 15, 26, .78) 61%, rgba(12, 48, 64, .56)),
+    radial-gradient(circle at 82% 24%, rgba(89, 221, 255, .23), transparent 18%),
+    radial-gradient(circle at 71% 80%, rgba(131, 255, 190, .12), transparent 24%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 35px 80px rgba(0,0,0,.22);
+}
+body.mode-web .hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 58%;
+  height: 150%;
+  top: -40%;
+  right: -15%;
+  opacity: .76;
+  background:
+    repeating-radial-gradient(ellipse at center, transparent 0 32px, rgba(113, 221, 255, .12) 33px 34px, transparent 35px 61px),
+    linear-gradient(90deg, transparent, rgba(108, 223, 255, .11), transparent);
+  transform: rotate(-13deg);
+}
+body.mode-web .hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 9%;
+  width: 1px;
+  height: 28%;
+  opacity: 0;
+  background: linear-gradient(transparent, rgba(209, 247, 255, .95), transparent);
+  box-shadow: 0 0 19px rgba(111,222,255,.9);
+  animation: signal-sweep 8.4s cubic-bezier(.2,.65,.4,1) infinite;
+}
+body.mode-web .hero-title {
+  max-width: 900px;
+  /* Нижняя граница 38px не давала заголовку ужаться на узких экранах:
+     при 390px он шёл в 6 строк с разрывами посреди слова.
+     min() привязывает размер и к ширине экрана, а не только к vw. */
+  font-size: clamp(28px, min(4.6vw, 8.6vw), 60px) !important;
+  /* -0.056em при крупном кегле склеивал слова: ужимаем только на десктопе. */
+  letter-spacing: -0.028em !important;
+  line-height: 1.06 !important;
+  text-wrap: balance;
+  text-shadow: 0 10px 42px rgba(0,0,0,.28);
+}
+@media (min-width: 769px) {
+  body.mode-web .hero-title { letter-spacing: -0.035em !important; line-height: 1.04 !important; }
+}
+body.mode-web .hero-title .gradient {
+  background: linear-gradient(103deg, #d9f5ff 0%, #6cdeff 46%, #a8ffbb 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent;
+}
+body.mode-web .hero-subtitle { max-width: 660px; color: #c0d1df !important; font-size: clamp(15px, 1.45vw, 18px) !important; line-height: 1.62 !important; text-wrap: pretty; }
+body.mode-web .hero-kicker {
+  /* width: fit-content обязателен: без него плашка растягивается на всю ширину hero */
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid rgba(99,215,255,.27);
+  border-radius: 999px;
+  background: rgba(7, 24, 37, .52);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  text-wrap: balance;
+}
+body.mode-web .hero-manifest-pill {
+  width: fit-content;
+  background: rgba(13, 31, 43, .72) !important;
+  border-color: rgba(168,255,187,.24) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+body.mode-web .hero-actions .btn-primary {
+  border: 1px solid rgba(197, 247, 255, .3) !important;
+  box-shadow: 0 11px 30px rgba(42, 176, 241, .22), inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+body.mode-web .hero-actions .btn-secondary { background: rgba(6,18,30,.36); backdrop-filter: blur(8px); }
+body.mode-web .proof-strip { max-width: 760px; }
+body.mode-web .proof-card { background: rgba(8, 21, 34, .5) !important; backdrop-filter: blur(8px); }
+
+/* Navigation drawer remains complete, but takes the form of a contained panel instead of a full-screen list. */
+.mobile-drawer {
+  border: 1px solid rgba(123,218,255,.22) !important;
+  border-radius: 0 0 18px 18px;
+  background: rgba(5, 13, 23, .97) !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,.56) !important;
+}
+.drawer-links-list a { border-color: rgba(145,221,255,.09) !important; background: rgba(255,255,255,.025) !important; }
+.drawer-links-list a:active, .drawer-links-list a:hover { background: rgba(99,215,255,.11) !important; border-color: rgba(99,215,255,.28) !important; }
+
+@media (max-width: 1120px) and (min-width: 769px) {
+  .nav-links { gap: 12px !important; }
+  .nav-links .nav-link:nth-of-type(2) { display: none; }
+  .nav-more-panel { right: -8px; }
+}
+@media (max-width: 900px) and (min-width: 769px) {
+  .nav-links { display: none !important; }
+  .nav-cta { margin-left: auto; }
+  .burger-btn { display: inline-flex !important; }
+}
+@media (max-width: 768px) {
+  body::before { background-size: 30px 30px; opacity: .18; }
+  body.mode-web .hero {
+    min-height: 0;
+    margin: 12px 12px 0;
+    padding: 62px 24px 42px;
+    border-radius: 22px;
+  }
+  body.mode-web .hero-title { font-size: clamp(27px, 8.2vw, 42px) !important; line-height: 1.08 !important; }
+  body.mode-web .hero::before { width: 92%; height: 92%; top: -19%; right: -43%; opacity: .55; }
+  .nav-wrapper::after { width: 116px; }
+}
+@media (max-width: 480px) {
+  body.mode-web .hero { margin: 8px 10px 0; padding: 42px 18px 34px; }
+  body.mode-web .hero-kicker {
+    /* 10px + letter-spacing .09em не влезали в строку и рвали плашку на "FASTAPI + / REACT" */
+    font-size: clamp(8.5px, 2.55vw, 10px) !important;
+    letter-spacing: .055em !important;
+    padding: 7px 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+/* ============================================================================
+   ИНЖЕНЕРНЫЙ СЛОЙ — приёмы, перенятые у inteltek.ru, переработанные под наш язык.
+   Взято три вещи:
+     1. плашка-«чип» для надзаголовка секции с риской влево;
+     2. срезанный угол у крупных карточек (не у всех — это акцент, а не фон);
+     3. фиксированная сетка-координатная бумага под первым экраном.
+   Чего сознательно НЕ берём: ÓБЩИЕ ЗАГОЛОВКИ КАПСОМ (у нас Sentence case и
+   это осознанно), широкий моноширинный шрифт для всего текста (падает
+   читаемость на телефоне), тёмный шум-обои (весят много), огромный
+   иллюстративный hero (у нас вместо него живой калькулятор).
+   Всё сделано на псевдоэлементах и существующих классах — разметку не трогаем,
+   поэтому блок нельзя «сломать» правкой контента.
+   ============================================================================ */
+
+/* --- 1. Надзаголовок секции: риска + чип ---------------------------------- */
+.section-eyebrow {
+  position: relative;
+  padding-left: 22px;
+}
+.section-eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  opacity: .65;
+  transform: translateY(-50%);
+}
+
+/* --- 2. Нумерация секций -------------------------------------------------- */
+/* Счётчик живёт в CSS: разметку не трогаем, поэтому нумерация не разъедется,
+   если вставить или переставить секцию. Считаются только секции с заголовком —
+   иначе номера шли бы подряд по служебным блокам без шапки.
+   :has() не поддержан старым браузером — тогда номер просто не появится. */
+body { counter-reset: sec; }
+section:has(> .section-header) { counter-increment: sec; }
+.section-header .section-eyebrow::after {
+  content: "· " counter(sec, decimal-leading-zero);
+  margin-left: 10px;
+  color: #f0b429;
+  opacity: .9;
+  letter-spacing: .12em;
+}
+
+/* --- 3. Маркеры границ: «срез» на скроллбаре и каретка в моно-тексте -------- */
+/* Взяли не картинку, а идею: у них интерфейс ощущается прибором. У нас это
+   уже есть в калькуляторе, поэтому добавляем только две мелкие детали. */
+html {
+  scrollbar-color: rgba(56, 189, 248, .45) rgba(6, 8, 14, 1);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #06080e; }
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, .32);
+  border-radius: 0;
+  border: 2px solid #06080e;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, .55); }
+
+/* --- 4. Табличные цифры в метриках --------------------------------------- */
+/* Ровные разряды в строках вида «59 900 ₽» / «3–5 дн». */
+.proof-num,
+.res-tag-price,
+.tier-price,
+.price-value {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-eyebrow::before { transition: none; }
+}

@@ -1,0 +1,14 @@
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build and diagnostic output
+*.log
+coverage/

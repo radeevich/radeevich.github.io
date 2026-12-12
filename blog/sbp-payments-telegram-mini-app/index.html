@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения · Блог Юрия Радеевича</title>
+<meta name="description" content="Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.">
+<link rel="canonical" href="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения">
+<meta property="og:description" content="Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.">
+<meta property="og:url" content="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/">
+<meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type": "TechArticle", "headline": "Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения", "description": "Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.", "inLanguage": "ru-RU", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://radeevich.ru/blog/sbp-payments-telegram-mini-app/", "author": {"@type": "Person", "name": "Юрий Радеевич", "url": "https://radeevich.ru/", "jobTitle": "Интегратор AI-решений и fullstack-архитектор"}, "publisher": {"@type": "Person", "name": "Юрий Радеевич"}},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли принимать СБП без юридического лица?", "acceptedAnswer": {"@type": "Answer", "text": "Условия подключения определяет банк. Для самозанятых и ИП они отличаются, поэтому этот вопрос решается до начала разработки, а не после."}}, {"@type": "Question", "name": "Нужен ли вебхук, если есть страница «успешной оплаты»?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Возврат пользователя на страницу не гарантирует, что платёж прошёл: браузер могут закрыть. Источник истины — подписанный вебхук от банка."}}, {"@type": "Question", "name": "Что делать, если вебхук не пришёл?", "acceptedAnswer": {"@type": "Answer", "text": "Предусмотреть фоновую сверку статусов платежей по API банка. Это отдельная задача, которая входит в блок платежей и должна быть в ТЗ."}}, {"@type": "Question", "name": "Сколько занимает приём платежей по СБП?", "acceptedAnswer": {"@type": "Answer", "text": "В составе Mini App-магазина это часть базового сценария 59 900 ₽ и 3–5 рабочих дней. Отдельно — зависит от скорости согласования с банком."}}]}]}</script>
+<style>
+:root{--bg:#070b14;--card:#101827;--text:#edf5ff;--muted:#a7b6cc;--line:#24324a;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Arial,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}
+header,footer{padding:24px 0;color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:var(--accent)}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+article{padding:48px 0}
+.tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;margin:14px 0 17px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.28;margin:0 0 12px}
+.lead{font-size:19px;color:#d2def0;margin-bottom:30px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.notice{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;color:#d7e6f8;margin-bottom:26px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:10px}
+.table-hint{display:none;font-size:12px;color:var(--muted);margin:16px 0 -10px}
+@media(max-width:680px){.table-hint{display:block}}
+.data-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(56,189,248,.08);font-weight:700}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:rgba(56,189,248,.1);padding:1px 5px;border-radius:4px;font-size:.92em}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(16,24,39,.6)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:#c7d5e6}
+.related ul{padding-left:20px}
+.cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03111c;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+@media(max-width:580px){header{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<div class="wrap">
+<header>
+<a class="brand" href="/">Юрий Радеевич</a>
+<span><a href="/blog/">Блог</a> · <a href="/price/">Цены</a> · <a href="/checklist/">Чек-лист</a></span>
+</header>
+<article>
+<div class="tag">Финтех & Платежи · 17 ноября 2026 · ⏱️ 3 мин чтения</div>
+<h1>Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения</h1>
+<p class="lead">СБП в Mini App — это не «встроить кнопку», а договорённость с банком и корректная обработка событий. Разберу сценарий целиком и то, что нельзя обещать заранее.</p>
+<div class="notice">Материал описывает техническую схему. Конкретные комиссии, лимиты и требования фискализации зависят от банка, категории бизнеса и договора.</div>
+<section><h2>Что даёт СБП и чего не даёт</h2><p>СБП — это платёжная схема, при которой клиент подтверждает перевод в своём банковском приложении. Для бизнеса это обычно более низкая ставка, чем карточный эквайринг, и отсутствие ввода реквизитов карты. Ориентир по ставке — 0,4–0,7%, но точное значение определяет банк и категория бизнеса.</p><p>Чего СБП не даёт: гарантии «мгновенного» зачисления в любом сценарии, освобождения от фискализации и одинакового поведения у всех банков. Любая статья, которая обещает конкретные проценты и секунды, устаревает при первом изменении тарифов.</p></section><section><h2>Сценарий оплаты по шагам</h2><ol><li>Клиент оформляет заказ в Mini App и нажимает «Оплатить».</li><li>Бэкенд создаёт платёж у банка и получает платёжную ссылку.</li><li>Mini App открывает ссылку через <code>Telegram.WebApp.openLink</code>, пользователь подтверждает платёж в банке.</li><li>Банк отправляет вебхук на бэкенд; заказ переходит в статус «оплачен».</li><li>Клиент получает подтверждение в чате, чек формируется по выбранной схеме.</li></ol><p>Критичный элемент — шаг 4. Именно вебхук, а не возврат пользователя в приложение, является источником истины об оплате. Возврат может не произойти, а вебхук придёт.</p></section><section><h2>Обработчик вебхука: подпись и идемпотентность</h2><p>Два обязательных требования: проверить, что запрос действительно от банка, и не обработать одно и то же событие дважды.</p><pre><code>@router.post("/webhook/sbp")
+async def handle_sbp(payload: SbpNotification, raw: bytes = Body(...)):
+    if not verify_bank_signature(raw, payload.signature):
+        raise HTTPException(status_code=403)
+
+    order = await db.get_order(payload.order_id)
+    if order.status == "paid":
+        return {"status": "ok"}          # повтор — не ошибка
+
+    await db.mark_paid(order.id, payload.payment_id)
+    await notify_client(order)</code></pre><p>Проверка статуса перед изменением — самый простой способ сделать обработчик идемпотентным. Дополнительно стоит хранить <code>payment_id</code> с уникальным индексом: это защита на уровне базы, если два вебхука придут одновременно.</p></section><section><h2>Фискализация: что уточнять у банка</h2><p>Порядок отправки чеков не универсален. До старта нужно получить от банка и бухгалтера ответы на конкретные вопросы:</p><ul><li>кто формирует чек — банк или ваша касса;</li><li>какая схема применяется для вашей системы налогообложения;</li><li>как чек доставляется клиенту — ссылкой в чат, письмом или в приложении банка;</li><li>что происходит при возврате.</li></ul><p>Ответы фиксируются в ТЗ. Обещать «чек придёт автоматически» до этого разговора — значит перекладывать риск на клиента.</p></section><section><h2>Что зависит от банка и нельзя обещать заранее</h2><ul><li>Точная ставка и её изменение при обороте.</li><li>Минимальная и максимальная сумма платежа.</li><li>Срок зачисления и порядок возвратов.</li><li>Требования к документам для подключения.</li><li>Формат подписи вебхука и список ретраев.</li></ul><p>Поэтому в смете приём платежей — это отдельный блок работ, а не «плюс кнопка». Разница между банками проявляется именно здесь.</p></section>
+<section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Можно ли принимать СБП без юридического лица?</summary><p>Условия подключения определяет банк. Для самозанятых и ИП они отличаются, поэтому этот вопрос решается до начала разработки, а не после.</p></details><details class="faq"><summary>Нужен ли вебхук, если есть страница «успешной оплаты»?</summary><p>Да. Возврат пользователя на страницу не гарантирует, что платёж прошёл: браузер могут закрыть. Источник истины — подписанный вебхук от банка.</p></details><details class="faq"><summary>Что делать, если вебхук не пришёл?</summary><p>Предусмотреть фоновую сверку статусов платежей по API банка. Это отдельная задача, которая входит в блок платежей и должна быть в ТЗ.</p></details><details class="faq"><summary>Сколько занимает приём платежей по СБП?</summary><p>В составе Mini App-магазина это часть базового сценария 59 900 ₽ и 3–5 рабочих дней. Отдельно — зависит от скорости согласования с банком.</p></details></section>
+<section class="related"><h2>Смежный сценарий</h2><p><a href="/services/catalog-orders/">Каталог и заказы в Telegram →</a> — состав работ, границы и условия по этому направлению.</p></section>
+<section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a></li><li><a href="/blog/skolko-stoit-telegram-mini-app/">Сколько стоит Telegram Mini App: как формируется смета</a></li></ul></section>
+<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=sbp-payments-telegram-mini-app">Посмотреть условия и состав работ →</a>
+</article>
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer>Юрий Радеевич · интегратор AI-решений и fullstack-архитектор · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
+</div>
+</body>
+</html>

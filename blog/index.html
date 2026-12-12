@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Блог & База знаний Telegram-инженера · Юрий Радеевич</title>
+  <meta name="description" content="Инженерный блог и практические руководства по Telegram Mini Apps, автономным AI-агентам, архитектуре FastAPI + React и оптимизации e-commerce в Telegram.">
+  <meta name="keywords" content="Telegram Mini App блог, разработка TMA, AI агенты руководство, архитектура Telegram ботов, Юрий Радеевич статьи">
+  <link rel="canonical" href="https://radeevich.ru/blog/">
+  <link rel="icon" href="/yuri_radeevich.png" type="image/png">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Блог & База знаний Telegram-инженера · Юрий Радеевич">
+  <meta property="og:description" content="Практические статьи и архитектурные разборы: Telegram Mini Apps, автономные AI-агенты, защита от оверсейла и zero-cost serverless.">
+  <meta property="og:url" content="https://radeevich.ru/blog/">
+  <meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+
+  <!-- Yandex.Metrika counter -->
+<style>
+
+    :root {
+      --bg: #06080e;
+      --bg-surface: #0b0f19;
+      --bg-card: rgba(16, 22, 36, 0.75);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(56, 189, 248, 0.32);
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.16);
+      --purple: #818cf8;
+      --purple-glow: rgba(129, 140, 248, 0.16);
+      --green: #34d399;
+      --green-glow: rgba(52, 211, 153, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100vw;
+      margin: 0;
+      padding: 0;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 90% 40%, rgba(129, 140, 248, 0.08), transparent 40%);
+      background-attachment: fixed;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 0.15s ease; }
+    a:hover { color: #7dd3fc; }
+
+    /* Navigation Bar */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 8, 14, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      width: 100%;
+      max-width: 100vw;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+    }
+    .nav-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      object-fit: cover;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 550;
+    }
+    .nav-links a { color: var(--text-muted); }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04121e !important;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+    }
+
+    /* Layout Containers */
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .container-wide {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .breadcrumbs a { color: var(--text-muted); }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs span { color: var(--border); }
+
+    /* Article Meta */
+    .article-header { margin-bottom: 28px; }
+    .category-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    h1.article-title {
+      font-size: clamp(23px, 4.8vw, 36px);
+      font-weight: 850;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+    .article-submeta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+    .submeta-item {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .submeta-item b { color: var(--text-muted); }
+    .submeta-dot { color: var(--border-accent); }
+
+    /* AEO Quick Answer Block */
+    .aeo-answer-box {
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.05));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 24px 0 32px;
+      position: relative;
+    }
+    .aeo-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .aeo-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* Article Content Typography */
+    .article-body {
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #cbd5e1;
+      word-break: break-word;
+    }
+    .article-body p { margin-bottom: 18px; }
+    .article-body .lead { font-size: 17px; color: #f1f5f9; line-height: 1.65; margin-bottom: 22px; }
+    .article-body h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 36px 0 16px;
+      letter-spacing: -0.015em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .article-body h3 { font-size: 17px; font-weight: 750; color: #f1f5f9; margin: 24px 0 10px; }
+    .article-body ul, .article-body ol { margin: 14px 0 20px 20px; }
+    .article-body li { margin-bottom: 6px; }
+
+    /* Tables with Smooth Responsive Scroll */
+    .table-scroll-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      margin-bottom: 6px;
+      text-align: right;
+    }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .data-table {
+      width: 100%;
+      min-width: 580px;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .data-table th {
+      background: rgba(30, 41, 59, 0.7);
+      color: var(--text);
+      padding: 10px 12px;
+      font-weight: 750;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .highlight-good { color: #34d399 !important; font-weight: 650; }
+    .highlight-bad { color: #f87171 !important; }
+
+    /* Code Blocks */
+    .code-block {
+      background: #020408;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      color: #e2e8f0;
+      max-width: 100%;
+    }
+    .kw { color: #f43f5e; font-weight: 600; }
+    .fn { color: #38bdf8; font-weight: 600; }
+    .str { color: #34d399; }
+    .cmt { color: #64748b; font-style: italic; }
+    .nb { color: #fbbf24; }
+
+    /* Feature Grid / Cards inside articles */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 20px 0 28px;
+    }
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .feature-icon { font-size: 22px; margin-bottom: 8px; }
+    .feature-box h3 { font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .feature-box p { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); margin-bottom: 0; }
+
+    .scenarios-list { display: flex; flex-direction: column; gap: 14px; margin: 20px 0 28px; }
+    .scenario-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .scenario-item h3 { font-size: 15.5px; color: var(--accent); margin-bottom: 6px; }
+    .scenario-item p { font-size: 13.5px; margin-bottom: 6px; }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      padding: 14px 18px;
+    }
+    .faq-question {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .faq-answer {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Author Card */
+    .author-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 36px 0 28px;
+    }
+    .author-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .author-info h4 { font-size: 15.5px; color: var(--text); margin-bottom: 4px; }
+    .author-info p { font-size: 12.5px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.45; }
+    
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .author-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #7dd3fc;
+    }
+    .author-links a:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .cta-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .author-links-unused {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Clean, Professional CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(129, 140, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      margin: 32px 0 20px;
+    }
+    .cta-box h3 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .cta-box p { font-size: 13.5px; color: var(--text-muted); max-width: 580px; margin: 0 auto 16px; line-height: 1.5; }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04121e !important;
+      font-weight: 750;
+      font-size: 13.5px;
+      padding: 11px 22px;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+      transition: transform 0.15s;
+      max-width: 100%;
+    }
+    .btn-cta:hover { transform: translateY(-2px); }
+
+    /* Blog Index Cards */
+    .blog-hero { text-align: center; max-width: 760px; margin: 12px auto 36px; }
+    .blog-hero h1 { font-size: clamp(26px, 5.2vw, 38px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .blog-hero p { font-size: 15px; color: var(--text-muted); line-height: 1.55; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .article-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .article-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-accent);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.1);
+    }
+    .card-top { margin-bottom: 14px; }
+    .card-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 750;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .card-title a { color: var(--text); }
+    .article-card:hover .card-title a { color: var(--accent); }
+    .card-desc { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+    .card-link { font-weight: 700; color: var(--accent); }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 32px 20px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-align: center;
+      width: 100%;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 14px 18px; margin-bottom: 12px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ==================== MOBILE MEDIA QUERIES (<= 768px) ==================== */
+    @media (max-width: 768px) {
+      .site-nav { padding: 10px 16px; }
+      .nav-links { display: none; } /* Hide wide desktop menu on mobile */
+      .nav-brand span { font-size: 14px; }
+      .nav-cta { padding: 6px 10px; font-size: 11px; }
+
+      .container { padding: 20px 14px 60px; }
+      .container-wide { padding: 20px 14px 60px; }
+
+      h1.article-title { font-size: 22px; line-height: 1.3; }
+      .article-body .lead { font-size: 15.5px; }
+      .article-body h2 { font-size: 18.5px; margin: 30px 0 12px; }
+
+      .table-scroll-hint { display: block; }
+
+      .author-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+      }
+      .author-avatar { width: 52px; height: 52px; }
+      
+    .author-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .author-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: #7dd3fc;
+    }
+    .author-links a:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+    .cta-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .author-links-unused { flex-direction: column; gap: 6px; width: 100%; }
+
+      .cta-box { padding: 20px 14px; }
+      .cta-box h3 { font-size: 17.5px; }
+      .btn-cta { width: 100%; font-size: 13.5px; padding: 11px 16px; }
+
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+  <!-- Schema.org CollectionPage -->
+  <!-- ARTICLES:JSONLD:START -->
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Блог & База знаний · Юрий Радеевич",
+  "description": "Инженерный блог: Telegram Mini Apps, AI-консультанты, платежи и интеграции.",
+  "url": "https://radeevich.ru/blog/",
+  "hasPart": [
+    {
+      "@type": "TechArticle",
+      "headline": "Сколько стоит Telegram Mini App: как формируется смета",
+      "description": "Из чего складывается стоимость Telegram Mini App: состав работ, часы, интеграции и что считать до старта. Без обещаний окупаемости.",
+      "url": "https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/",
+      "datePublished": "2026-11-17"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Telegram Mini App и мобильное приложение: как выбрать формат",
+      "description": "Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.",
+      "url": "https://radeevich.ru/blog/tma-vs-mobile-app-2026/",
+      "datePublished": "2026-11-17"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции",
+      "description": "Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.",
+      "url": "https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/",
+      "datePublished": "2026-11-17"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения",
+      "description": "Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.",
+      "url": "https://radeevich.ru/blog/sbp-payments-telegram-mini-app/",
+      "datePublished": "2026-11-17"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек",
+      "description": "Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.",
+      "url": "https://radeevich.ru/blog/ai-agents-ecommerce-b2b/",
+      "datePublished": "2026-11-17"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Перенос каталога в Telegram Mini App: вопросы к 1С, МойСклад и таблицам",
+      "description": "Как перенести каталог в Mini App: определить источник истины, выбрать сценарий синхронизации и не сломать текущие продажи.",
+      "url": "https://radeevich.ru/blog/catalog-migration-tma/",
+      "datePublished": "2026-11-17"
+    }
+  ]
+}</script>
+<!-- ARTICLES:JSONLD:END -->
+  <link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="ic-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol><symbol id="ic-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></symbol><symbol id="ic-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="ic-building-2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+  <path d="M10 6h4" />
+  <path d="M10 10h4" />
+  <path d="M10 14h4" />
+  <path d="M10 18h4" /></symbol><symbol id="ic-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" />
+  <line x1="8" x2="16" y1="6" y2="6" />
+  <line x1="16" x2="16" y1="14" y2="18" />
+  <path d="M16 10h.01" />
+  <path d="M12 10h.01" />
+  <path d="M8 10h.01" />
+  <path d="M12 14h.01" />
+  <path d="M8 14h.01" />
+  <path d="M12 18h.01" />
+  <path d="M8 18h.01" /></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" /></symbol><symbol id="ic-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+  <circle cx="12" cy="13" r="3" /></symbol><symbol id="ic-chart-column" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M18 17V9" />
+  <path d="M13 17V5" />
+  <path d="M8 17v-3" /></symbol><symbol id="ic-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="ic-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" /></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <polyline points="7 10 12 15 17 10" />
+  <line x1="12" x2="12" y1="15" y2="3" /></symbol><symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol><symbol id="ic-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol><symbol id="ic-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol><symbol id="ic-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></symbol><symbol id="ic-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="ic-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3" />
+  <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+  <path d="m21 3 1 11h-2" />
+  <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+  <path d="M3 4h8" /></symbol><symbol id="ic-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></symbol><symbol id="ic-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol><symbol id="ic-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="ic-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" /></symbol><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 17v5" />
+  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="ic-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" /></symbol><symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol><symbol id="ic-scroll-text" viewBox="0 0 24 24"><path d="M15 12h-5" />
+  <path d="M15 8h-5" />
+  <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+  <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /></symbol><symbol id="ic-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+  <path d="m21.854 2.147-10.94 10.939" /></symbol><symbol id="ic-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol><symbol id="ic-shopping-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" />
+  <circle cx="19" cy="21" r="1" />
+  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol><symbol id="ic-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <path d="M12 18h.01" /></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol><symbol id="ic-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" />
+  <path d="M5 2v2" />
+  <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+  <path d="M8 15a6 6 0 0 0 12 0v-3" />
+  <circle cx="20" cy="10" r="2" /></symbol><symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" /></symbol><symbol id="ic-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="ic-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <line x1="12" x2="12" y1="8" y2="12" />
+  <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="ic-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></symbol><symbol id="ic-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" /></symbol><symbol id="ic-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" /></symbol><symbol id="ic-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+  <path d="m21 2-9.6 9.6" />
+  <circle cx="7.5" cy="15.5" r="5.5" /></symbol><symbol id="ic-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol><symbol id="ic-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></symbol><symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol><symbol id="ic-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+  <circle cx="12" cy="12" r="3" /></symbol><symbol id="ic-trending-up" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+  <polyline points="16 7 22 7 22 13" /></symbol><symbol id="ic-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></symbol><symbol id="ic-vibrate" viewBox="0 0 24 24"><path d="m2 8 2 2-2 2 2 2-2 2" />
+  <path d="m22 8-2 2 2 2-2 2 2 2" />
+  <rect width="8" height="14" x="8" y="5" rx="1" /></symbol><symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol></svg><style>.ic{width:1.05em;height:1.05em;display:inline-block;flex:none;vertical-align:-0.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+
+  <!-- Navigation Bar -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="/yuri_radeevich.png" alt="Юрий Радеевич">
+        <span>Юрий Радеевич</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#cases">Кейсы</a>
+        <a href="/#services">Услуги</a>
+        <a href="/#calculator">Калькулятор</a>
+        <a href="/blog/" class="active">Блог</a>
+      </div>
+      <a href="https://t.me/radeevich" target="_blank" rel="noopener" class="nav-cta">
+        <span>Telegram</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main class="container-wide">
+    <div class="blog-hero">
+      <span class="category-badge">База знаний & Инженерный блог</span>
+      <h1>Telegram Mini Apps, AI-агенты и архитектура продаж</h1>
+      <p>Практические руководства по Telegram Mini Apps, AI-системам и архитектуре бизнес-процессов: каталог, заказы, оплата, запись и интеграции.</p>
+    </div>
+
+    <div class="articles-grid">
+        <!-- ARTICLES:CARDS:START -->
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Бизнес & Смета</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/">Сколько стоит Telegram Mini App: как формируется смета</a>
+            </h2>
+            <p class="card-desc">Из чего складывается стоимость Telegram Mini App: состав работ, часы, интеграции и что считать до старта. Без обещаний окупаемости.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 4 мин чтения</span>
+            <a href="https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Бизнес & Выбор формата</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/tma-vs-mobile-app-2026/">Telegram Mini App и мобильное приложение: как выбрать формат</a>
+            </h2>
+            <p class="card-desc">Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/tma-vs-mobile-app-2026/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Архитектура & Стек</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a>
+            </h2>
+            <p class="card-desc">Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 4 мин чтения</span>
+            <a href="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Финтех & Платежи</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/">Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения</a>
+            </h2>
+            <p class="card-desc">Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">AI & Автоматизация</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/">AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек</a>
+            </h2>
+            <p class="card-desc">Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Интеграции & Данные</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/catalog-migration-tma/">Перенос каталога в Telegram Mini App: вопросы к 1С, МойСклад и таблицам</a>
+            </h2>
+            <p class="card-desc">Как перенести каталог в Mini App: определить источник истины, выбрать сценарий синхронизации и не сломать текущие продажи.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/catalog-migration-tma/" class="card-link">Читать →</a>
+          </div>
+        </article>
+<!-- ARTICLES:CARDS:END -->
+
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 4 мин чтения</span>
+            <a href="https://radeevich.ru/blog/skolko-stoit-telegram-mini-app/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Бизнес & Выбор формата</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/tma-vs-mobile-app-2026/">Telegram Mini App и мобильное приложение: как выбрать формат</a>
+            </h2>
+            <p class="card-desc">Сравнение Telegram Mini App и нативного приложения по составу работ, платежам, владению кодом и ограничениям. Как выбрать формат под задачу.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/tma-vs-mobile-app-2026/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Архитектура & Стек</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a>
+            </h2>
+            <p class="card-desc">Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 4 мин чтения</span>
+            <a href="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Финтех & Платежи</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/">Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения</a>
+            </h2>
+            <p class="card-desc">Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/sbp-payments-telegram-mini-app/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">AI & Автоматизация</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/">AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек</a>
+            </h2>
+            <p class="card-desc">Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/" class="card-link">Читать →</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="card-top">
+            <span class="card-badge">Интеграции & Данные</span>
+            <h2 class="card-title">
+              <a href="https://radeevich.ru/blog/catalog-migration-tma/">Перенос каталога в Telegram Mini App: вопросы к 1С, МойСклад и таблицам</a>
+            </h2>
+            <p class="card-desc">Как перенести каталог в Mini App: определить источник истины, выбрать сценарий синхронизации и не сломать текущие продажи.</p>
+          </div>
+          <div class="card-bottom">
+            <span>17.11.2026 · ⏱️ 3 мин чтения</span>
+            <a href="https://radeevich.ru/blog/catalog-migration-tma/" class="card-link">Читать →</a>
+          </div>
+        </article>
+    </div>
+
+    <!-- CTA Box -->
+    <div class="cta-box" style="margin-top: 60px;">
+      <h3>Нужен технический партнёр для вашего проекта?</h3>
+      <p>Разрабатываю надежные Telegram Mini Apps и AI-системы на чистом коде с гарантией 30 дней. Без конструкторов, без абонентской платы, исходный код у вас.</p>
+      <a href="https://t.me/radeevich" target="_blank" rel="noopener" class="btn-cta">
+        Обсудить задачу в Telegram (@radeevich) →
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка TMA</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/cases/">Демо-стенды</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/services/catalog-orders/">Магазин и заказы</a></li><li><a href="/services/online-booking/">Запись и бронь</a></li><li><a href="/services/b2b-cabinet/">B2B-кабинет</a></li></ul>
+  <a class="snl-tg" href="https://t.me/radeevich" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg> Написать в Telegram</a>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer class="site-footer">
+    <div class="footer-links">
+      <a href="/">Главная</a>
+      <a href="/#cases">Кейсы</a>
+      <a href="/#services">Решения</a>
+      <a href="/blog/">Блог</a>
+      <a href="/parfum/">Aroma Demo</a>
+      <a href="/tech/">TechnoPerry Demo</a>
+      <a href="https://t.me/radeevich" target="_blank" rel="noopener">Telegram (@radeevich)</a>
+    </div>
+    <p>© 2026 Юрий Радеевич. Telegram Mini Apps & Автономные системы продаж под ключ.</p>
+  </footer>
+
+</body>
+</html>

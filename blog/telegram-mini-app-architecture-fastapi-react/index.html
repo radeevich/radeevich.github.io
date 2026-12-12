@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции · Блог Юрия Радеевича</title>
+<meta name="description" content="Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.">
+<link rel="canonical" href="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции">
+<meta property="og:description" content="Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.">
+<meta property="og:url" content="https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/">
+<meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type": "TechArticle", "headline": "Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции", "description": "Техническое руководство: валидация initData по HMAC-SHA256, защита от оверсейла через резервирование и SELECT FOR UPDATE, границы архитектурных решений.", "inLanguage": "ru-RU", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://radeevich.ru/blog/telegram-mini-app-architecture-fastapi-react/", "author": {"@type": "Person", "name": "Юрий Радеевич", "url": "https://radeevich.ru/", "jobTitle": "Интегратор AI-решений и fullstack-архитектор"}, "publisher": {"@type": "Person", "name": "Юрий Радеевич"}},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Достаточно ли проверить подпись один раз при входе?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. Проверка должна быть на каждом запросе, который меняет состояние. Иначе достаточно один раз получить валидную сессию и дальше действовать без ограничений."}}, {"@type": "Question", "name": "Можно ли обойтись без резервирования, если товаров много?", "acceptedAnswer": {"@type": "Answer", "text": "Можно, если не бывает конкуренции за один и тот же товар. На практике она возникает именно на популярных позициях — то есть там, где ошибка заметнее всего."}}, {"@type": "Question", "name": "Обязательно ли PostgreSQL?", "acceptedAnswer": {"@type": "Answer", "text": "Для корректной работы с конкурентными операциями это самый предсказуемый выбор. На других СУБД нужны эквивалентные механизмы блокировок, и их надо проверять отдельно."}}, {"@type": "Question", "name": "Сколько времени занимает такая архитектура?", "acceptedAnswer": {"@type": "Answer", "text": "Базовый Mini App-сценарий с оплатой и резервированием — 3–5 рабочих дней. Состав фиксируется в ТЗ до старта."}}]}]}</script>
+<style>
+:root{--bg:#070b14;--card:#101827;--text:#edf5ff;--muted:#a7b6cc;--line:#24324a;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Arial,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}
+header,footer{padding:24px 0;color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:var(--accent)}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+article{padding:48px 0}
+.tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;margin:14px 0 17px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.28;margin:0 0 12px}
+.lead{font-size:19px;color:#d2def0;margin-bottom:30px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.notice{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;color:#d7e6f8;margin-bottom:26px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:10px}
+.table-hint{display:none;font-size:12px;color:var(--muted);margin:16px 0 -10px}
+@media(max-width:680px){.table-hint{display:block}}
+.data-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(56,189,248,.08);font-weight:700}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:rgba(56,189,248,.1);padding:1px 5px;border-radius:4px;font-size:.92em}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(16,24,39,.6)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:#c7d5e6}
+.related ul{padding-left:20px}
+.cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03111c;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+@media(max-width:580px){header{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<div class="wrap">
+<header>
+<a class="brand" href="/">Юрий Радеевич</a>
+<span><a href="/blog/">Блог</a> · <a href="/price/">Цены</a> · <a href="/checklist/">Чек-лист</a></span>
+</header>
+<article>
+<div class="tag">Архитектура & Стек · 17 ноября 2026 · ⏱️ 4 мин чтения</div>
+<h1>Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</h1>
+<p class="lead">Самая частая ошибка в Mini App — доверять данным, которые пришли из браузера. Ниже — как устроена безопасная схема на FastAPI и React: валидация initData, работа с остатками и границы ответственности клиента.</p>
+<div class="notice">Материал описывает инженерный подход и не является обещанием производительности. Все примеры требуют проверки под ваш стек и версию библиотек.</div>
+<section><h2>Почему нельзя доверять initDataUnsafe</h2><p>Telegram передаёт в Mini App строку <code>initData</code>, подписанную токеном бота. В клиентском SDK рядом есть <code>initDataUnsafe</code> — разобранный объект с данными пользователя. Его название точно описывает суть: он не проверен.</p><p>Если сервер берёт <code>user.id</code> из запроса клиента или доверяет цене, которую прислал фронтенд, любой человек с инструментами разработчика сможет подменить и пользователя, и сумму. Правило простое: <b>сервер принимает только <code>initData</code> и проверяет подпись</b>, а все цены и остатки берёт из своей базы.</p></section><section><h2>Валидация подписи на FastAPI</h2><p>Алгоритм: из строки убирается поле <code>hash</code>, оставшиеся пары сортируются по ключу и соединяются через перевод строки, затем HMAC-SHA256 с ключом, производным от токена бота. Полученное значение сравнивается с <code>hash</code> в исходной строке.</p><pre><code>import hashlib, hmac
+from urllib.parse import parse_qsl
+
+def validate_init_data(init_data: str, bot_token: str) -> dict:
+    pairs = dict(parse_qsl(init_data, strict_parsing=True))
+    received_hash = pairs.pop("hash", None)
+    if not received_hash:
+        raise ValueError("no hash")
+
+    check_string = "\n".join(f"{k}={pairs[k]}" for k in sorted(pairs))
+    secret = hmac.new(b"WebAppData", bot_token.encode(), hashlib.sha256).digest()
+    expected = hmac.new(secret, check_string.encode(), hashlib.sha256).hexdigest()
+
+    # сравнение за постоянное время
+    if not hmac.compare_digest(expected, received_hash):
+        raise ValueError("bad signature")
+
+    return pairs</code></pre><p>Два практических замечания. Первое: <code>compare_digest</code>, а не <code>==</code> — чтобы не давать подсказок по времени. Второе: у полезных данных есть срок жизни (<code>auth_date</code>); старую строку стоит отклонять, иначе перехваченный <code>initData</code> остаётся валидным бесконечно.</p></section><section><h2>Защита от оверсейла: резервирование остатка</h2><p>Витрина, где двое одновременно покупают последний товар, — типичный источник конфликтов. Решение состоит из двух частей: транзакция с блокировкой строки и явное состояние резерва.</p><pre><code>-- внутри одной транзакции
+SELECT id, stock FROM products WHERE id = $1 FOR UPDATE;
+
+-- если stock >= qty
+UPDATE products SET stock = stock - $2 WHERE id = $1;
+INSERT INTO reservations (order_id, product_id, qty, expires_at)
+VALUES ($1, $3, $2, now() + interval '30 minutes');</code></pre><p><code>FOR UPDATE</code> сериализует доступ к строке товара: второй запрос ждёт, пока первый не завершит транзакцию, и видит уже изменённый остаток. Резерв с временем жизни нужен, чтобы брошенная корзина не держала товар вечно — истёкшие резервы возвращают остаток.</p><p>Проверять остаток на клиенте бессмысленно: он устаревает в момент показа. Клиент показывает доступность, но решение принимает база.</p></section><section><h2>Идемпотентность платежей</h2><p>Вебхуки банков приходят повторно — это нормально, а не сбой. Обработчик обязан быть идемпотентным: повторный вызов с тем же <code>payment_id</code> не должен ни второй раз списывать остаток, ни повторно отправлять чек.</p><p>Практика: таблица платежей с уникальным ключом по <code>payment_id</code>, проверка статуса заказа перед изменением, и только после успешной проверки подписи — изменение статуса и уведомление.</p></section><section><h2>Граница ответственности фронтенда</h2><p>React-клиент отвечает за интерфейс и удобство: состояния загрузки, ошибки оплаты, тактильную отдачу. Он <b>не</b> отвечает за бизнес-правила. Практический признак корректной архитектуры: если открыть DevTools и изменить любое значение в запросе, сервер должен либо отклонить запрос, либо проигнорировать подмену.</p></section><section><h2>Что закладывать в архитектуру сразу</h2><ul><li>Серверную валидацию <code>initData</code> на каждом запросе, а не только при входе.</li><li>Цены и остатки — только из базы, никогда из клиента.</li><li>Резервирование с временем жизни и фоновую очистку истёкших.</li><li>Идемпотентность для всех платёжных событий.</li><li>Разделение клиента и API, чтобы позже можно было добавить веб-версию или нативное приложение.</li></ul></section>
+<section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Достаточно ли проверить подпись один раз при входе?</summary><p>Нет. Проверка должна быть на каждом запросе, который меняет состояние. Иначе достаточно один раз получить валидную сессию и дальше действовать без ограничений.</p></details><details class="faq"><summary>Можно ли обойтись без резервирования, если товаров много?</summary><p>Можно, если не бывает конкуренции за один и тот же товар. На практике она возникает именно на популярных позициях — то есть там, где ошибка заметнее всего.</p></details><details class="faq"><summary>Обязательно ли PostgreSQL?</summary><p>Для корректной работы с конкурентными операциями это самый предсказуемый выбор. На других СУБД нужны эквивалентные механизмы блокировок, и их надо проверять отдельно.</p></details><details class="faq"><summary>Сколько времени занимает такая архитектура?</summary><p>Базовый Mini App-сценарий с оплатой и резервированием — 3–5 рабочих дней. Состав фиксируется в ТЗ до старта.</p></details></section>
+<section class="related"><h2>Смежный сценарий</h2><p><a href="/services/catalog-orders/">Каталог и заказы в Telegram →</a> — состав работ, границы и условия по этому направлению.</p></section>
+<section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/sbp-payments-telegram-mini-app/">Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения</a></li><li><a href="/blog/tma-vs-mobile-app-2026/">Telegram Mini App и мобильное приложение: как выбрать формат</a></li></ul></section>
+<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=telegram-mini-app-architecture-fastapi-react">Посмотреть условия и состав работ →</a>
+</article>
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer>Юрий Радеевич · интегратор AI-решений и fullstack-архитектор · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
+</div>
+</body>
+</html>

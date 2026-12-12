@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек · Блог Юрия Радеевича</title>
+<meta name="description" content="Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.">
+<link rel="canonical" href="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек">
+<meta property="og:description" content="Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.">
+<meta property="og:url" content="https://radeevich.ru/blog/ai-agents-ecommerce-b2b/">
+<meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type": "TechArticle", "headline": "AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек", "description": "Практическая рамка для AI-консультанта: источник знаний, правила ответа, эскалация, контроль изменений и границы автоматизации.", "inLanguage": "ru-RU", "datePublished": "2026-11-17", "dateModified": "2026-11-17", "mainEntityOfPage": "https://radeevich.ru/blog/ai-agents-ecommerce-b2b/", "author": {"@type": "Person", "name": "Юрий Радеевич", "url": "https://radeevich.ru/", "jobTitle": "Интегратор AI-решений и fullstack-архитектор"}, "publisher": {"@type": "Person", "name": "Юрий Радеевич"}},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Можно ли подключить консультанта к 1С и остаткам?", "acceptedAnswer": {"@type": "Answer", "text": "Да, но это отдельный блок работ: интеграция важнее модели. Без корректных данных об остатках консультант будет уверенно называть неверные сроки."}}, {"@type": "Question", "name": "Что делать, если базы знаний нет?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала собрать её — хотя бы по 20 частым вопросам. Это можно сделать в рамках экспресс-аудита и ТЗ (9 900 ₽), иначе проект начнётся с догадок."}}, {"@type": "Question", "name": "Насколько точно консультант отвечает?", "acceptedAnswer": {"@type": "Answer", "text": "На вопросах, ответы на которые есть в базе, — предсказуемо. На остальных он должен передавать вопрос человеку. Гарантировать точность на произвольных вопросах нельзя, и это стоит проговаривать до старта."}}, {"@type": "Question", "name": "Кто отвечает за ошибки консультанта?", "acceptedAnswer": {"@type": "Answer", "text": "Задача проектируется так, чтобы критичные действия (скидки, возвраты, юридические вопросы) требовали подтверждения человеком."}}]}]}</script>
+<style>
+:root{--bg:#070b14;--card:#101827;--text:#edf5ff;--muted:#a7b6cc;--line:#24324a;--accent:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.72 Arial,sans-serif}
+.wrap{width:min(820px,calc(100% - 36px));margin:auto}
+header,footer{padding:24px 0;color:var(--muted);font-size:14px}
+header{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+a{color:var(--accent)}
+.brand{color:var(--text);font-weight:800;text-decoration:none}
+article{padding:48px 0}
+.tag{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.1em}
+h1{font-size:clamp(28px,5.4vw,46px);line-height:1.14;margin:14px 0 17px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.28;margin:0 0 12px}
+.lead{font-size:19px;color:#d2def0;margin-bottom:30px}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.notice{background:rgba(56,189,248,.08);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 10px 10px 0;color:#d7e6f8;margin-bottom:26px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0;border-radius:10px}
+.table-hint{display:none;font-size:12px;color:var(--muted);margin:16px 0 -10px}
+@media(max-width:680px){.table-hint{display:block}}
+.data-table{width:100%;min-width:520px;border-collapse:collapse;font-size:15px}
+.data-table th,.data-table td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.data-table th{background:rgba(56,189,248,.08);font-weight:700}
+pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+p code,li code{background:rgba(56,189,248,.1);padding:1px 5px;border-radius:4px;font-size:.92em}
+.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0;background:rgba(16,24,39,.6)}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{margin:10px 0 0;color:#c7d5e6}
+.related ul{padding-left:20px}
+.cta{display:inline-block;margin-top:26px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#03111c;text-decoration:none;font-weight:800;padding:14px 20px;border-radius:10px}
+footer{border-top:1px solid var(--line);padding-bottom:38px}
+@media(max-width:580px){header{flex-direction:column}}
+</style>
+<link rel="stylesheet" href="/assets/radeevich-signal.css?v=85c5c63a">
+</head>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<div class="wrap">
+<header>
+<a class="brand" href="/">Юрий Радеевич</a>
+<span><a href="/blog/">Блог</a> · <a href="/price/">Цены</a> · <a href="/checklist/">Чек-лист</a></span>
+</header>
+<article>
+<div class="tag">AI & Автоматизация · 17 ноября 2026 · ⏱️ 3 мин чтения</div>
+<h1>AI-консультант для B2B и e-commerce: где он помогает, а где нужен человек</h1>
+<p class="lead">AI-консультант полезен там, где есть согласованные знания и понятный маршрут сложного вопроса к человеку. Если знаний нет, модель не создаст их — она создаст правдоподобную догадку.</p>
+<div class="notice">Материал описывает подход к постановке задачи. Он не является гарантией роста продаж, конверсии или экономии.</div>
+<section><h2>Не начинайте с модели</h2><p>Первый вопрос в проекте — не «какую модель брать», а «на какие вопросы есть письменный ответ». Прайсы, регламенты, условия доставки, остатки, гарантийные правила: если эти документы противоречат друг другу, консультант будет воспроизводить противоречия, только убедительнее.</p><p>Поэтому работа начинается с инвентаризации знаний. Часто на этом этапе выясняется, что половину ответов в компании знают только два человека — и это самая ценная находка проекта.</p></section><section><h2>Источник знаний и правило «нет ответа — нет догадки»</h2><p>Рабочая схема: консультант отвечает на основе согласованной базы и имеет право сказать «у меня нет подтверждённого ответа». Это не недоработка, а требование к качеству.</p><p>Технически это достигается поиском по базе (RAG) с порогом релевантности: если найденные фрагменты нерелевантны, ответ не генерируется, а вопрос передаётся человеку. Без порога модель будет «додумывать» на любом запросе.</p></section><section><h2>Какие сценарии безопасно автоматизировать</h2><div class="table-hint">← таблицу можно прокрутить вбок →</div><div class="table-scroll"><table class="data-table"><thead><tr><th>Сценарий</th><th>Автоматизация</th><th>Почему</th></tr></thead><tbody><tr><td>Частые вопросы о доставке и оплате</td><td>Да</td><td>Ответ есть в документах и не меняется</td></tr><tr><td>Подбор товара по параметрам</td><td>Да, с фильтрами</td><td>Ограничено каталогом</td></tr><tr><td>Статус заказа</td><td>Да, из базы</td><td>Факт, а не интерпретация</td></tr><tr><td>Скидка или особые условия</td><td>Нет</td><td>Решение с деньгами, нужен человек</td></tr><tr><td>Рекламация, спор</td><td>Нет</td><td>Юридические последствия</td></tr><tr><td>Сложный оптовый расчёт</td><td>Частично</td><td>Требуется проверка менеджера</td></tr></tbody></table></div></section><section><h2>Эскалация: критерии, контекст, возврат знания</h2><p>Эскалация — это не кнопка «позвать человека», а процесс. Нужны четыре элемента:</p><ol><li><b>Явные критерии</b>: какие темы и какие формулировки уходят человеку.</li><li><b>Контекст</b>: человек должен видеть историю вопроса, а не только последнее сообщение.</li><li><b>Ответственность</b>: кто именно отвечает после передачи и за какое время.</li><li><b>Возврат знания</b>: как исправленный ответ попадает обратно в базу.</li></ol><p>Без четвёртого пункта консультант будет ошибаться в одном и том же месте бесконечно.</p></section><section><h2>Что измерять, не обещая KPI</h2><p>Полезная метрика на старте — агрегированный список тем, на которые не нашлось ответа. Это прямо указывает, какие документы обновить. Важно, чтобы такой счётчик хранил только категорию и количество, без текста вопроса и контактов: иначе вы собираете персональные данные без необходимости.</p><p>Чего не стоит делать — объявлять «замену N% сотрудников» заранее. Это непроверяемое утверждение, которое портит доверие к проекту при первой же проверке.</p></section><section><h2>Порядок внедрения</h2><ol><li>Собрать и согласовать знания; зафиксировать противоречия.</li><li>Определить 10–15 самых частых вопросов и проверить, что ответы на них однозначны.</li><li>Запустить консультанта на узком наборе тем с обязательной эскалацией.</li><li>Настроить сбор тем без ответа и раз в неделю обновлять базу.</li><li>Расширять сценарии только после того, как текущие стабильны.</li></ol><p>В моих тарифах такой консультант — уровень «Mini App + AI-консультант», 99 000 ₽ и 5–7 рабочих дней, при условии, что база знаний готова.</p></section>
+<section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Можно ли подключить консультанта к 1С и остаткам?</summary><p>Да, но это отдельный блок работ: интеграция важнее модели. Без корректных данных об остатках консультант будет уверенно называть неверные сроки.</p></details><details class="faq"><summary>Что делать, если базы знаний нет?</summary><p>Сначала собрать её — хотя бы по 20 частым вопросам. Это можно сделать в рамках экспресс-аудита и ТЗ (9 900 ₽), иначе проект начнётся с догадок.</p></details><details class="faq"><summary>Насколько точно консультант отвечает?</summary><p>На вопросах, ответы на которые есть в базе, — предсказуемо. На остальных он должен передавать вопрос человеку. Гарантировать точность на произвольных вопросах нельзя, и это стоит проговаривать до старта.</p></details><details class="faq"><summary>Кто отвечает за ошибки консультанта?</summary><p>Задача проектируется так, чтобы критичные действия (скидки, возвраты, юридические вопросы) требовали подтверждения человеком.</p></details></section>
+<section class="related"><h2>Смежный сценарий</h2><p><a href="/services/b2b-cabinet/">B2B-кабинет и MVP →</a> — состав работ, границы и условия по этому направлению.</p></section>
+<section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/catalog-migration-tma/">Перенос каталога в Telegram Mini App: вопросы к 1С, МойСклад и таблицам</a></li><li><a href="/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a></li></ul></section>
+<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=ai-agents-ecommerce-b2b">Посмотреть условия и состав работ →</a>
+</article>
+<!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
+<style id="site-nav-links-styles">
+  .snl{margin:34px auto 0;padding:22px 0 4px;border-top:1px solid rgba(148,163,184,.16);max-width:960px;box-sizing:border-box}
+  .snl-t{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin:0 0 12px}
+  .snl-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .snl-list a{display:inline-block;padding:8px 13px;border:1px solid rgba(148,163,184,.22);border-radius:9px;
+    color:#cbd5e1;font-size:13px;font-weight:600;text-decoration:none;line-height:1.3;
+    -webkit-tap-highlight-color:transparent;transition:border-color .18s,color .18s,background .18s}
+  .snl-list a:hover,.snl-list a:focus-visible{color:#f8fafc;border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09)}
+  .snl-tg{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:10px 18px;border-radius:10px;
+    background:linear-gradient(135deg,#0284c7,#38bdf8);color:#06080e !important;font-weight:800;font-size:13.5px;
+    text-decoration:none;line-height:1.2}
+  .snl-tg:hover,.snl-tg:focus-visible{filter:brightness(1.08)}
+  @media (max-width:520px){
+    .snl{margin-top:28px;padding-left:16px;padding-right:16px}
+    .snl-list{gap:7px}
+    .snl-list a{padding:9px 12px;font-size:12.5px}
+  }
+</style>
+<nav class="snl" aria-label="Полезные разделы">
+  <p class="snl-t">Смотреть дальше</p>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+</nav>
+<!-- SITE-NAV-LINKS:END -->
+<footer>Юрий Радеевич · интегратор AI-решений и fullstack-архитектор · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
+</div>
+</body>
+</html>

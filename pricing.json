@@ -1,0 +1,140 @@
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "Юрий Радеевич — услуги, цены и сроки",
+  "url": "https://radeevich.ru/pricing.json",
+  "dateModified": "2026-12-11",
+  "provider": {
+    "@type": "Person",
+    "name": "Юрий Радеевич",
+    "url": "https://radeevich.ru/",
+    "jobTitle": "Интегратор AI-решений и fullstack-архитектор"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Россия"
+  },
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "name": "Экспресс-аудит и ТЗ",
+      "price": "9900",
+      "priceCurrency": "RUB",
+      "description": "Стоимость засчитывается при старте разработки.",
+      "availabilityStarts": "2026-12-11",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Экспресс-аудит и ТЗ",
+        "serviceType": "Аудит и техническое задание",
+        "additionalProperty": {
+          "@type": "PropertyValue",
+          "name": "Срок",
+          "value": "24–48 часов"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Чат-бот, квиз или воронка",
+      "price": "29900",
+      "priceCurrency": "RUB",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Чат-бот, квиз или автоворонка",
+        "serviceType": "Telegram-бот",
+        "additionalProperty": {
+          "@type": "PropertyValue",
+          "name": "Срок",
+          "value": "48 часов"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Mini App-магазин с оплатой по СБП",
+      "price": "59900",
+      "priceCurrency": "RUB",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Telegram Mini App: каталог, корзина, оплата по СБП",
+        "serviceType": "Telegram Mini App",
+        "additionalProperty": {
+          "@type": "PropertyValue",
+          "name": "Срок",
+          "value": "3–5 рабочих дней"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Mini App + AI-консультант (RAG)",
+      "price": "99000",
+      "priceCurrency": "RUB",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Telegram Mini App с AI-консультантом на базе знаний",
+        "serviceType": "Telegram Mini App + AI",
+        "additionalProperty": {
+          "@type": "PropertyValue",
+          "name": "Срок",
+          "value": "5–7 рабочих дней"
+        }
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "B2B-кабинет / MVP / платформа под ТЗ",
+      "price": "149000",
+      "priceCurrency": "RUB",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "B2B-кабинет, MVP или платформа под ТЗ",
+        "serviceType": "Кастомная разработка",
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Срок",
+            "value": "7–10 рабочих дней"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Цена",
+            "value": "от 149 000 ₽"
+          }
+        ]
+      }
+    }
+  ],
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Гарантия",
+      "value": "30 дней, только ошибки согласованного ТЗ"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Оплата",
+      "value": "50/50: 50% до старта, 50% после проверки стенда"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Комиссия СБП",
+      "value": "0,4–0,7%, зависит от банка и категории бизнеса"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Сервер",
+      "value": "от 400 ₽/мес"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Поддержка",
+      "value": "1-й месяц включён при заказе от 59 900 ₽; далее 4 900 / 9 900 / 19 900 ₽/мес"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Права на код",
+      "value": "100% кода, базы данных и документации передаются заказчику"
+    }
+  ]
+}

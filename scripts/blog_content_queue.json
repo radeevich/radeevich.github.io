@@ -1,0 +1,65 @@
+[
+  {
+    "id": 5,
+    "slug": "sbp-payments-telegram-mini-app",
+    "category": "Финтех & Эквайринг",
+    "category_slug": "fintech",
+    "badge": "Финтех & Эквайринг",
+    "read_time": "6 мин",
+    "date": "2026-12-07",
+    "title": "Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения",
+    "description": "Как устроен приём платежей по СБП в Mini App: сценарий оплаты, вебхуки, идемпотентность, фискализация и что зависит от банка.",
+    "keywords": "СБП Telegram Mini App, оплата СБП в боте, интеграция эквайринга Telegram, комиссия СБП 0.7, платежи Т-Банк Telegram Mini App, FastAPI СБП вебхук",
+    "aeo_answer": "Комиссия СБП зависит от банка и категории бизнеса; ориентир — 0,4–0,7%. Источник истины об оплате — подписанный вебхук от банка, а не возврат пользователя в приложение. Фискализация и порядок чеков определяются договором с банком и системой налогообложения.",
+    "lead": "Приём платежей по СБП в Mini App — это договорённость с банком и корректная обработка событий, а не «встроить кнопку». Конкретные комиссии, лимиты и требования фискализации зависят от банка и категории бизнеса, поэтому фиксируются до старта, а не обещаются заранее.",
+    "sections": [
+      {
+        "heading": "Сравнение затрат: СБП против банковских карт и встроенных покупок",
+        "content": "<p>Главное финансовое преимущество Telegram Mini App перед нативными мобильными приложениями — полная независимость от биллинговых систем Apple (In-App Purchase) и Google Play Billing. Никаких налогов 30% IT-гигантам. Ниже представлена сравнительная экономика на объёме оборота 3 000 000 ₽ в месяц:</p>\n<div class=\"table-scroll-hint\">← свайпайте таблицу влево-вправо →</div>\n<div class=\"table-wrap\">\n  <table class=\"data-table\">\n    <thead>\n      <tr>\n        <th>Способ приёма оплаты</th>\n        <th>Комиссия</th>\n        <th>Расходы с 3 млн ₽ оборота</th>\n        <th>Скорость зачисления</th>\n        <th>Конверсия шага оплаты</th>\n      </tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td><strong>СБП в Telegram Mini App (T-Bank / ЮKassa / Точка)</strong></td>\n        <td class=\"highlight-good\">0.4 – 0.7%</td>\n        <td class=\"highlight-good\">12 000 – 21 000 ₽</td>\n        <td class=\"highlight-good\">Мгновенно (1–3 секунды)</td>\n        <td class=\"highlight-good\">ставка по договору с банком (в 1 тап)</td>\n      </tr>\n      <tr>\n        <td>Классический интернет-эквайринг (карты Мир/Visa/MC)</td>\n        <td>2.2 – 2.9%</td>\n        <td>66 000 – 87 000 ₽</td>\n        <td>Следующий рабочий день (Т+1)</td>\n        <td>ставка по договору с банком (ввод данных, 3D-Secure SMS)</td>\n      </tr>\n      <tr>\n        <td>Нативное приложение iOS (Apple In-App Purchase)</td>\n        <td class=\"highlight-bad\">ставка по договору с банком</td>\n        <td class=\"highlight-bad\">450 000 – 900 000 ₽</td>\n        <td>30 – 60 дней</td>\n        <td>ставка по договору с банком (блокировка РФ-карт)</td>\n      </tr>\n      <tr>\n        <td>Маркетплейсы (Ozon / WB / Яндекс Маркет)</td>\n        <td class=\"highlight-bad\">ставка по договору с банком (комиссия + логистика)</td>\n        <td class=\"highlight-bad\">540 000 – 1 050 000 ₽</td>\n        <td>По графику выплат (1–2 раза в неделю)</td>\n        <td>Высокая, но клиент не ваш</td>\n      </tr>\n    </tbody>\n  </table>\n</div>\n<p><strong>Чистая выгода:</strong> переход на приём платежей по СБП в TMA экономит бизнесу со средним оборотом 3 млн ₽ от <strong>54 000 до 850 000 рублей чистой прибыли каждый месяц</strong> только на комиссиях платежных шлюзов.</p>"
+      },
+      {
+        "heading": "Техническая механика оплаты СБП в Telegram Mini App",
+        "content": "<p>Пользовательский сценарий в Telegram Mini App укладывается в 3 быстрых шага, не требуя выхода из Telegram:</p>\n<ol>\n  <li><strong>Формирование заказа в корзине:</strong> Пользователь выбирает товары в TMA, нажимает кнопку <em>«Оплатить через СБП»</em>. TMA отправляет POST-запрос на ваш бэкенд (FastAPI).</li>\n  <li><strong>Генерация платежной ссылки:</strong> Бэкенд запрашивает у API банка (Т-Банк, ЮKassa, Альфа или Точка) динамическую ссылку НСПК вида <code>https://qr.nspk.ru/...</code>.</li>\n  <li><strong>Бесшовный переход в банковское приложение:</strong> TMA вызывает <code>Telegram.WebApp.openLink(nspk_url)</code>. Операционная система смартфона (iOS или Android) перехватывает ссылку и мгновенно открывает установленный мобильный банк пользователя (Сбербанк, Т-Банк, ВТБ, Альфа). Пользователь видит сумму и подтверждает перевод биометрией (Face ID / отпечаток).</li>\n  <li><strong>Мгновенный Webhook:</strong> Банк отправляет уведомление на бэкенд за 500–800 мс. Бэкенд меняет статус заказа на <code>paid</code>, списывает остаток в базе и присылает покупателю квитанцию и номер заказа прямо в чат Telegram-бота.</li>\n</ol>"
+      },
+      {
+        "heading": "Пример серверного обработчика вебхука СБП на FastAPI",
+        "content": "<p>Ниже приведён промышленный пример эндпоинта FastAPI с криптографической верификацией подписи банка и защитой от повторных платежей (идемпотентность):</p>\n<div class=\"code-block\"><span class=\"kw\">from</span> fastapi <span class=\"kw\">import</span> APIRouter, Request, HTTPException, status, Header\n<span class=\"kw\">from</span> pydantic <span class=\"kw\">import</span> BaseModel\n<span class=\"kw\">import</span> hmac, hashlib\n\nrouter = APIRouter(prefix=<span class=\"str\">\"/api/v1/payments\"</span>, tags=[<span class=\"str\">\"Payments\"</span>])\n\n<span class=\"kw\">class</span> <span class=\"fn\">SBPNotification</span>(BaseModel):\n    order_id: <span class=\"nb\">str</span>\n    payment_id: <span class=\"nb\">str</span>\n    amount: <span class=\"nb\">int</span>  <span class=\"cmt\"># сумма в копейках</span>\n    status: <span class=\"nb\">str</span>  <span class=\"cmt\"># 'CONFIRMED'</span>\n    spg_signature: <span class=\"nb\">str</span>\n\n<span class=\"kw\">@router.post</span>(<span class=\"str\">\"/webhook/sbp\"</span>)\n<span class=\"kw\">async def</span> <span class=\"fn\">handle_sbp_webhook</span>(payload: SBPNotification):\n    <span class=\"cmt\"># 1. Защита от подделки: валидация цифровой подписи банка</span>\n    <span class=\"kw\">if not</span> verify_bank_signature(payload):\n        <span class=\"kw\">raise</span> HTTPException(status_code=<span class=\"nb\">403</span>, detail=<span class=\"str\">\"Invalid signature\"</span>)\n\n    <span class=\"cmt\"># 2. Идемпотентность: проверка, не был ли заказ уже закрыт</span>\n    order = <span class=\"kw\">await</span> db.get_order(payload.order_id)\n    <span class=\"kw\">if not</span> order <span class=\"kw\">or</span> order.status == <span class=\"str\">\"PAID\"</span>:\n        <span class=\"kw\">return</span> {<span class=\"str\">\"status\"</span>: <span class=\"str\">\"OK\"</span>, <span class=\"str\">\"msg\"</span>: <span class=\"str\">\"Already processed\"</span>}\n\n    <span class=\"cmt\"># 3. Фиксация оплаты и перевод складского бронирования в факт списания</span>\n    <span class=\"kw\">await</span> db.commit_order_payment(order.id, payload.payment_id)\n    \n    <span class=\"cmt\"># 4. Мгновенный пуш покупателю и менеджеру в Telegram</span>\n    <span class=\"kw\">await</span> telegram_bot.send_message(\n        chat_id=order.user_id,\n        text=f<span class=\"str\">\"✅ Оплата заказа #{order.id} на сумму {payload.amount / 100} ₽ успешно получена через СБП!\"</span>\n    )\n    <span class=\"kw\">return</span> {<span class=\"str\">\"status\"</span>: <span class=\"str\">\"OK\"</span>}</div>"
+      },
+      {
+        "heading": "Фискализация: как соблюдать 54-ФЗ и отправлять чеки клиенту",
+        "content": "<p>Многие предприниматели опасаются, что приём платежей по СБП усложнит отправку фискальных чеков. В реальности всё устроено проще, чем на классическом сайте:</p>\n<ul>\n  <li><strong>Облачная касса (Атол Онлайн / Orange Data / МойСклад / ЮKassa):</strong> при подтверждении платежа банк сам или через webhook вашего бэкенда дёргает API онлайн-кассы.</li>\n  <li><strong>Чек в Telegram:</strong> электронный чек (PDF или ссылка на ОФД) формируется автоматически и мгновенно отправляется клиенту ботом в личные сообщения или на e-mail, что на 100% соответствует требованиям 54-ФЗ.</li>\n</ul>"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Можно ли принимать платежи через СБП, если у меня ИП или ООО?",
+        "a": "Да. Все ведущие российские банки (Т-Банк, Сбербанк, Точка, Модульбанк, Альфа-Банк) предоставляют API СБП для ИП и юридических лиц с комиссией 0.4%–0.7%."
+      },
+      {
+        "q": "Что происходит, если у покупателя нет приложения конкретного банка?",
+        "a": "Ссылка НСПК универсальна: смартфон открывает список всех установленных банковских приложений (Сбер, Т-Банк, ВТБ, Райффайзен и др.), и клиент выбирает любой привычный банк в 1 тап."
+      },
+      {
+        "q": "Нужно ли пользователю скачивать сторонние приложения для оплаты?",
+        "a": "Нет. Оплата происходит через приложение того банка, которым покупатель уже пользуется каждый день. Никаких дополнительных регистраций."
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": 6,
+    "slug": "inventory-oversell-protection-redis-fastapi",
+    "category": "Архитектура & Базы Данных",
+    "category_slug": "architecture",
+    "badge": "Highload & Надежность",
+    "read_time": "7 мин",
+    "date": "2026-12-14",
+    "title": "Защита от оверсейла в Telegram-магазине: атомарное бронирование остатков",
+    "description": "Инженерный разбор защиты от двойной продажи: транзакции, блокировки строк и резервы с временем жизни.",
+    "keywords": "защита от оверсейла Telegram, овербукинг e-commerce, distributed lock Redis FastAPI, атомарное бронирование остатков, гонка заказов Telegram бот",
+    "aeo_answer": "Для предотвращения оверсейла (одновременной покупки одного и того же остатка товара несколькими покупателями) в Telegram Mini App используется двухфазный алгоритм: распределённая блокировка Redis (Distributed Lock) с тайм-аутом бронирования (TTL на 15 минут) и атомарная проверка количества на уровне базы данных PostgreSQL (`UPDATE inventory SET stock = stock - 1 WHERE id = :id AND stock >= 1 RETURNING *`). Если товар уже забронирован другим покупателем, система мгновенно возвращает статус `lot_conflict` и предлагает альтернативу без риска репутационных потерь.",
+    "lead": "В штучном и мелкосерийном бизнесе (распив селективного парфюма, винтаж, ювелирные изделия, остатки на складе) оверсейл — это худший сценарий. Два клиента одновременно оплачивают один и тот же остаток во флаконе, менеджер в панике извиняется, а бизнес теряет доверие и платит комиссии за возврат средств. Разберём, как решить эту проблему раз и навсегда на уровне серверной архитектуры.",
+    "sections": [],
+    "faq": []
+  }
+]

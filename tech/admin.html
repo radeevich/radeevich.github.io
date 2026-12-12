@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>TechnoPerry · Демо-панель менеджера</title>
+  <link rel="stylesheet" href="app.css?v=4">
+  <script src="mock-api.js?v=4"></script>
+  <script src="admin.js?v=4" defer></script>
+</head>
+<div style="background:#fef3c7;color:#78350f;border-bottom:1px solid #fcd34d;padding:10px 16px;font:13px/1.5 Arial,sans-serif;text-align:center;">
+  <b>Публичное демо.</b> Это демонстрационный стенд на тестовых данных: вход не требуется, ключ не проверяется, изменения сохраняются только в вашем браузере. Реальные заказы и данные клиентов здесь не находятся.
+</div>
+<body>
+<!-- YANDEX-METRIKA-NOSCRIPT:START -->
+<noscript><div><img src="https://mc.yandex.ru/watch/115035514" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /YANDEX-METRIKA-NOSCRIPT:END -->
+<main class="admin-page">
+  <header class="admin-topbar">
+    <div class="admin-brand-col">
+      <a class="brand" href="./" style="font-size:12px; font-weight:800; color:#514394; text-decoration:none; letter-spacing:0.3px;">TECHNOPERRY · ДЕМО-СТЕНД</a>
+      <h1 class="admin-title" style="font-size:22px; font-weight:900; color:#1f1d29; margin:4px 0 0; letter-spacing:-0.5px;">Панель менеджера магазина</h1>
+    </div>
+    <div class="admin-nav-btns" style="display:flex; gap:8px; width:100%; margin-top:10px;">
+      <a class="admin-nav-btn primary-nav" href="./" style="flex:1; text-align:center; padding:10px 8px; background:#271e5d; color:#ffffff !important; border-radius:10px; font-weight:750; font-size:12px; text-decoration:none; white-space:nowrap; border:1px solid #271e5d; box-shadow:0 2px 6px rgba(39,30,93,0.18);">← К витрине Mini App</a>
+      <a class="admin-nav-btn" href="/" style="flex:1; text-align:center; padding:10px 8px; background:#f4f1fa; color:#271e5d !important; border-radius:10px; font-weight:750; font-size:12px; text-decoration:none; white-space:nowrap; border:1px solid #dedae8;">В портфолио ↗</a>
+    </div>
+  </header>
+
+  <div class="admin-hero" style="margin-top:14px;">
+    <b>Демо-панель управления заказами и остатками.</b> В боевом решении заказы падают в Telegram-чат менеджеров и CRM-систему (МойСклад, 1С, RetailCRM). Для демонстрации тестовый ключ: <b>demo-only</b>.
+  </div>
+
+  <div id="login">
+    <p style="font-size:12px; margin-bottom:8px; color:#555;">Введите тестовый ключ для входа в демо-панель:</p>
+    <div class="admin-login">
+      <input type="password" id="token" autocomplete="off" placeholder="demo-only" value="demo-only" style="border:1px solid #ccc; border-radius:10px; padding:10px 12px; font-size:14px;">
+      <button class="secondary" id="login-btn" style="background:#271e5d; color:#fff; white-space:nowrap; padding:10px 18px; border-radius:10px; font-weight:750; border:none; cursor:pointer;">Войти в демо</button>
+    </div>
+    <div id="login-error" class="error"></div>
+  </div>
+
+  <div id="dashboard" hidden>
+    <div class="admin-toolbar" style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin:14px 0; padding:10px 14px; background:#ffffff; border-radius:12px; border:1px solid #e9e8ef;">
+      <p class="subtle" style="margin:0; font-size:11px; color:#6b677a; line-height:1.4;">Изменения моментально видны в витрине Mini App</p>
+      <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">
+        <button id="refresh" style="background:#f4f1fa; color:#271e5d; border:1px solid #dedae8; border-radius:20px; padding:6px 14px; font-size:11px; font-weight:750; cursor:pointer;">🔄 Обновить</button>
+        <button id="logout" style="background:#fff8f8; color:#8b3d3d; border:1px solid #f0d5d5; border-radius:20px; padding:6px 14px; font-size:11px; font-weight:750; cursor:pointer;">Выйти</button>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <section class="admin-card">
+        <h2>Заявки из Telegram Mini App</h2>
+        <p>Новая заявка блокирует остаток на 30 мин. «Подтвердить» фиксирует бронь за клиентом, «Отменить» возвращает товар на витрину, «Выдача» списывает со склада.</p>
+        <div id="orders" class="admin-list"></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Управление каталогом и ценами</h2>
+        <p>Здесь менеджер может в 1 клик скорректировать остаток или изменить цену из-за колебаний курса валют.</p>
+        <div id="products" class="admin-list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
