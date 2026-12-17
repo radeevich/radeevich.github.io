@@ -16,3 +16,6 @@ coverage/
 # Internal build tooling (not part of the published site)
 scripts/
 .github/
+
+# Local content source used by the private blog generator
+/blog/_articles.json
