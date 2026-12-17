@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070A'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23D9B36C' text-anchor='middle'%3EPX%3C/text%3E%3C/svg%3E" />
+  <title>PRIME EXCHANGE — Биржа бизнес-авто · Демо-стенд Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07070A;
+      --panel: #101016;
+      --panel-2: #15151d;
+      --ink: #F4EFE6;
+      --muted: #A7A199;
+      --line: rgba(217, 179, 108, 0.22);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --gold-1: #F6E7C1;
+      --gold-2: #D9B36C;
+      --gold-3: #A97E2F;
+      --emerald: #34D399;
+      --amber: #FBBF24;
+      --rose: #FB7185;
+      --radius: 18px;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ---------- Ambient background ---------- */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 12% -8%, rgba(217, 179, 108, 0.16), transparent 60%),
+        radial-gradient(760px 480px at 96% 4%, rgba(83, 96, 140, 0.20), transparent 62%),
+        radial-gradient(900px 700px at 50% 112%, rgba(169, 126, 47, 0.10), transparent 65%);
+    }
+
+    .aurora::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 72%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 72%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 120px;
+    }
+
+    /* ---------- Disclaimer ---------- */
+    .disclaimer {
+      position: relative;
+      z-index: 2;
+      background: rgba(217, 179, 108, 0.10);
+      border-bottom: 1px solid var(--line);
+      color: #CBB98F;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      text-align: center;
+      padding: 7px 14px;
+    }
+
+    /* ---------- Topbar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 7, 10, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .monogram {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C 45%, #8A6320);
+      color: #1A1206;
+      font-family: var(--serif);
+      font-weight: 800;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 22px rgba(217, 179, 108, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-text strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .top-tabs {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line-soft);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .top-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .top-tab.active {
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C);
+      color: #1A1206;
+    }
+    .top-tab:not(.active):hover { color: var(--ink); }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.14);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.14); }
+      50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0.05); }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 56px 0 30px;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-2));
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(34px, 5.2vw, 62px);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      margin: 0 0 18px;
+      max-width: 780px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(120deg, #F6E7C1 10%, #D9B36C 50%, #F6E7C1 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(14px, 1.4vw, 16.5px);
+      max-width: 640px;
+      margin: 0 0 28px;
+      line-height: 1.65;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 38px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:hover { background: rgba(255,255,255,0.09); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0) scale(0.99); }
+
+    .btn-gold {
+      background: linear-gradient(140deg, #F6E7C1 0%, #D9B36C 55%, #C89B4C 100%);
+      color: #1A1206;
+      border: none;
+      box-shadow: 0 10px 30px rgba(217, 179, 108, 0.22);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(140deg, #FBF0D3 0%, #E4C07C 55%, #D2A657 100%);
+      box-shadow: 0 14px 36px rgba(217, 179, 108, 0.32);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- Stats ---------- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      padding: 22px 0;
+    }
+    .stat { padding: 0 6px; }
+    .stat b {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .stat span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+    .stats-note {
+      font-size: 11px;
+      color: rgba(167, 161, 153, 0.7);
+      margin: 10px 0 0;
+    }
+
+    /* ---------- Roles ---------- */
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 26px 0 4px;
+    }
+    .role-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
+      background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018));
+      cursor: pointer;
+      color: var(--ink);
+      font-family: var(--sans);
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+    .role-card:hover { border-color: var(--line); transform: translateY(-2px); background: rgba(255,255,255,0.07); }
+    .role-ico {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(217, 179, 108, 0.12);
+      color: var(--gold-1);
+    }
+    .role-text b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .role-text span { display: block; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* ---------- Ticker ---------- */
+    .ticker {
+      margin: 26px 0 34px;
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.025);
+      overflow: hidden;
+      position: relative;
+    }
+    .ticker::before, .ticker::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 60px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ticker::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+    .ticker::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+
+    .ticker-track {
+      display: flex;
+      gap: 34px;
+      width: max-content;
+      padding: 11px 0;
+      animation: marquee 34s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ticker-item i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold-2);
+      flex-shrink: 0;
+    }
+
+    /* ---------- Views ---------- */
+    .view { display: none; animation: fadeUp 0.35s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 6px 0 18px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 34px);
+      margin: 0;
+      font-weight: 700;
+    }
+    .section-head p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+    .count-tag {
+      font-size: 12px;
+      color: var(--gold-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      white-space: nowrap;
+    }
+
+    /* ---------- Filters ---------- */
+    .filters {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(167, 161, 153, 0.75);
+      min-width: 76px;
+      font-weight: 700;
+    }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: var(--sans);
+    }
+    .chip:hover { border-color: var(--line); color: var(--ink); }
+    .chip.active {
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C);
+      color: #1A1206;
+      border-color: transparent;
+      font-weight: 800;
+    }
+    .search-box {
+      width: 100%;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 11px 14px 11px 38px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: var(--gold-2); }
+    .search-wrap { position: relative; }
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    /* ---------- Car cards ---------- */
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .car-card {
+      background: linear-gradient(165deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: fadeUp 0.45s ease backwards;
+    }
+    .car-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+    }
+
+    .car-visual {
+      position: relative;
+      height: 156px;
+      background:
+        radial-gradient(320px 160px at 78% 12%, rgba(217,179,108,0.22), transparent 60%),
+        radial-gradient(260px 150px at 12% 92%, rgba(83,96,140,0.28), transparent 62%),
+        linear-gradient(160deg, #16161f, #0B0B10);
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .car-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.07) 50%, transparent 60%);
+      transform: translateX(-120%);
+      transition: transform 0.9s ease;
+    }
+    .car-card:hover .car-visual::after { transform: translateX(120%); }
+
+    .car-svg {
+      width: 86%;
+      height: auto;
+      margin-bottom: 14px;
+      color: var(--gold-2);
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,0.5));
+      opacity: 0.92;
+    }
+
+    .status-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(8px);
+    }
+    .status-free { background: rgba(52,211,153,0.14); color: #6EE7B7; border: 1px solid rgba(52,211,153,0.35); }
+    .status-today { background: rgba(251,191,36,0.14); color: #FCD34D; border: 1px solid rgba(251,191,36,0.35); }
+    .status-reserved { background: rgba(251,113,133,0.14); color: #FDA4AF; border: 1px solid rgba(251,113,133,0.35); }
+
+    .tariff-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-1);
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .car-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .car-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .car-title-row h3 {
+      font-family: var(--serif);
+      font-size: 19px;
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .owner-tag {
+      font-size: 10.5px;
+      color: var(--muted);
+      border: 1px solid var(--line-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+    .car-sub { margin: 0; color: var(--muted); font-size: 12.5px; }
+
+    .spec-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .spec {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: #C9C3BA;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line-soft);
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+    .spec svg { color: var(--gold-2); flex-shrink: 0; }
+
+    .car-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-soft);
+    }
+    .price-block strong {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .price-block span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold-1);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: rgba(217,179,108,0.10); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--line-soft);
+      border-radius: var(--radius);
+    }
+    .empty-state b { display: block; font-family: var(--serif); font-size: 20px; color: var(--ink); margin-bottom: 6px; }
+
+    /* ---------- Driver cards ---------- */
+    .drivers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .driver-card {
+      background: linear-gradient(165deg, rgba(255,255,255,0.055), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      animation: fadeUp 0.45s ease backwards;
+    }
+    .driver-card:hover { transform: translateY(-3px); border-color: var(--line); }
+
+    .driver-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(140deg, #1E1E28, #101016);
+      border: 1.5px solid var(--gold-2);
+      color: var(--gold-1);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(217,179,108,0.08);
+    }
+    .driver-name { font-weight: 800; font-size: 15.5px; display: flex; align-items: center; gap: 7px; }
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #6EE7B7;
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.3);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+    }
+    .driver-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .driver-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+    .driver-stat {
+      background: rgba(0,0,0,0.22);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .driver-stat b { display: block; font-size: 14px; font-weight: 800; }
+    .driver-stat span { font-size: 10.5px; color: var(--muted); }
+
+    .driver-actions { display: flex; gap: 8px; }
+    .driver-actions .btn-ghost { flex: 1; text-align: center; }
+    .btn-ghost.sent { border-color: rgba(52,211,153,0.4); color: #6EE7B7; pointer-events: none; }
+
+    /* ---------- Listing flow ---------- */
+    .listing-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .panel h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+    .panel-sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+
+    .stepper { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; }
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+    .step-dot.active {
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C);
+      color: #1A1206;
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(217,179,108,0.3);
+    }
+    .step-dot.done { border-color: var(--gold-2); color: var(--gold-1); }
+    .step-line { height: 1px; flex: 1; background: var(--line-soft); }
+    .step-label { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(167,161,153,0.85);
+    }
+    .field input, .field select {
+      width: 100%;
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--gold-2); }
+    .field select option { background: #15151d; }
+
+    .agg-checks { display: flex; gap: 8px; flex-wrap: wrap; }
+    .agg-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.18s;
+    }
+    .agg-check input { accent-color: var(--gold-2); }
+    .agg-check.checked { border-color: var(--gold-2); color: var(--gold-1); background: rgba(217,179,108,0.08); }
+
+    .form-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+
+    /* Packages */
+    .packages { display: flex; flex-direction: column; gap: 12px; }
+    .package {
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+    .package:hover { border-color: var(--line); }
+    .package.selected {
+      border-color: var(--gold-2);
+      background: linear-gradient(160deg, rgba(217,179,108,0.12), rgba(255,255,255,0.02));
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .package-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .package-name { font-weight: 800; font-size: 15px; }
+    .package-price { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--gold-1); }
+    .package-price small { font-family: var(--sans); font-size: 11px; color: var(--muted); font-weight: 600; }
+    .package-desc { font-size: 12.5px; color: var(--muted); margin: 6px 0 10px; }
+    .package-feats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .package-feats li { font-size: 12.5px; color: #C9C3BA; display: flex; align-items: center; gap: 7px; }
+    .package-feats svg { color: var(--gold-2); flex-shrink: 0; }
+    .package-tag {
+      position: absolute;
+      top: -9px;
+      right: 14px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C);
+      color: #1A1206;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .order-summary {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .order-row { display: flex; justify-content: space-between; font-size: 13.5px; color: var(--muted); padding: 5px 0; }
+    .order-row.total { color: var(--ink); font-weight: 800; font-size: 16px; border-top: 1px dashed var(--line-soft); margin-top: 8px; padding-top: 12px; }
+    .order-row.total b { font-family: var(--serif); font-size: 22px; color: var(--gold-1); }
+
+    .pay-btn {
+      width: 100%;
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C 60%, #C89B4C);
+      color: #1A1206;
+      border: none;
+      border-radius: 13px;
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 34px rgba(217,179,108,0.22);
+      transition: all 0.2s ease;
+    }
+    .pay-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 40px rgba(217,179,108,0.3); }
+    .pay-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+    .pay-note { font-size: 11.5px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+
+    /* Success */
+    .success-head { text-align: center; padding: 8px 0 18px; }
+    .success-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: radial-gradient(circle at 30% 25%, #6EE7B7, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #022C22;
+      box-shadow: 0 0 0 10px rgba(52,211,153,0.08), 0 14px 40px rgba(52,211,153,0.25);
+      animation: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+    @keyframes pop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .success-head h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 6px; }
+    .success-head p { color: var(--muted); font-size: 13.5px; margin: 0; }
+
+    .preview-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      font-weight: 800;
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-label::after { content: ''; flex: 1; height: 1px; background: var(--line-soft); }
+
+    .tg-bubble {
+      background: #182430;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px 16px 16px 16px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #E8EEF4;
+      white-space: pre-wrap;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .tg-bubble::before {
+      content: 'Автопостинг → @automsk077 · @soa0777';
+      display: block;
+      font-size: 10.5px;
+      color: #7FB2E5;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .moderation-card {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .moderation-head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--gold-1); margin-bottom: 10px; }
+    .moderation-actions { display: flex; gap: 8px; }
+    .moderation-actions .btn { flex: 1; padding: 11px 12px; font-size: 13px; }
+    .btn-approve {
+      background: linear-gradient(140deg, #6EE7B7, #059669);
+      color: #022C22;
+      border: none;
+    }
+    .approved-note {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6EE7B7;
+    }
+
+    .side-note h4 { font-family: var(--serif); font-size: 18px; margin: 0 0 10px; }
+    .side-note ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .side-note li { margin-bottom: 6px; }
+    .side-note b { color: var(--ink); font-weight: 700; }
+
+    /* ---------- Modal ---------- */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 4, 7, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; animation: overlayIn 0.2s ease; }
+    @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #12121a;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      animation: sheetUp 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .sheet-head h3 { font-family: var(--serif); font-size: 22px; margin: 0; }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .sheet-close:hover { color: var(--ink); }
+
+    .modal-visual {
+      height: 190px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background:
+        radial-gradient(340px 190px at 78% 10%, rgba(217,179,108,0.24), transparent 60%),
+        radial-gradient(260px 160px at 10% 92%, rgba(83,96,140,0.30), transparent 62%),
+        linear-gradient(160deg, #16161f, #0B0B10);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .modal-visual .car-svg { width: 82%; margin-bottom: 18px; }
+
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .detail-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line-soft);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .detail-item span { display: block; font-size: 10.5px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+    .detail-item b { font-size: 13.5px; font-weight: 700; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+      border-radius: 11px;
+      padding: 11px 13px;
+      cursor: pointer;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      transition: all 0.18s;
+    }
+    .check-row:hover { border-color: var(--line); }
+    .check-row input { accent-color: var(--gold-2); width: 16px; height: 16px; }
+    .check-row.checked { border-color: var(--gold-2); background: rgba(217,179,108,0.07); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1B1B24;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Bottom nav (mobile) ---------- */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(10, 10, 14, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--line-soft);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-nav-inner { display: flex; justify-content: space-around; }
+    .bn-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: color 0.2s;
+    }
+    .bn-item.active { color: var(--gold-1); }
+    .bn-item svg { width: 20px; height: 20px; }
+
+    /* ---------- Admin ---------- */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .mini-stat {
+      background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .mini-stat b {
+      display: block;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .mini-stat span { font-size: 11.5px; color: var(--muted); }
+
+    .queue-item, .renew-row {
+      border: 1px solid var(--line-soft);
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .queue-item:last-child, .renew-row:last-child { margin-bottom: 0; }
+    .q-info { flex: 1; min-width: 200px; }
+    .q-title { font-weight: 800; font-size: 14.5px; }
+    .q-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .q-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-price { font-family: var(--serif); font-weight: 700; color: var(--gold-1); }
+    .link-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 6px 0;
+      background: none;
+      border: none;
+      color: var(--gold-2);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(217, 179, 108, 0.35);
+      text-underline-offset: 3px;
+    }
+    .link-btn:hover { color: var(--gold-1); }
+    .q-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 20px;
+      background: rgba(217, 179, 108, 0.14);
+      border: 1px solid rgba(217, 179, 108, 0.3);
+      color: var(--gold-1);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      vertical-align: 1px;
+    }
+    .q-note { font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .q-note.ok { color: #6EE7B7; }
+    .q-note.no { color: #FDA4AF; }
+
+    @media (max-width: 980px) {
+      .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 60px;
+      border-top: 1px solid var(--line-soft);
+      padding: 28px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-note { font-size: 12px; color: var(--muted); max-width: 560px; line-height: 1.6; }
+    .footer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1A1206;
+      background: linear-gradient(140deg, #F6E7C1, #D9B36C);
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(217,179,108,0.2);
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .cars-grid, .drivers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .listing-wrap { grid-template-columns: 1fr; }
+      .top-tabs { display: none; }
+      .live-pill { margin-left: auto; }
+      .bottom-nav { display: block; }
+      .shell { padding-bottom: 110px; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 0 14px 100px; }
+      .topbar-inner { padding: 12px 14px; gap: 10px; }
+      .brand-text strong { font-size: 15px; }
+      .brand-text span { font-size: 10px; }
+      .monogram { width: 38px; height: 38px; font-size: 17px; }
+      .hero { padding: 34px 0 22px; }
+      .hero-actions { display: none; }
+      .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 4px; padding: 16px 0; }
+      .stat b { font-size: 20px; }
+      .stat span { font-size: 10px; line-height: 1.3; }
+      .roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .role-card { flex-direction: column; align-items: center; text-align: center; padding: 12px 8px; gap: 8px; }
+      .role-text b { font-size: 12px; }
+      .role-text span { display: none; }
+      .cars-grid, .drivers-grid { grid-template-columns: 1fr; }
+      .filters { padding: 14px; }
+      .filter-label { min-width: 100%; }
+      .chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { white-space: nowrap; min-height: 40px; }
+      .top-tab { min-height: 40px; }
+      #modQueue .btn, #renewList .btn { min-height: 42px; }
+      .btn, .btn-ghost { min-height: 42px; }
+      .sheet-close { min-width: 40px; min-height: 40px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr 1fr; }
+      .panel { padding: 18px 16px; }
+      .stepper .step-label { display: none; }
+      .overlay { padding: 10px; }
+      .sheet { padding: 18px 16px; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .live-pill span.opt { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <!-- Shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F6E7C1"/>
+        <stop offset="0.5" stop-color="#D9B36C"/>
+        <stop offset="1" stop-color="#A97E2F"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="disclaimer">Демо-стенд · все данные условны · действия симулированы · не официальный сервис чата/канала · не является публичной офертой</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="monogram">PX</div>
+        <div class="brand-text">
+          <strong>PRIME EXCHANGE</strong>
+          <span>Биржа бизнес-авто · Москва и МО</span>
+        </div>
+      </div>
+      <nav class="top-tabs" id="topTabs">
+        <button class="top-tab active" data-view="cars">Авто</button>
+        <button class="top-tab" data-view="drivers">Водители</button>
+        <button class="top-tab" data-view="listing">Разместить</button>
+        <button class="top-tab" data-view="admin">Модерация</button>
+      </nav>
+      <div class="live-pill"><span class="live-dot"></span><span class="opt">1 293 онлайн</span></div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero">
+      <div class="eyebrow">Telegram Mini App · для чата @soa0777 и канала @automsk077</div>
+      <h1>Биржа бизнес-авто<br><em>прямо в вашем Telegram</em></h1>
+      <p class="hero-sub">Аренда, выкуп и поиск сменщиков для тарифов Prime, Ultima и Wheely. Фильтры по цене и формату, проверенные анкеты водителей и приём оплат по СБП — без ручной переписки и пересылки постов.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" data-goto="cars">Смотреть авто</button>
+        <button class="btn" data-goto="listing">Разместить объявление</button>
+      </div>
+      <div class="stats" id="statsRow">
+        <div class="stat"><b data-count="7564">0</b><span>участников в чате</span></div>
+        <div class="stat"><b data-count="1293">0</b><span>онлайн прямо сейчас</span></div>
+        <div class="stat"><b data-count="32600">0</b><span>объявлений размещено</span></div>
+        <div class="stat"><b data-count="18">0</b><span>постов в день</span></div>
+      </div>
+      <p class="stats-note">Показатели и объявления условны и не являются фактической статистикой сообществ.</p>
+      <div class="roles" aria-label="Кто здесь кто">
+        <button class="role-card" data-goto="cars">
+          <span class="role-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3v6.4M5.2 16.5l5.4-3.1M18.8 16.5l-5.4-3.1"/></svg></span>
+          <span class="role-text"><b>Я водитель</b><span>Подберу авто по тарифу и откликнусь с готовой анкетой</span></span>
+        </button>
+        <button class="role-card" data-goto="listing">
+          <span class="role-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 7 6h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg></span>
+          <span class="role-text"><b>Я собственник</b><span>Размещу авто, приму оплату и отберу водителей</span></span>
+        </button>
+        <button class="role-card" data-goto="admin">
+          <span class="role-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="role-text"><b>Я администратор</b><span>Модерация, автопостинг и автопродления в один клик</span></span>
+        </button>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ============ CARS ============ -->
+    <section class="view active" id="view-cars">
+      <div class="section-head">
+        <div>
+          <h2>Авто в наличии</h2>
+          <p>Для водителей: аренда, выкуп и покупка — фильтры, статусы и отклик собственнику одной кнопкой</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="count-tag" id="carsCount">— объявлений</span>
+          <button class="btn" id="alertBtn" style="padding:9px 16px;font-size:12.5px;">🔔 Алерты</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" class="search-box" id="carSearch" placeholder="Поиск: Mercedes, Hongqi, Voyah, S-класс…" />
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Тариф</span>
+          <div class="chips" data-filter="tariff">
+            <button class="chip active" data-value="all">Все</button>
+            <button class="chip" data-value="business">Бизнес</button>
+            <button class="chip" data-value="premium">Премьер</button>
+            <button class="chip" data-value="elite">Элит</button>
+            <button class="chip" data-value="vclass">V-Класс</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Формат</span>
+          <div class="chips" data-filter="format">
+            <button class="chip active" data-value="all">Все</button>
+            <button class="chip" data-value="rent">Аренда</button>
+            <button class="chip" data-value="buyout">Выкуп</button>
+            <button class="chip" data-value="sale">Продажа</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Собственник</span>
+          <div class="chips" data-filter="owner">
+            <button class="chip active" data-value="all">Все</button>
+            <button class="chip" data-value="private">Частник</button>
+            <button class="chip" data-value="park">Парк</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Цена до, ₽/сут</span>
+          <div class="chips" data-filter="price">
+            <button class="chip active" data-value="0">Любая</button>
+            <button class="chip" data-value="5000">5 000</button>
+            <button class="chip" data-value="7000">7 000</button>
+            <button class="chip" data-value="10000">10 000</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cars-grid" id="carsGrid"></div>
+    </section>
+
+    <!-- ============ DRIVERS ============ -->
+    <section class="view" id="view-drivers">
+      <div class="section-head">
+        <div>
+          <h2>Водители и сменщики</h2>
+          <p>Для собственников: приглашайте проверенных водителей в смену. Водители заполняют анкету один раз</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="count-tag" id="driversCount">— анкет</span>
+          <button class="btn btn-gold" id="driverFormBtn" style="padding:9px 16px;font-size:12.5px;">+ Заполнить анкету</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-row">
+          <span class="filter-label">График</span>
+          <div class="chips" data-filter="dschedule">
+            <button class="chip active" data-value="all">Все</button>
+            <button class="chip" data-value="7/0">7/0</button>
+            <button class="chip" data-value="2/2">2/2</button>
+            <button class="chip" data-value="6/1">6/1</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">Опыт</span>
+          <div class="chips" data-filter="dexp">
+            <button class="chip active" data-value="0">Любой</button>
+            <button class="chip" data-value="2">от 2 лет</button>
+            <button class="chip" data-value="4">от 4 лет</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drivers-grid" id="driversGrid"></div>
+    </section>
+
+    <!-- ============ LISTING ============ -->
+    <section class="view" id="view-listing">
+      <div class="section-head">
+        <div>
+          <h2>Разместить объявление</h2>
+          <p>Собственник или парк: карточка авто, пакет продвижения и оплата по СБП — пост уходит в чат и канал автоматически</p>
+        </div>
+      </div>
+
+      <div class="listing-wrap">
+        <div class="panel" id="listingPanel">
+          <div class="stepper" id="stepper">
+            <div class="step-dot active" data-step="1">1</div>
+            <span class="step-label">Авто</span>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="2">2</div>
+            <span class="step-label">Пакет</span>
+            <div class="step-line"></div>
+            <div class="step-dot" data-step="3">3</div>
+            <span class="step-label">Оплата</span>
+          </div>
+
+          <div id="step-1" class="step-body">
+            <h3>Карточка автомобиля</h3>
+            <p class="panel-sub">Эти данные попадут в пост канала, чат и каталог Mini App</p>
+            <div class="form-grid">
+              <div class="field full">
+                <label>Марка и модель</label>
+                <input type="text" id="fTitle" placeholder="Mercedes-Benz E 220d AMG" value="Mercedes-Benz E 220d AMG" />
+              </div>
+              <div class="field">
+                <label>Год выпуска</label>
+                <select id="fYear">
+                  <option>2024</option><option>2023</option><option selected>2022</option><option>2021</option><option>2020</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Тариф</label>
+                <select id="fTariff">
+                  <option value="business">Бизнес</option>
+                  <option value="premium">Премьер</option>
+                  <option value="elite">Элит</option>
+                  <option value="vclass">V-Класс</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Формат</label>
+                <select id="fFormat">
+                  <option value="rent">Аренда</option>
+                  <option value="buyout">Выкуп</option>
+                  <option value="sale">Продажа</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Цена, ₽/сутки</label>
+                <input type="number" id="fPrice" value="5300" min="0" />
+              </div>
+              <div class="field">
+                <label>Депозит, ₽</label>
+                <input type="number" id="fDeposit" value="30000" min="0" />
+              </div>
+              <div class="field">
+                <label>График</label>
+                <select id="fSchedule">
+                  <option>7/0</option><option>2/2</option><option>6/1</option><option>5/2</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Собственник</label>
+                <select id="fOwner">
+                  <option value="private">Частник</option>
+                  <option value="park">Парк</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label>Агрегаторы</label>
+                <div class="agg-checks" id="aggChecks">
+                  <label class="agg-check checked"><input type="checkbox" checked value="Яндекс" /> Яндекс</label>
+                  <label class="agg-check checked"><input type="checkbox" checked value="Wheely" /> Wheely</label>
+                  <label class="agg-check"><input type="checkbox" value="Ultima" /> Ultima</label>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-gold" id="toStep2">Далее →</button>
+            </div>
+          </div>
+
+          <div id="step-2" class="step-body" style="display:none;">
+            <h3>Пакет размещения</h3>
+            <p class="panel-sub">Пост выходит в канал @automsk077, чат @soa0777 и каталог после модерации</p>
+            <div class="packages" id="packages"></div>
+            <div class="form-actions">
+              <button class="btn" id="backTo1">← Назад</button>
+              <button class="btn btn-gold" id="toStep3">Далее →</button>
+            </div>
+          </div>
+
+          <div id="step-3" class="step-body" style="display:none;">
+            <div id="payStage">
+              <h3>Оплата по СБП</h3>
+              <p class="panel-sub">Демо-сценарий: платёж имитируется, реальные деньги не списываются</p>
+              <div class="order-summary" id="orderSummary"></div>
+              <button class="pay-btn" id="payBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+                Оплатить по СБП
+              </button>
+              <p class="pay-note">СБП · комиссия эквайринга 0,4–0,7% (зависит от банка и категории бизнеса)</p>
+              <div class="form-actions">
+                <button class="btn" id="backTo2">← Изменить пакет</button>
+              </div>
+            </div>
+
+            <div id="successStage" style="display:none;">
+              <div class="success-head">
+                <div class="success-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4 10-10"/></svg>
+                </div>
+                <h3>Объявление оплачено</h3>
+                <p>Отправлено на модерацию администратору. После одобрения пост автоматически выйдет в канал и чат.</p>
+              </div>
+
+              <div class="preview-label">Превью автопостинга</div>
+              <div class="tg-bubble" id="postPreview"></div>
+
+              <div class="preview-label">Что видит администратор</div>
+              <div class="moderation-card">
+                <div class="moderation-head">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Модерация · входящее объявление
+                </div>
+                <div class="moderation-actions">
+                  <button class="btn btn-approve" id="approveBtn">Одобрить</button>
+                  <button class="btn" id="editBtn">Запросить правки</button>
+                </div>
+                <div class="approved-note" id="approvedNote">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4 10-10"/></svg>
+                  Опубликовано в @automsk077 и @soa0777
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn" id="resetListing">Разместить ещё одно</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-note panel">
+          <h4>Как это работает</h4>
+          <ul>
+            <li><b>Собственник</b> заполняет карточку и оплачивает пакет по СБП прямо в боте.</li>
+            <li><b>Администратор</b> видит превью и публикует одним нажатием — без ручных пересылок.</li>
+            <li><b>Пост</b> одновременно выходит в канал, чат и каталог Mini App с фильтрами.</li>
+            <li><b>Через 7 дней</b> бот сам напомнит: «Авто ещё свободно? Поднять за X ₽ / Сдано — убрать».</li>
+            <li><b>Водители</b> оставляют отклики с проверенной анкетой — собственник получает готовую карточку.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ ADMIN ============ -->
+    <section class="view" id="view-admin">
+      <div class="section-head">
+        <div>
+          <h2>Модерация и автопилот</h2>
+          <p>Кабинет администратора: очередь объявлений и анкет, оплаты и автопродления — без ручных пересылок</p>
+        </div>
+        <span class="count-tag" id="queueCount">— заявок</span>
+      </div>
+
+      <div class="admin-stats">
+        <div class="mini-stat"><b>12</b><span>оплат сегодня</span></div>
+        <div class="mini-stat"><b>8 760 ₽</b><span>выручка за день</span></div>
+        <div class="mini-stat"><b id="statQueue">3</b><span id="statQueueLabel">заявок в очереди</span></div>
+        <div class="mini-stat"><b>124</b><span>опубликовано за месяц</span></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>Очередь на модерацию</h3>
+        <p class="panel-sub">Одобрение одним нажатием публикует пост в канал @automsk077, чат @soa0777 и каталог</p>
+        <div id="modQueue"></div>
+      </div>
+
+      <div class="panel">
+        <h3>Автопродления размещений</h3>
+        <p class="panel-sub">Бот сам напоминает собственникам через 7 дней и предлагает поднятие — повторные оплаты без переписки</p>
+        <div id="renewList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="footer-note">Демо-стенд: Mini App на React + Telegram WebApp SDK, бот на FastAPI, оплаты СБП/ЮKassa, автопостинг и модерация. Код и база передаются заказчику, абонентская плата конструкторам не требуется.</p>
+      <a class="footer-cta" href="https://t.me/radeevich" target="_blank" rel="noopener">Обсудить запуск → @radeevich</a>
+    </footer>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button class="bn-item active" data-view="cars">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 7 6h10l2 5"/><rect x="3" y="11" width="18" height="6" rx="2"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/></svg>
+        Авто
+      </button>
+      <button class="bn-item" data-view="drivers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 15.4c2.6.2 4.4 1.7 4.9 4.6"/></svg>
+        Водители
+      </button>
+      <button class="bn-item" data-view="listing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Разместить
+      </button>
+      <button class="bn-item" data-view="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        Модерация
+      </button>
+    </div>
+  </nav>
+
+  <!-- Car modal -->
+  <div class="overlay" id="carOverlay">
+    <div class="sheet" id="carSheet"></div>
+  </div>
+
+  <!-- Apply modal -->
+  <div class="overlay" id="applyOverlay">
+    <div class="sheet" id="applySheet"></div>
+  </div>
+
+  <!-- Driver application modal -->
+  <div class="overlay" id="driverOverlay">
+    <div class="sheet" id="driverSheet"></div>
+  </div>
+
+  <!-- Alerts modal -->
+  <div class="overlay" id="alertOverlay">
+    <div class="sheet" id="alertSheet"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- Telegram ---------------- */
+      try {
+        if (window.Telegram && window.Telegram.WebApp) {
+          window.Telegram.WebApp.ready();
+          window.Telegram.WebApp.expand();
+        }
+      } catch (e) {}
+
+      function haptic(type) {
+        try {
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+            if (type === 'heavy') window.Telegram.WebApp.HapticFeedback.impactOccurred('heavy');
+            else window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
+          }
+        } catch (e) {}
+      }
+
+      /* ---------------- Icons ---------------- */
+      const ICON = {
+        calendar: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+        shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        bolt: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+        check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4 10-10"/></svg>',
+        star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8L12 2z"/></svg>'
+      };
+
+      /* ---------------- Data ---------------- */
+      const TARIFF = { business: 'Бизнес', premium: 'Премьер', elite: 'Элит', vclass: 'V-Класс' };
+      const FORMAT = { rent: 'Аренда', buyout: 'Выкуп', sale: 'Продажа' };
+      const OWNER = { private: 'Частник', park: 'Парк' };
+
+      const CARS = [
+        { id: 'c1', title: 'Mercedes-Benz E 220d', sub: 'AMG · дизель · 4Matic', year: 2021, tariff: 'business', format: 'rent', owner: 'private', price: 5300, deposit: 30000, schedule: '7/0', aggs: ['Яндекс', 'Wheely'], status: 'free', note: 'Рестайлинг, идеальное состояние, Burmester' },
+        { id: 'c2', title: 'Hongqi H5 Deluxe+', sub: 'Максимальная комплектация', year: 2024, tariff: 'business', format: 'rent', owner: 'private', price: 4500, deposit: 15000, schedule: '7/0', aggs: ['Любой парк'], status: 'free', note: 'Обдувы и подогревы всех сидений, полное КАСКО' },
+        { id: 'c3', title: 'Voyah Dream EVR', sub: 'Гибрид · капитанские кресла', year: 2022, tariff: 'elite', format: 'rent', owner: 'park', price: 9000, deposit: 40000, schedule: '7/0', aggs: ['Яндекс', 'Wheely'], status: 'today', note: 'Панорама, массаж всех кресел, оттоманки' },
+        { id: 'c4', title: 'Mercedes-Benz S 223 Long', sub: 'Без пробега по РФ · новый', year: 2023, tariff: 'elite', format: 'rent', owner: 'park', price: 15000, deposit: 50000, schedule: '6/1', aggs: ['Wheely', 'Prime'], status: 'reserved', note: 'Требуется сменщик на график 6/1 или 5/2' },
+        { id: 'c5', title: 'Li 7', sub: 'Ultra · чёрный на рыжем', year: 2023, tariff: 'premium', format: 'buyout', owner: 'park', price: 10000, deposit: 100000, schedule: '7/0', aggs: ['Яндекс'], status: 'free', note: 'Выкуп: 10 000 ₽/сут на 3 года, взнос от 100 000 ₽' },
+        { id: 'c6', title: 'BMW 520d', sub: 'Дизель · внешняя рестайлинг-обработка', year: 2020, tariff: 'business', format: 'rent', owner: 'park', price: 4800, deposit: 30000, schedule: '7/0', aggs: ['Яндекс'], status: 'free', note: 'Работа через парк, комиссия 3%' },
+        { id: 'c7', title: 'Mercedes-Benz E 200', sub: 'Премьер · полный привод', year: 2021, tariff: 'premium', format: 'sale', owner: 'private', price: 3900000, deposit: 0, schedule: '—', aggs: ['Яндекс', 'Wheely'], status: 'free', note: 'Продажа: 3 900 000 ₽, торг у капота' },
+        { id: 'c8', title: 'Mercedes-Benz V-Class 250', sub: 'V-Класс · 7 мест · бизнес-салон', year: 2022, tariff: 'vclass', format: 'rent', owner: 'park', price: 11000, deposit: 45000, schedule: '7/0', aggs: ['Яндекс', 'Wheely'], status: 'today', note: 'Кожа, столики, климат в 3 зонах' },
+        { id: 'c9', title: 'Li 9', sub: 'Зелёный на чёрном · макс', year: 2023, tariff: 'premium', format: 'buyout', owner: 'park', price: 9000, deposit: 100000, schedule: '7/0', aggs: ['Яндекс'], status: 'free', note: 'Выкуп: 9 000 ₽/сут, взнос 100 000 ₽ или 500 000 ₽' }
+      ];
+
+      const DRIVERS = [
+        { id: 'd1', name: 'Алексей', age: 34, exp: 5, schedule: '7/0', rating: 4.9, rides: 320, verified: true, aggs: 'Яндекс Бизнес · Wheely', note: 'Без ДТП, КБМ 0.5, Москва' },
+        { id: 'd2', name: 'Марат', age: 29, exp: 3, schedule: '2/2', rating: 4.8, rides: 210, verified: true, aggs: 'Яндекс Премьер', note: 'Опыт на S-классе и V-Классе' },
+        { id: 'd3', name: 'Игорь', age: 41, exp: 8, schedule: '6/1', rating: 5.0, rides: 640, verified: true, aggs: 'Wheely · Prime', note: 'Рекомендации от двух парков' },
+        { id: 'd4', name: 'Дмитрий', age: 31, exp: 2, schedule: '7/0', rating: 4.7, rides: 150, verified: false, aggs: 'Яндекс Бизнес', note: 'Ищу Hongqi H5 или E-класс' },
+        { id: 'd5', name: 'Сергей', age: 37, exp: 6, schedule: '2/2', rating: 4.9, rides: 410, verified: true, aggs: 'Wheely · Яндекс Элит', note: 'Стаж на Maybach и S 223' },
+        { id: 'd6', name: 'Руслан', age: 27, exp: 1, schedule: '7/0', rating: 4.6, rides: 90, verified: false, aggs: 'Яндекс Бизнес', note: 'Готов к обучению, график любой' }
+      ];
+
+      const PACKAGES = [
+        { id: 'std', name: 'Публикация', price: 490, period: '', tag: '', desc: 'Пост в канале @automsk077 + карточка в каталоге Mini App', feats: ['Канал + каталог', 'Срок размещения 30 дней', 'Стандартная модерация'] },
+        { id: 'vip', name: 'Продвижение', price: 1490, period: '', tag: 'Хит', desc: 'Максимум показов: закреп, автоподнятия и VIP-выделение', feats: ['Всё из пакета «Публикация»', 'Закреп в чате на сутки', '3 автоподнятия раз в 3 дня', 'Золотой бейдж VIP в каталоге'] },
+        { id: 'park', name: 'Абонемент парка', price: 9900, period: '/мес', tag: 'Для парков', desc: 'До 20 авто в каталоге и приоритет в выдаче для парка', feats: ['До 20 карточек автомобилей', 'Бейдж «Парк» и приоритет', 'Безлимитные автоподнятия', 'Выгрузка анкет водителей в CRM'] }
+      ];
+
+      const TICKER = [
+        'Mercedes E220d · сдано за 18 минут',
+        'Hongqi H5 · 3 отклика за час',
+        'Voyah Dream · бронь на завтра',
+        'S 223 Long · найден сменщик 6/1',
+        'Li 9 · выкуп оформлен',
+        'V-Class · аренда на выходные',
+        'BMW 520d · свободен с понедельника',
+        'Wheely · подтверждена анкета водителя'
+      ];
+
+      /* ---------------- Helpers ---------------- */
+      function fmt(n) {
+        return Number(n || 0).toLocaleString('ru-RU');
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function carSvg() {
+        return '<svg class="car-svg" viewBox="0 0 340 120" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M20 88c14-2 26-4 38-6 12-13 34-26 60-31 30-6 66-6 94 0 26 5 46 15 60 26 20 2 44 4 56 8 8 2 10 7 6 12l-12 3c-4-9-13-15-24-15-13 0-22 7-26 17H96c-4-10-13-17-26-17-11 0-20 6-24 15H22c-8 0-10-6-2-12z" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="M120 54c20-5 46-6 68-2 16 3 30 9 40 16l-24 1c-6-6-14-10-24-11-18-2-40-1-56 3l-4-7z" fill="rgba(246,231,193,0.10)" stroke="url(#goldGrad)" stroke-width="1.4"/>' +
+          '<circle cx="70" cy="96" r="15" stroke="url(#goldGrad)" stroke-width="2.4"/><circle cx="70" cy="96" r="6" stroke="url(#goldGrad)" stroke-width="1.6"/>' +
+          '<circle cx="276" cy="96" r="15" stroke="url(#goldGrad)" stroke-width="2.4"/><circle cx="276" cy="96" r="6" stroke="url(#goldGrad)" stroke-width="1.6"/>' +
+          '<path d="M162 96h22" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round" opacity=".6"/>' +
+          '</svg>';
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+      }
+
+      /* ---------------- Tabs ---------------- */
+      function switchView(name) {
+        document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+        var target = document.getElementById('view-' + name);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('[data-view]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.view === name);
+        });
+        haptic('light');
+        if (target) {
+          var header = document.querySelector('.topbar');
+          var offset = (header ? header.offsetHeight : 0) + 10;
+          var y = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      }
+
+      document.querySelectorAll('[data-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchView(btn.dataset.view); });
+      });
+      document.querySelectorAll('[data-goto]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchView(btn.dataset.goto); });
+      });
+
+      /* ---------------- Stats count-up ---------------- */
+      function animateStats() {
+        document.querySelectorAll('[data-count]').forEach(function (el) {
+          var target = parseInt(el.dataset.count, 10);
+          var start = performance.now();
+          var dur = 1300;
+          function tick(now) {
+            var p = Math.min(1, (now - start) / dur);
+            var eased = 1 - Math.pow(1 - p, 3);
+            var val = Math.round(target * eased);
+            el.textContent = fmt(val) + (target >= 32000 ? '+' : '');
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      /* ---------------- Ticker ---------------- */
+      function renderTicker() {
+        var track = document.getElementById('tickerTrack');
+        var items = TICKER.concat(TICKER);
+        track.innerHTML = items.map(function (t) {
+          return '<span class="ticker-item"><i></i>' + esc(t) + '</span>';
+        }).join('');
+      }
+
+      /* ---------------- Cars ---------------- */
+      const carState = { tariff: 'all', format: 'all', owner: 'all', price: 0, search: '' };
+
+      function compact(s) {
+        return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9]/g, '');
+      }
+
+      function carHaystack(c) {
+        var base = (c.title + ' ' + c.sub + ' ' + c.note + ' ' + TARIFF[c.tariff] + ' ' + FORMAT[c.format] + ' ' + c.aggs.join(' ')).toLowerCase();
+        var extra = ' ' + c.title.toLowerCase();
+        if (base.indexOf('mercedes') > -1) extra += ' мерседес mercedes-benz';
+        if (base.indexOf('bmw') > -1) extra += ' бмв bmw';
+        if (base.indexOf('hongqi') > -1) extra += ' хонци hongqi';
+        if (base.indexOf('voyah') > -1) extra += ' воях voyah';
+        if (/\bli\b/.test(base)) extra += ' ли li';
+        if (base.indexOf('s 223') > -1) extra += ' s-класс s класс s-class s223';
+        if (base.indexOf('e 220') > -1 || base.indexOf('e 200') > -1) extra += ' e-класс e класс e-class e200 e220';
+        if (base.indexOf('v-class') > -1) extra += ' v-класс v класс v-class vclass';
+        return compact(base + ' ' + extra);
+      }
+
+      function filteredCars() {
+        var raw = carState.search.trim();
+        var tokens = raw ? raw.toLowerCase().replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/).filter(Boolean) : [];
+        return CARS.filter(function (c) {
+          if (carState.tariff !== 'all' && c.tariff !== carState.tariff) return false;
+          if (carState.format !== 'all' && c.format !== carState.format) return false;
+          if (carState.owner !== 'all' && c.owner !== carState.owner) return false;
+          if (carState.price > 0 && (c.format === 'sale' || c.price > carState.price)) return false;
+          if (tokens.length) {
+            var hay = carHaystack(c);
+            for (var i = 0; i < tokens.length; i++) {
+              if (hay.indexOf(compact(tokens[i])) === -1) return false;
+            }
+          }
+          return true;
+        });
+      }
+
+      function statusClass(s) {
+        return s === 'free' ? 'status-free' : (s === 'today' ? 'status-today' : 'status-reserved');
+      }
+      function statusLabel(s) {
+        return s === 'free' ? 'Свободно сегодня' : (s === 'today' ? 'Свободно завтра' : 'Забронировано');
+      }
+
+      function priceHtml(c) {
+        if (c.format === 'sale') {
+          return '<strong>' + fmt(c.price) + ' ₽</strong><span>продажа</span>';
+        }
+        return '<strong>' + fmt(c.price) + ' ₽</strong><span>' + (c.format === 'buyout' ? '/сутки · выкуп' : '/сутки') + '</span>';
+      }
+
+      function renderCars() {
+        var list = filteredCars();
+        var grid = document.getElementById('carsGrid');
+        document.getElementById('carsCount').textContent = list.length + ' ' + plural(list.length, ['объявление', 'объявления', 'объявлений']);
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state"><b>Ничего не найдено</b>Попробуйте сбросить фильтры или изменить поиск</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (c, i) {
+          return '<article class="car-card" data-id="' + c.id + '" style="animation-delay:' + (i * 40) + 'ms">' +
+            '<div class="car-visual">' + carSvg() +
+              '<span class="status-badge ' + statusClass(c.status) + '">' + statusLabel(c.status) + '</span>' +
+              '<span class="tariff-badge">' + TARIFF[c.tariff] + '</span>' +
+            '</div>' +
+            '<div class="car-body">' +
+              '<div class="car-title-row"><h3>' + esc(c.title) + '</h3><span class="owner-tag">' + OWNER[c.owner] + '</span></div>' +
+              '<p class="car-sub">' + c.year + ' · ' + esc(c.sub) + '</p>' +
+              '<div class="spec-list">' +
+                '<span class="spec">' + ICON.calendar + ' ' + c.schedule + '</span>' +
+                (c.deposit ? '<span class="spec">' + ICON.shield + ' Депозит ' + fmt(c.deposit) + ' ₽</span>' : '') +
+                '<span class="spec">' + ICON.bolt + ' ' + esc(c.aggs.join(' · ')) + '</span>' +
+              '</div>' +
+              '<div class="car-foot">' +
+                '<div class="price-block">' + priceHtml(c) + '</div>' +
+                '<button class="btn-ghost" data-open="' + c.id + '">' + (c.status === 'reserved' ? 'Подробнее' : 'Откликнуться') + '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () { openCar(btn.dataset.open); });
+        });
+        grid.querySelectorAll('.car-card').forEach(function (card) {
+          card.addEventListener('click', function (e) {
+            if (e.target.closest('[data-open]')) return;
+            openCar(card.dataset.id);
+          });
+        });
+      }
+
+      function plural(n, forms) {
+        var c = n % 10, b = n % 100;
+        if (c === 1 && b !== 11) return forms[0];
+        if (c >= 2 && c <= 4 && (b < 10 || b >= 20)) return forms[1];
+        return forms[2];
+      }
+
+      /* Filters */
+      document.querySelectorAll('[data-filter]').forEach(function (group) {
+        var key = group.dataset.filter;
+        group.querySelectorAll('.chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            group.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            var val = chip.dataset.value;
+            if (key === 'tariff') carState.tariff = val;
+            if (key === 'format') carState.format = val;
+            if (key === 'owner') carState.owner = val;
+            if (key === 'price') carState.price = parseInt(val, 10) || 0;
+            if (key === 'dschedule' || key === 'dexp') { /* handled below */ }
+            if (key === 'dschedule') driverState.schedule = val;
+            if (key === 'dexp') driverState.exp = parseInt(val, 10) || 0;
+            if (key === 'dschedule' || key === 'dexp') { renderDrivers(); }
+            else { renderCars(); }
+            haptic('light');
+          });
+        });
+      });
+
+      document.getElementById('carSearch').addEventListener('input', function (e) {
+        carState.search = e.target.value;
+        renderCars();
+      });
+
+      /* ---------------- Car modal ---------------- */
+      function openCar(id) {
+        var c = CARS.find(function (x) { return x.id === id; });
+        if (!c) return;
+        var sheet = document.getElementById('carSheet');
+        sheet.innerHTML =
+          '<div class="sheet-head"><h3>' + esc(c.title) + '</h3><button class="sheet-close" data-close>×</button></div>' +
+          '<div class="modal-visual">' + carSvg() + '</div>' +
+          '<p style="color:var(--muted);font-size:13.5px;margin:0 0 6px;">' + esc(c.note) + '</p>' +
+          '<div class="detail-grid">' +
+            detail('Тариф', TARIFF[c.tariff]) +
+            detail('Формат', FORMAT[c.format]) +
+            detail('График', c.schedule) +
+            detail('Собственник', OWNER[c.owner]) +
+            detail('Депозит', c.deposit ? fmt(c.deposit) + ' ₽' : '—') +
+            detail('Агрегаторы', c.aggs.join(', ')) +
+          '</div>' +
+          '<div class="car-foot" style="border-top:1px dashed var(--line-soft);padding-top:14px;">' +
+            '<div class="price-block">' + priceHtml(c) + '</div>' +
+            '<button class="btn btn-gold" data-apply="' + c.id + '">Откликнуться с анкетой</button>' +
+          '</div>' +
+          '<button class="link-btn" id="carDriverForm">Нет анкеты? Заполнить за 2 минуты →</button>';
+
+        document.getElementById('carOverlay').classList.add('open');
+        sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+        sheet.querySelector('[data-apply]').addEventListener('click', function () {
+          closeOverlays();
+          openApply(c.id);
+        });
+        sheet.querySelector('#carDriverForm').addEventListener('click', function () {
+          closeOverlays();
+          openDriverForm();
+        });
+        haptic('light');
+      }
+
+      function detail(label, value) {
+        return '<div class="detail-item"><span>' + label + '</span><b>' + esc(value) + '</b></div>';
+      }
+
+      /* ---------------- Apply flow ---------------- */
+      function openApply(id) {
+        var c = CARS.find(function (x) { return x.id === id; });
+        if (!c) return;
+        var sheet = document.getElementById('applySheet');
+        sheet.innerHTML =
+          '<div class="sheet-head"><h3>Отклик на ' + esc(c.title) + '</h3><button class="sheet-close" data-close>×</button></div>' +
+          '<p style="color:var(--muted);font-size:13px;margin:0 0 14px;">Собственник получит проверенную анкету — без 20 пустых звонков</p>' +
+          '<label class="check-row checked"><input type="checkbox" checked data-req /> Гражданство РФ</label>' +
+          '<label class="check-row checked"><input type="checkbox" checked data-req /> Возраст от 25 лет</label>' +
+          '<label class="check-row checked"><input type="checkbox" checked data-req /> Опыт в тарифе от 6 месяцев</label>' +
+          '<label class="check-row checked"><input type="checkbox" checked data-req /> Без долгов по паркам и ФССП</label>' +
+          '<div class="field" style="margin-top:12px;"><label>Ваш @username в Telegram</label>' +
+            '<input type="text" id="applyTg" placeholder="@driver_msk" value="@driver_msk" /></div>' +
+          '<button class="btn btn-gold" style="width:100%;margin-top:16px;" id="applySubmit">Отправить отклик собственнику</button>';
+
+        document.getElementById('applyOverlay').classList.add('open');
+
+        sheet.querySelectorAll('.check-row').forEach(function (row) {
+          var input = row.querySelector('input');
+          input.addEventListener('change', function () { row.classList.toggle('checked', input.checked); });
+        });
+        sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+        sheet.querySelector('#applySubmit').addEventListener('click', function () {
+          var checked = Array.prototype.every.call(sheet.querySelectorAll('[data-req]'), function (i) { return i.checked; });
+          if (!checked) { toast('Подтвердите все требования, чтобы отправить отклик'); return; }
+          haptic('heavy');
+          var tg = sheet.querySelector('#applyTg').value || '@driver_msk';
+          sheet.innerHTML =
+            '<div class="success-head" style="padding-top:18px;">' +
+              '<div class="success-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4 10-10"/></svg></div>' +
+              '<h3>Отклик отправлен</h3>' +
+              '<p>Собственник получил готовую анкету и ответит в Telegram</p>' +
+            '</div>' +
+            '<div class="preview-label">Уведомление собственнику</div>' +
+            '<div class="tg-bubble">🔔 Новый отклик · ' + esc(c.title) + '\n\nПроверенная анкета:\n• Гражданство РФ · возраст 25+\n• Опыт в тарифе от 6 месяцев\n• Без долгов по паркам и ФССП\n• График: ' + c.schedule + '\n\nTelegram: ' + esc(tg) + '\n\n[Написать водителю]   [Отклонить]</div>' +
+            '<button class="btn" style="width:100%;margin-top:14px;" data-close>Готово</button>';
+          sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+        });
+      }
+
+      /* ---------------- Drivers ---------------- */
+      const driverState = { schedule: 'all', exp: 0 };
+      const invited = {};
+
+      function filteredDrivers() {
+        return DRIVERS.filter(function (d) {
+          if (driverState.schedule !== 'all' && d.schedule !== driverState.schedule) return false;
+          if (driverState.exp > 0 && d.exp < driverState.exp) return false;
+          return true;
+        });
+      }
+
+      function renderDrivers() {
+        var list = filteredDrivers();
+        var grid = document.getElementById('driversGrid');
+        document.getElementById('driversCount').textContent = list.length + ' ' + plural(list.length, ['анкета', 'анкеты', 'анкет']);
+
+        if (!list.length) {
+          grid.innerHTML = '<div class="empty-state"><b>Анкет не найдено</b>Измените фильтры графика или опыта</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (d, i) {
+          var sent = !!invited[d.id];
+          return '<article class="driver-card" style="animation-delay:' + (i * 40) + 'ms">' +
+            '<div class="driver-top">' +
+              '<div class="avatar">' + esc(d.name.slice(0, 1)) + '</div>' +
+              '<div>' +
+                '<div class="driver-name">' + esc(d.name) + (d.verified ? '<span class="verified">' + ICON.check + ' Проверен</span>' : '') + '</div>' +
+                '<div class="driver-meta">' + d.age + ' ' + plural(d.age, ['год', 'года', 'лет']) + ' · ' + d.aggs + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="driver-stats">' +
+              '<div class="driver-stat"><b>' + d.exp + ' ' + plural(d.exp, ['год', 'года', 'лет']) + '</b><span>опыт в тарифе</span></div>' +
+              '<div class="driver-stat"><b>' + d.schedule + '</b><span>график</span></div>' +
+              '<div class="driver-stat"><b>' + ICON.star + ' ' + d.rating.toFixed(1) + '</b><span>рейтинг</span></div>' +
+              '<div class="driver-stat"><b>' + d.rides + '</b><span>смен завершено</span></div>' +
+            '</div>' +
+            '<p style="margin:0 0 14px;font-size:12.5px;color:var(--muted);">' + esc(d.note) + '</p>' +
+            '<div class="driver-actions">' +
+              '<button class="btn-ghost ' + (sent ? 'sent' : '') + '" data-invite="' + d.id + '">' + (sent ? 'Приглашение отправлено ✓' : 'Пригласить') + '</button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        grid.querySelectorAll('[data-invite]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            invited[btn.dataset.invite] = true;
+            var d = DRIVERS.find(function (x) { return x.id === btn.dataset.invite; });
+            haptic('light');
+            toast('Приглашение отправлено · ' + (d ? d.name : 'водитель') + ' получит его в Telegram');
+            renderDrivers();
+          });
+        });
+      }
+
+      /* ---------------- Listing flow ---------------- */
+      let selectedPackage = 'vip';
+      let listingStep = 1;
+
+      function renderPackages() {
+        var wrap = document.getElementById('packages');
+        wrap.innerHTML = PACKAGES.map(function (p) {
+          return '<div class="package ' + (p.id === selectedPackage ? 'selected' : '') + '" data-pkg="' + p.id + '">' +
+            (p.tag ? '<span class="package-tag">' + p.tag + '</span>' : '') +
+            '<div class="package-head"><span class="package-name">' + p.name + '</span>' +
+              '<span class="package-price">' + fmt(p.price) + ' ₽' + (p.period ? '<small>' + p.period + '</small>' : '') + '</span></div>' +
+            '<p class="package-desc">' + p.desc + '</p>' +
+            '<ul class="package-feats">' + p.feats.map(function (f) { return '<li>' + ICON.check + ' ' + f + '</li>'; }).join('') + '</ul>' +
+          '</div>';
+        }).join('');
+
+        wrap.querySelectorAll('[data-pkg]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            selectedPackage = card.dataset.pkg;
+            renderPackages();
+            haptic('light');
+          });
+        });
+      }
+
+      function goStep(n) {
+        listingStep = n;
+        [1, 2, 3].forEach(function (s) {
+          document.getElementById('step-' + s).style.display = s === n ? 'block' : 'none';
+        });
+        document.querySelectorAll('#stepper .step-dot').forEach(function (dot) {
+          var s = parseInt(dot.dataset.step, 10);
+          dot.classList.toggle('active', s === n);
+          dot.classList.toggle('done', s < n);
+        });
+        document.getElementById('listingPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function getForm() {
+        var aggs = Array.prototype.map.call(document.querySelectorAll('#aggChecks input:checked'), function (i) { return i.value; });
+        return {
+          title: document.getElementById('fTitle').value.trim(),
+          year: document.getElementById('fYear').value,
+          tariff: document.getElementById('fTariff').value,
+          format: document.getElementById('fFormat').value,
+          price: parseInt(document.getElementById('fPrice').value, 10) || 0,
+          deposit: parseInt(document.getElementById('fDeposit').value, 10) || 0,
+          schedule: document.getElementById('fSchedule').value,
+          owner: document.getElementById('fOwner').value,
+          aggs: aggs.length ? aggs : ['Любой парк']
+        };
+      }
+
+      function buildPostText(d) {
+        var lines = [];
+        lines.push('🚘 ' + d.title.toUpperCase() + ' · ' + d.year);
+        lines.push('Тариф: ' + TARIFF[d.tariff] + ' · ' + d.aggs.join(' / '));
+        if (d.format === 'rent') {
+          lines.push('Аренда ' + d.schedule + ' — ' + fmt(d.price) + ' ₽/сутки');
+          lines.push('Депозит: ' + fmt(d.deposit) + ' ₽ (можно разбить)');
+        } else if (d.format === 'buyout') {
+          lines.push('Выкуп — ' + fmt(d.price) + ' ₽/сутки · взнос от ' + fmt(d.deposit) + ' ₽');
+        } else {
+          lines.push('Продажа — ' + fmt(d.price) + ' ₽');
+        }
+        lines.push((d.owner === 'park' ? 'Парк' : 'Частник') + ' · Москва и МО');
+        lines.push('Требования: РФ, опыт в тарифе, без долгов по паркам');
+        lines.push('📲 Отклики и анкеты водителей — в боте биржи');
+        return lines.join('\n');
+      }
+
+      function renderOrderSummary() {
+        var p = PACKAGES.find(function (x) { return x.id === selectedPackage; });
+        var box = document.getElementById('orderSummary');
+        var fee = Math.round(p.price * 0.006);
+        box.innerHTML =
+          '<div class="order-row"><span>' + p.name + '</span><span>' + fmt(p.price) + ' ₽' + (p.period ? ' ' + p.period : '') + '</span></div>' +
+          '<div class="order-row"><span>Комиссия эквайринга СБП (0,6%)</span><span>≈ ' + fmt(fee) + ' ₽</span></div>' +
+          '<div class="order-row total"><span>Итого</span><b>' + fmt(p.price + fee) + ' ₽</b></div>';
+      }
+
+      document.getElementById('toStep2').addEventListener('click', function () {
+        var d = getForm();
+        if (!d.title) { toast('Укажите марку и модель автомобиля'); return; }
+        if (!d.price) { toast('Укажите цену'); return; }
+        renderPackages();
+        goStep(2);
+      });
+      document.getElementById('backTo1').addEventListener('click', function () { goStep(1); });
+      document.getElementById('toStep3').addEventListener('click', function () {
+        renderOrderSummary();
+        document.getElementById('payStage').style.display = 'block';
+        document.getElementById('successStage').style.display = 'none';
+        goStep(3);
+      });
+      document.getElementById('backTo2').addEventListener('click', function () { goStep(2); });
+
+      document.getElementById('payBtn').addEventListener('click', function () {
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Обработка платежа…';
+        haptic('heavy');
+        setTimeout(function () {
+          var d = getForm();
+          document.getElementById('postPreview').textContent = buildPostText(d);
+          document.getElementById('payStage').style.display = 'none';
+          document.getElementById('successStage').style.display = 'block';
+          document.getElementById('approvedNote').style.display = 'none';
+          var approve = document.getElementById('approveBtn');
+          approve.style.display = '';
+          approve.disabled = false;
+          btn.disabled = false;
+          btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg> Оплатить по СБП';
+        }, 1400);
+      });
+
+      document.getElementById('approveBtn').addEventListener('click', function () {
+        this.style.display = 'none';
+        document.getElementById('approvedNote').style.display = 'flex';
+        haptic('heavy');
+        toast('Опубликовано: пост ушёл в канал @automsk077 и чат @soa0777');
+      });
+
+      document.getElementById('editBtn').addEventListener('click', function () {
+        toast('Запрос правок отправлен собственнику в Telegram');
+      });
+
+      document.getElementById('resetListing').addEventListener('click', function () {
+        document.getElementById('payStage').style.display = 'block';
+        document.getElementById('successStage').style.display = 'none';
+        goStep(1);
+      });
+
+      document.querySelectorAll('#aggChecks .agg-check').forEach(function (label) {
+        var input = label.querySelector('input');
+        input.addEventListener('change', function () { label.classList.toggle('checked', input.checked); });
+      });
+
+      /* ---------------- Overlay helpers ---------------- */
+      function closeOverlays() {
+        document.querySelectorAll('.overlay').forEach(function (o) { o.classList.remove('open'); });
+      }
+      document.querySelectorAll('.overlay').forEach(function (o) {
+        o.addEventListener('click', function (e) { if (e.target === o) closeOverlays(); });
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeOverlays(); });
+
+      /* ---------------- Admin: moderation & autopilot ---------------- */
+      const MOD_QUEUE = [
+        { id: 'q1', title: 'Mercedes-Benz E 220d AMG', owner: 'Частник · Андрей', pkg: 'Продвижение', price: 1490 },
+        { id: 'q2', title: 'Voyah Dream EVR', owner: 'Парк · Prime Ride', pkg: 'Абонемент парка', price: 9900 },
+        { id: 'q3', title: 'Hongqi H5 Deluxe+', owner: 'Частник · Инна', pkg: 'Публикация', price: 490 }
+      ];
+      const RENEWS = [
+        { id: 'r1', title: 'Mercedes-Benz E 200', when: 'завтра', price: 490 },
+        { id: 'r2', title: 'BMW 520d', when: 'через 2 дня', price: 490 },
+        { id: 'r3', title: 'Li 9', when: 'через 5 дней', price: 490 }
+      ];
+      const queueStatus = {};
+      const renewState = {};
+
+      function renderAdmin() {
+        var pending = MOD_QUEUE.filter(function (q) { return !queueStatus[q.id]; });
+        document.getElementById('queueCount').textContent = pending.length + ' ' + plural(pending.length, ['заявка', 'заявки', 'заявок']);
+        document.getElementById('statQueue').textContent = pending.length;
+        document.getElementById('statQueueLabel').textContent = plural(pending.length, ['заявка в очереди', 'заявки в очереди', 'заявок в очереди']);
+
+        document.getElementById('modQueue').innerHTML = MOD_QUEUE.map(function (q) {
+          var st = queueStatus[q.id];
+          var isDriver = q.type === 'driver';
+          var badge = isDriver ? ' <span class="q-badge">водитель</span>' : '';
+          if (st === 'published') {
+            return '<div class="queue-item">' +
+              '<div class="q-info"><div class="q-title">' + esc(q.title) + badge + '</div><div class="q-meta">' + esc(q.owner) + (isDriver ? '' : ' · ' + esc(q.pkg)) + '</div></div>' +
+              '<span class="q-note ok">' + ICON.check + (isDriver ? ' Анкета опубликована в разделе «Водители»' : ' Опубликовано в канал, чат и каталог') + '</span>' +
+            '</div>';
+          }
+          if (st === 'declined') {
+            return '<div class="queue-item" style="opacity:.55;">' +
+              '<div class="q-info"><div class="q-title">' + esc(q.title) + badge + '</div><div class="q-meta">' + esc(q.owner) + (isDriver ? '' : ' · ' + esc(q.pkg)) + '</div></div>' +
+              '<span class="q-note no">' + (isDriver ? 'Анкета отклонена · водитель получит уведомление' : 'Отклонено · запрос правок отправлен') + '</span>' +
+            '</div>';
+          }
+          return '<div class="queue-item">' +
+            '<div class="q-info"><div class="q-title">' + esc(q.title) + badge + '</div><div class="q-meta">' + esc(q.owner) + (isDriver ? ' · анкета на проверке' : ' · ' + esc(q.pkg) + ' · <span class="q-price">' + fmt(q.price) + ' ₽</span> оплачено') + '</div></div>' +
+            '<div class="q-actions">' +
+              '<button class="btn btn-approve" data-approve="' + q.id + '" style="padding:9px 16px;font-size:12.5px;">Одобрить</button>' +
+              '<button class="btn" data-decline="' + q.id + '" style="padding:9px 14px;font-size:12.5px;">Отклонить</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        document.querySelectorAll('[data-approve]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = MOD_QUEUE.find(function (x) { return x.id === b.dataset.approve; });
+            queueStatus[b.dataset.approve] = 'published';
+            haptic('heavy');
+            if (item && item.type === 'driver') {
+              DRIVERS.push({
+                id: 'd' + Date.now(),
+                name: item.driverName,
+                age: item.driverAge,
+                exp: item.driverExp,
+                schedule: item.driverSchedule,
+                rating: 5.0,
+                rides: 0,
+                verified: false,
+                aggs: item.driverAggs,
+                note: 'Новая анкета · ' + item.driverCity
+              });
+              renderDrivers();
+              toast('Анкета опубликована в разделе «Водители»');
+            } else {
+              toast('Опубликовано: пост ушёл в @automsk077 и @soa0777');
+            }
+            renderAdmin();
+          });
+        });
+        document.querySelectorAll('[data-decline]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var item = MOD_QUEUE.find(function (x) { return x.id === b.dataset.decline; });
+            queueStatus[b.dataset.decline] = 'declined';
+            toast(item && item.type === 'driver' ? 'Анкета отклонена · водитель получит уведомление' : 'Объявление отклонено · собственник получит уведомление');
+            renderAdmin();
+          });
+        });
+
+        document.getElementById('renewList').innerHTML = RENEWS.map(function (r) {
+          var st = renewState[r.id];
+          if (st === 'sent') {
+            return '<div class="renew-row"><div class="q-info"><div class="q-title">' + esc(r.title) + '</div><div class="q-meta">Напоминание отправлено · счёт ' + fmt(r.price) + ' ₽</div></div><span class="q-note ok">' + ICON.check + ' Ждём оплату</span></div>';
+          }
+          if (st === 'sold') {
+            return '<div class="renew-row" style="opacity:.5;"><div class="q-info"><div class="q-title">' + esc(r.title) + '</div><div class="q-meta">Карточка скрыта из каталога</div></div><span class="q-note">Сдано</span></div>';
+          }
+          return '<div class="renew-row">' +
+            '<div class="q-info"><div class="q-title">' + esc(r.title) + '</div><div class="q-meta">' + esc(r.when) + ' · бот спросит: «Авто ещё свободно?»</div></div>' +
+            '<div class="q-actions">' +
+              '<button class="btn btn-gold" data-renew="' + r.id + '" style="padding:8px 14px;font-size:12px;">Поднять · ' + fmt(r.price) + ' ₽</button>' +
+              '<button class="btn" data-sold="' + r.id + '" style="padding:8px 14px;font-size:12px;">Сдано</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        document.querySelectorAll('[data-renew]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            renewState[b.dataset.renew] = 'sent';
+            haptic('light');
+            toast('Счёт на поднятие отправлен собственнику в Telegram');
+            renderAdmin();
+          });
+        });
+        document.querySelectorAll('[data-sold]').forEach(function (b) {
+          b.addEventListener('click', function () {
+            renewState[b.dataset.sold] = 'sold';
+            toast('Карточка скрыта из каталога');
+            renderAdmin();
+          });
+        });
+      }
+
+      /* ---------------- Driver application ---------------- */
+      function openDriverForm() {
+        var sheet = document.getElementById('driverSheet');
+        sheet.innerHTML =
+          '<div class="sheet-head"><h3>Анкета водителя</h3><button class="sheet-close" data-close>×</button></div>' +
+          '<p style="color:var(--muted);font-size:13px;margin:0 0 16px;">Заполняется один раз: собственник видит проверенный профиль вместо двадцати вопросов в личке</p>' +
+          '<div class="form-grid">' +
+            '<div class="field"><label>Имя</label><input type="text" id="dfName" placeholder="Алексей" /></div>' +
+            '<div class="field"><label>Возраст</label><input type="number" id="dfAge" placeholder="34" min="18" max="75" /></div>' +
+            '<div class="field"><label>Город</label><input type="text" id="dfCity" value="Москва" /></div>' +
+            '<div class="field"><label>Стаж в такси, лет</label><input type="number" id="dfExp" placeholder="5" min="0" max="40" /></div>' +
+            '<div class="field"><label>График</label><select id="dfSchedule"><option>7/0</option><option>2/2</option><option>6/1</option><option>5/2</option></select></div>' +
+            '<div class="field"><label>Агрегаторы</label><select id="dfAggs"><option>Яндекс Бизнес</option><option>Яндекс Премьер</option><option>Яндекс Элит</option><option>Wheely</option><option>Prime</option><option>Несколько</option></select></div>' +
+            '<div class="field full"><label>Ваш @username в Telegram</label><input type="text" id="dfTg" placeholder="@driver_msk" value="@driver_msk" /></div>' +
+          '</div>' +
+          '<div style="margin-top:14px;">' +
+            '<label class="check-row checked"><input type="checkbox" checked data-req /> Гражданство РФ</label>' +
+            '<label class="check-row checked"><input type="checkbox" checked data-req /> Возраст от 25 лет</label>' +
+            '<label class="check-row checked"><input type="checkbox" checked data-req /> Без долгов по паркам и ФССП</label>' +
+          '</div>' +
+          '<button class="btn btn-gold" style="width:100%;margin-top:16px;" id="driverSubmit">Отправить анкету на проверку</button>';
+
+        document.getElementById('driverOverlay').classList.add('open');
+        sheet.querySelectorAll('.check-row').forEach(function (row) {
+          var input = row.querySelector('input');
+          input.addEventListener('change', function () { row.classList.toggle('checked', input.checked); });
+        });
+        sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+
+        sheet.querySelector('#driverSubmit').addEventListener('click', function () {
+          var name = sheet.querySelector('#dfName').value.trim();
+          var age = parseInt(sheet.querySelector('#dfAge').value, 10);
+          var exp = parseInt(sheet.querySelector('#dfExp').value, 10);
+          var city = sheet.querySelector('#dfCity').value.trim();
+          var schedule = sheet.querySelector('#dfSchedule').value;
+          var aggs = sheet.querySelector('#dfAggs').value;
+          var tg = sheet.querySelector('#dfTg').value.trim() || '@driver_msk';
+          if (!name) { toast('Укажите имя'); return; }
+          if (!age || age < 18) { toast('Укажите возраст — от 18 лет'); return; }
+          if (isNaN(exp) || exp < 0) { toast('Укажите стаж в такси'); return; }
+          var checked = Array.prototype.every.call(sheet.querySelectorAll('[data-req]'), function (i) { return i.checked; });
+          if (!checked) { toast('Подтвердите все требования анкеты'); return; }
+
+          var item = {
+            id: 'q' + Date.now(),
+            type: 'driver',
+            title: 'Анкета водителя · ' + name,
+            owner: age + ' лет · ' + schedule + ' · ' + aggs,
+            pkg: 'Анкета',
+            price: 0,
+            driverName: name,
+            driverAge: age,
+            driverExp: exp,
+            driverCity: city,
+            driverSchedule: schedule,
+            driverAggs: aggs,
+            driverTg: tg
+          };
+          MOD_QUEUE.push(item);
+          renderAdmin();
+          haptic('heavy');
+          closeOverlays();
+          toast('Анкета отправлена администратору на проверку');
+        });
+      }
+      document.getElementById('driverFormBtn').addEventListener('click', openDriverForm);
+
+      /* ---------------- Alerts subscription ---------------- */
+      function openAlerts() {
+        var sheet = document.getElementById('alertSheet');
+        sheet.innerHTML =
+          '<div class="sheet-head"><h3>Уведомления о новых авто</h3><button class="sheet-close" data-close>×</button></div>' +
+          '<p style="color:var(--muted);font-size:13px;margin:0 0 14px;">Бот пришлёт карточку в личку, как только появится подходящее авто</p>' +
+          '<div class="spec-list" style="margin-bottom:14px;">' +
+            '<span class="spec">Бизнес</span><span class="spec">Аренда 7/0</span><span class="spec">до 5 500 ₽/сут</span><span class="spec">Частник</span>' +
+          '</div>' +
+          '<div class="field"><label>Ваш @username в Telegram</label><input type="text" id="alertTg" value="@driver_msk" /></div>' +
+          '<button class="btn btn-gold" style="width:100%;margin-top:16px;" id="alertSubmit">Включить алерты</button>';
+
+        document.getElementById('alertOverlay').classList.add('open');
+        sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+        sheet.querySelector('#alertSubmit').addEventListener('click', function () {
+          haptic('light');
+          sheet.innerHTML =
+            '<div class="success-head" style="padding-top:18px;">' +
+              '<div class="success-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4 10-10"/></svg></div>' +
+              '<h3>Алерты включены</h3><p>Первое уведомление придёт при появлении подходящего авто</p>' +
+            '</div>' +
+            '<div class="preview-label">Пример уведомления в Telegram</div>' +
+            '<div class="tg-bubble">🔔 Новое авто по вашей подписке\n\nMercedes-Benz E 220d · 5 300 ₽/сутки\nБизнес · Аренда 7/0 · Частник\nДепозит 30 000 ₽ · Яндекс / Wheely\n\n[Открыть карточку]   [Откликнуться с анкетой]</div>' +
+            '<button class="btn" style="width:100%;margin-top:14px;" data-close>Готово</button>';
+          sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
+        });
+      }
+
+      document.getElementById('alertBtn').addEventListener('click', openAlerts);
+
+      /* ---------------- Init ---------------- */
+      renderTicker();
+      renderCars();
+      renderDrivers();
+      renderAdmin();
+      animateStats();
+    })();
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6af3985facc60a4',t:'MTc5NzQ0MDIyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6af3985facc60a4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>
