@@ -19,3 +19,6 @@ scripts/
 
 # Local content source used by the private blog generator
 /blog/_articles.json
+/pricing.json
+/llms.txt
+/llms-full.txt
