@@ -1303,9 +1303,9 @@
 
   <div class="shell">
     <section class="hero">
-      <div class="eyebrow">Telegram Mini App · для чата и канала проекта</div>
-      <h1>Биржа бизнес-авто<br><em>прямо в вашем Telegram</em></h1>
-      <p class="hero-sub">Аренда, выкуп и поиск сменщиков для тарифов Prime, Ultima и Wheely. Фильтры по цене и формату, проверенные анкеты водителей и приём оплат по СБП — без ручной переписки и пересылки постов.</p>
+      <div class="eyebrow">Mini App и веб-кабинет · для чата и канала проекта</div>
+      <h1>Биржа бизнес-авто<br><em>в Telegram, MAX и на вебе</em></h1>
+      <p class="hero-sub">Аренда, выкуп и поиск сменщиков для тарифов Prime, Ultima и Wheely. Фильтры по цене и формату, проверенные анкеты водителей и приём оплат по СБП — без ручной переписки и пересылки постов. Один сценарий — на любой платформе: Mini App в Telegram или MAX и веб-кабинет; интерфейс подбирается под аудиторию.</p>
       <div class="hero-actions">
         <button class="btn btn-gold" data-goto="cars">Смотреть авто</button>
         <button class="btn" data-goto="listing">Разместить объявление</button>
@@ -1624,7 +1624,7 @@
     </section>
 
     <footer>
-      <p class="footer-note">Демо-стенд: Mini App на React + Telegram WebApp SDK, бот на FastAPI, оплаты СБП/ЮKassa, автопостинг и модерация. Код и база передаются заказчику, абонентская плата конструкторам не требуется.</p>
+      <p class="footer-note">Демо-стенд: Mini App на React (WebApp SDK), бот на FastAPI, оплаты СБП/ЮKassa, автопостинг и модерация. Код и база передаются заказчику, абонентская плата конструкторам не требуется.</p>
       <a class="footer-cta" href="https://t.me/radeevich" target="_blank" rel="noopener">Обсудить запуск → @radeevich</a>
     </footer>
   </div>
@@ -2005,7 +2005,7 @@
           '<label class="check-row checked"><input type="checkbox" checked data-req /> Возраст от 25 лет</label>' +
           '<label class="check-row checked"><input type="checkbox" checked data-req /> Опыт в тарифе от 6 месяцев</label>' +
           '<label class="check-row checked"><input type="checkbox" checked data-req /> Без долгов по паркам и ФССП</label>' +
-          '<div class="field" style="margin-top:12px;"><label>Ваш @username в Telegram</label>' +
+          '<div class="field" style="margin-top:12px;"><label>Ваш @username для связи</label>' +
             '<input type="text" id="applyTg" placeholder="@driver_msk" value="@driver_msk" /></div>' +
           '<button class="btn btn-gold" style="width:100%;margin-top:16px;" id="applySubmit">Отправить отклик собственнику</button>';
 
@@ -2025,10 +2025,10 @@
             '<div class="success-head" style="padding-top:18px;">' +
               '<div class="success-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4 10-10"/></svg></div>' +
               '<h3>Отклик отправлен</h3>' +
-              '<p>Собственник получил готовую анкету и ответит в Telegram</p>' +
+              '<p>Собственник получил готовую анкету и ответит в мессенджере</p>' +
             '</div>' +
             '<div class="preview-label">Уведомление собственнику</div>' +
-            '<div class="tg-bubble">🔔 Новый отклик · ' + esc(c.title) + '\n\nПроверенная анкета:\n• Гражданство РФ · возраст 25+\n• Опыт в тарифе от 6 месяцев\n• Без долгов по паркам и ФССП\n• График: ' + c.schedule + '\n\nTelegram: ' + esc(tg) + '\n\n[Написать водителю]   [Отклонить]</div>' +
+            '<div class="tg-bubble">🔔 Новый отклик · ' + esc(c.title) + '\n\nПроверенная анкета:\n• Гражданство РФ · возраст 25+\n• Опыт в тарифе от 6 месяцев\n• Без долгов по паркам и ФССП\n• График: ' + c.schedule + '\n\nКонтакт: ' + esc(tg) + '\n\n[Написать водителю]   [Отклонить]</div>' +
             '<button class="btn" style="width:100%;margin-top:14px;" data-close>Готово</button>';
           sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
         });
@@ -2084,7 +2084,7 @@
             invited[btn.dataset.invite] = true;
             var d = DRIVERS.find(function (x) { return x.id === btn.dataset.invite; });
             haptic('light');
-            toast('Приглашение отправлено · ' + (d ? d.name : 'водитель') + ' получит его в Telegram');
+            toast('Приглашение отправлено · ' + (d ? d.name : 'водитель') + ' получит его в мессенджере');
             renderDrivers();
           });
         });
@@ -2214,7 +2214,7 @@
       });
 
       document.getElementById('editBtn').addEventListener('click', function () {
-        toast('Запрос правок отправлен собственнику в Telegram');
+        toast('Запрос правок отправлен собственнику в мессенджер');
       });
 
       document.getElementById('resetListing').addEventListener('click', function () {
@@ -2338,7 +2338,7 @@
           b.addEventListener('click', function () {
             renewState[b.dataset.renew] = 'sent';
             haptic('light');
-            toast('Счёт на поднятие отправлен собственнику в Telegram');
+            toast('Счёт на поднятие отправлен собственнику в мессенджер');
             renderAdmin();
           });
         });
@@ -2364,7 +2364,7 @@
             '<div class="field"><label>Стаж в такси, лет</label><input type="number" id="dfExp" placeholder="5" min="0" max="40" /></div>' +
             '<div class="field"><label>График</label><select id="dfSchedule"><option>7/0</option><option>2/2</option><option>6/1</option><option>5/2</option></select></div>' +
             '<div class="field"><label>Агрегаторы</label><select id="dfAggs"><option>Яндекс Бизнес</option><option>Яндекс Премьер</option><option>Яндекс Элит</option><option>Wheely</option><option>Prime</option><option>Несколько</option></select></div>' +
-            '<div class="field full"><label>Ваш @username в Telegram</label><input type="text" id="dfTg" placeholder="@driver_msk" value="@driver_msk" /></div>' +
+            '<div class="field full"><label>Ваш @username для связи</label><input type="text" id="dfTg" placeholder="@driver_msk" value="@driver_msk" /></div>' +
           '</div>' +
           '<div style="margin-top:14px;">' +
             '<label class="check-row checked"><input type="checkbox" checked data-req /> Гражданство РФ</label>' +
@@ -2427,7 +2427,7 @@
           '<div class="spec-list" style="margin-bottom:14px;">' +
             '<span class="spec">Бизнес</span><span class="spec">Аренда 7/0</span><span class="spec">до 5 500 ₽/сут</span><span class="spec">Частник</span>' +
           '</div>' +
-          '<div class="field"><label>Ваш @username в Telegram</label><input type="text" id="alertTg" value="@driver_msk" /></div>' +
+          '<div class="field"><label>Ваш @username для связи</label><input type="text" id="alertTg" value="@driver_msk" /></div>' +
           '<button class="btn btn-gold" style="width:100%;margin-top:16px;" id="alertSubmit">Включить алерты</button>';
 
         document.getElementById('alertOverlay').classList.add('open');
@@ -2439,7 +2439,7 @@
               '<div class="success-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m5 13 4 4 10-10"/></svg></div>' +
               '<h3>Алерты включены</h3><p>Первое уведомление придёт при появлении подходящего авто</p>' +
             '</div>' +
-            '<div class="preview-label">Пример уведомления в Telegram</div>' +
+            '<div class="preview-label">Пример уведомления в мессенджере</div>' +
             '<div class="tg-bubble">🔔 Новое авто по вашей подписке\n\nMercedes-Benz E 220d · 5 300 ₽/сутки\nБизнес · Аренда 7/0 · Частник\nДепозит 30 000 ₽ · Яндекс / Wheely\n\n[Открыть карточку]   [Откликнуться с анкетой]</div>' +
             '<button class="btn" style="width:100%;margin-top:14px;" data-close>Готово</button>';
           sheet.querySelector('[data-close]').addEventListener('click', closeOverlays);
