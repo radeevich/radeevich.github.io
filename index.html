@@ -514,14 +514,20 @@
 <span>↓</span>
 </a>
 </div>
-<p class="hero-demo-links" style="max-width:1020px; margin:12px auto 0; text-align:center; font-size:12.5px; color:var(--text-muted);">
-  Или откройте готовые демо-стенды:
-  <span style="white-space:nowrap;"><a href="/tech/" style="color:var(--primary); text-decoration:none;">ТЕХНИКА</a> ·</span>
-  <span style="white-space:nowrap;"><a href="/parfum/" style="color:var(--primary); text-decoration:none;">Парфюмерия</a> ·</span>
-  <span style="white-space:nowrap;"><a href="/hedo.html" style="color:var(--primary); text-decoration:none;">Гастробар</a> ·</span>
-  <span style="white-space:nowrap;"><a href="/widget_demo.html" style="color:var(--primary); text-decoration:none;">Виджет</a> ·</span>
-  <span style="white-space:nowrap;"><a href="/demo/autobiz.html" style="color:var(--primary); text-decoration:none;">Автобиржа</a></span>
-</p>
+<style>
+.hero-demo-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border:1px solid rgba(56,189,248,.35);border-radius:999px;background:rgba(56,189,248,.08);color:#7dd3fc;font-size:12.5px;font-weight:600;text-decoration:none;transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.hero-demo-chip:hover,.hero-demo-chip:focus-visible{background:rgba(56,189,248,.2);border-color:rgba(56,189,248,.75);color:#bae6fd}
+</style>
+<div class="hero-demo-links" style="max-width:1020px; margin:14px auto 0; text-align:center;">
+  <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:9px; letter-spacing:.02em;">Или откройте готовые демо-стенды</div>
+  <div style="display:inline-flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+    <a class="hero-demo-chip" href="/tech/">Техника</a>
+    <a class="hero-demo-chip" href="/parfum/">Парфюмерия</a>
+    <a class="hero-demo-chip" href="/hedo.html">Гастробар</a>
+    <a class="hero-demo-chip" href="/widget_demo.html">Виджет</a>
+    <a class="hero-demo-chip" href="/demo/autobiz.html">Автобиржа</a>
+  </div>
+</div>
 <!-- Proof Strip (Exact 4 Metrics) -->
 <div class="proof-strip">
 <div class="proof-card">
