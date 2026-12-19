@@ -1533,7 +1533,7 @@
 </div>
 </div>
 <div class="agency-pill-tma">
-        <svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> <b>Для digital-агентств:</b> подключение к проектам по согласованному ТЗ
+        <svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> <b>Агентствам и партнёрам:</b> <a href="/partners/" style="color:var(--accent-cyan); text-decoration:none;">условия партнёрства — на странице «Партнёрам» →</a>
       </div>
 
 <div class="durov-2026-tma" style="background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.22) 0%, rgba(15, 23, 42, 0.96) 80%), #070b14; border: 1px solid rgba(56, 189, 248, 0.18); border-radius: 18px; padding: 18px 16px; margin: 18px 0; box-shadow: 0 16px 36px rgba(0,0,0,0.5), 0 0 25px rgba(2, 132, 199, 0.2);">
@@ -1728,7 +1728,6 @@
         <button class="tz-chip active" onclick="selectTzNiche('ecom', this)"><svg class="ic" aria-hidden="true"><use href="#ic-shopping-cart"/></svg> E-commerce & Еда</button>
         <button class="tz-chip" onclick="selectTzNiche('services', this)"><svg class="ic" aria-hidden="true"><use href="#ic-stethoscope"/></svg> Услуги & Запись</button>
         <button class="tz-chip" onclick="selectTzNiche('b2b', this)"><svg class="ic" aria-hidden="true"><use href="#ic-building-2"/></svg> B2B & Опт</button>
-        <button class="tz-chip" onclick="selectTzNiche('agency', this)"><svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> Digital-агентство</button>
       </div>
 
       <div class="tz-group-title">2. Ключевые модули (мультивыбор):</div>
@@ -2895,16 +2894,19 @@
 </div>
 <div class="agency-tma-item">
 <span class="agency-tma-num">2</span>
-<div><span class="agency-tma-item-title">Фикс-смета для партнёров:</span> вы зарабатываете от 40% до 80% сверху.</div>
+<div><span class="agency-tma-item-title">Фикс-смета для партнёров:</span> стоимость субподряда фиксируется по ТЗ; маржа партнёра зависит от вашей цены и не гарантируется.</div>
 </div>
 <div class="agency-tma-item">
 <span class="agency-tma-num">3</span>
-<div><span class="agency-tma-item-title">Демо-стенды и тестовые сценарии:</span> помогаю вашим сейлзам быстро закрывать клиентов.</div>
+<div><span class="agency-tma-item-title">Демо-стенды и тестовые сценарии:</span> материалы, которые можно показывать клиентам до подписания договора.</div>
 </div>
 </div>
-<a class="btn-agency-tma" href="https://t.me/radeevich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%AE%D1%80%D0%B8%D0%B9%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20White-Label%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%20Telegram-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5." onclick="openTg('https://t.me/radeevich?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%AE%D1%80%D0%B8%D0%B9%21%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20White-Label%20%D0%BF%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D0%BF%D0%BE%20Telegram-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B5.', event)" rel="noopener noreferrer" target="_blank">
-          <svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> Обсудить White-Label в Telegram ↗
+<a class="btn-agency-tma" href="/partners/">
+          <svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> Условия партнёрства — страница «Партнёрам» →
         </a>
+<a class="btn-agency-tma" href="https://t.me/radeevich_bot?start=partner_agency" rel="noopener noreferrer" target="_blank">
+          <svg class="ic" aria-hidden="true"><use href="#ic-handshake"/></svg> Обсудить партнёрство в Telegram ↗
+        </a>>
 </div>
 </div>
 </div>
@@ -5108,14 +5110,6 @@ var tzNicheConfigs = {
     stackBackend: 'FastAPI + PostgreSQL + 1С/ERP Connector',
     stackFrontend: 'React 18 + Табличная матрица цен + FaceID Auth',
     baseFlow: 'Telegram WebApp ➔ FaceID Авторизация ИНН ➔ Персональные оптовые цены ➔ 1C Предприятие ➔ Счёт фактура'
-  },
-  agency: {
-    code: 'TZ-2026-AGY',
-    botParam: 'tz_agency',
-    nicheName: 'Digital-агентство (White-Label)',
-    stackBackend: 'FastAPI Multi-Tenant + PostgreSQL RLS',
-    stackFrontend: 'React 18 + Кастомный брендинг клиента + SDK 7.0+',
-    baseFlow: 'Telegram WebApp ➔ Multi-Tenant Routing ➔ Webhooks в CRM агентства ➔ Индивидуальный брендинг ➔ GitHub сдача'
   }
 };
 

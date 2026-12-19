@@ -133,7 +133,7 @@ VALUES ($1, $3, $2, now() + interval '30 minutes');</code></pre><p><code>FOR UPD
 <section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Достаточно ли проверить подпись один раз при входе?</summary><p>Нет. Проверка должна быть на каждом запросе, который меняет состояние. Иначе достаточно один раз получить валидную сессию и дальше действовать без ограничений.</p></details><details class="faq"><summary>Можно ли обойтись без резервирования, если товаров много?</summary><p>Можно, если не бывает конкуренции за один и тот же товар. На практике она возникает именно на популярных позициях — то есть там, где ошибка заметнее всего.</p></details><details class="faq"><summary>Обязательно ли PostgreSQL?</summary><p>Для корректной работы с конкурентными операциями это самый предсказуемый выбор. На других СУБД нужны эквивалентные механизмы блокировок, и их надо проверять отдельно.</p></details><details class="faq"><summary>Сколько времени занимает такая архитектура?</summary><p>Срок реализации зависит от состава интерфейса, платёжного провайдера, правил резервирования, тестов и внешних согласований. План фиксируется после уточнения ТЗ.</p></details></section>
 <section class="related"><h2>Смежный сценарий</h2><p><a href="/services/catalog-orders/">Каталог и заказы в Telegram →</a> — состав работ, границы и условия по этому направлению.</p></section>
 <section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/sbp-payments-telegram-mini-app/">Приём платежей по СБП в Telegram Mini App: процесс, банк и технические ограничения</a></li><li><a href="/blog/tma-vs-mobile-app-2026/">Telegram Mini App и мобильное приложение: как выбрать формат</a></li></ul></section>
-<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=telegram-mini-app-architecture-fastapi-react">Посмотреть условия и состав работ →</a>
+<a href="/partners/">Партнёрам</a><a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=telegram-mini-app-architecture-fastapi-react">Посмотреть условия и состав работ →</a>
 </article>
 <!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
 <style id="site-nav-links-styles">
@@ -156,7 +156,7 @@ VALUES ($1, $3, $2, now() + interval '30 minutes');</code></pre><p><code>FOR UPD
 </style>
 <nav class="snl" aria-label="Полезные разделы">
   <p class="snl-t">Смотреть дальше</p>
-  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li><li><a href="/partners/">Партнёрам</a></li></ul>
 </nav>
 <!-- SITE-NAV-LINKS:END -->
 <footer>Юрий Радеевич · специалист по цифровым сервисам: веб, Telegram, MAX, VK · <a href="https://t.me/radeevich">написать в Telegram</a></footer>

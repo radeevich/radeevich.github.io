@@ -120,7 +120,7 @@ async def handle_sbp(payload: SbpNotification, raw: bytes = Body(...)):
 <section class="faq-block"><h2>Частые вопросы</h2><details class="faq"><summary>Можно ли принимать СБП без юридического лица?</summary><p>Условия подключения определяет банк. Для самозанятых и ИП они отличаются, поэтому этот вопрос решается до начала разработки, а не после.</p></details><details class="faq"><summary>Нужен ли вебхук, если есть страница «успешной оплаты»?</summary><p>Да. Возврат пользователя на страницу не гарантирует, что платёж прошёл: браузер могут закрыть. Источник истины — подписанный вебхук от банка.</p></details><details class="faq"><summary>Что делать, если вебхук не пришёл?</summary><p>Предусмотреть фоновую сверку статусов платежей по API банка. Это отдельная задача, которая входит в блок платежей и должна быть в ТЗ.</p></details><details class="faq"><summary>Сколько занимает приём платежей по СБП?</summary><p>Работы по платежам оцениваются после проверки банка, API, фискализации и сценариев обработки вебхуков. Опубликованные Telegram-ориентиры не являются фиксированной сметой или сроком; внешние согласования учитываются отдельно.</p></details></section>
 <section class="related"><h2>Смежный сценарий</h2><p><a href="/services/catalog-orders/">Каталог и заказы в Telegram →</a> — состав работ, границы и условия по этому направлению.</p></section>
 <section class="related"><h2>Читать дальше</h2><ul><li><a href="/blog/telegram-mini-app-architecture-fastapi-react/">Архитектура Telegram Mini App на FastAPI и React: initData, заказы и конкурентные операции</a></li><li><a href="/blog/skolko-stoit-telegram-mini-app/">Сколько стоит Telegram Mini App: как формируется смета</a></li></ul></section>
-<a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=sbp-payments-telegram-mini-app">Посмотреть условия и состав работ →</a>
+<a href="/partners/">Партнёрам</a><a class="cta" href="/price/?utm_source=blog&utm_medium=cta&utm_campaign=sbp-payments-telegram-mini-app">Посмотреть условия и состав работ →</a>
 </article>
 <!-- SITE-NAV-LINKS:START (генерируется scripts/site_nav.py) -->
 <style id="site-nav-links-styles">
@@ -143,7 +143,7 @@ async def handle_sbp(payload: SbpNotification, raw: bytes = Body(...)):
 </style>
 <nav class="snl" aria-label="Полезные разделы">
   <p class="snl-t">Смотреть дальше</p>
-  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li></ul>
+  <ul class="snl-list"><li><a href="/telegram-mini-app/">Разработка Telegram Mini App</a></li><li><a href="/price/">Цены и условия</a></li><li><a href="/checklist/">Чек-лист перед заказом</a></li><li><a href="/blog/">Все статьи</a></li><li><a href="/cases/">Демо-стенды</a></li><li><a href="/partners/">Партнёрам</a></li></ul>
 </nav>
 <!-- SITE-NAV-LINKS:END -->
 <footer>Юрий Радеевич · специалист по цифровым сервисам: веб, Telegram, MAX, VK · <a href="https://t.me/radeevich">написать в Telegram</a></footer>
