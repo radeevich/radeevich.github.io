@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <meta charset="utf-8">
 <!-- YANDEX-METRIKA:START -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -45,7 +46,7 @@
 </script>
 <!-- /YANDEX-METRIKA:END -->
 
-  <meta charset="utf-8">
+  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Портфолио веб-сервисов и демо-сценариев Telegram Mini Apps · Юрий Радеевич</title>
   <meta name="description" content="Действующие сервисы и отдельные демо-стенды. Описания демо показывают механику и примерную структуру работ, а не клиентские KPI, сроки или универсальную смету.">
@@ -551,12 +552,25 @@
     </p>
     <p class="page-desc"><a href="/services/web-apps/">Обсудить отдельный веб-сервис →</a> · <a href="/blog/web-service-and-platform-interfaces/">Как выбрать между вебом и Mini App →</a></p>
 
+    <style>
+      .status-badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;vertical-align:middle;margin-left:6px}
+      .status-badge.prod{background:rgba(52,211,153,.14);color:#34d399;border:1px solid rgba(52,211,153,.35)}
+      .status-badge.proto{background:rgba(251,191,36,.12);color:#fbbf24;border:1px solid rgba(251,191,36,.32)}
+      .status-badge.demo{background:rgba(56,189,248,.12);color:#38bdf8;border:1px solid rgba(56,189,248,.3)}
+    </style>
+    <p class="page-desc" style="margin-bottom:24px; font-size:13.5px;">
+      <b style="color:#cbd5e1;">Статусы проектов:</b>
+      <span class="status-badge prod">Production</span> работает в продакшене у реальных пользователей &nbsp;·&nbsp;
+      <span class="status-badge proto">Прототип</span> рабочая механика на тестовых данных &nbsp;·&nbsp;
+      <span class="status-badge demo">Демо-стенд</span> интерактивная демонстрация архитектуры и сценария
+    </p>
+
     <!-- Live Production Services -->
     <h2 style="font-size:22px; color:#fff; margin: 4px 0 18px;"><svg class="ic" aria-hidden="true"><use href="#ic-rocket"/></svg> Действующие сервисы (работают в продакшене)</h2>
     <div class="small-grid">
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Fintech · Web3</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Fintech · Web3</span><span class="status-badge prod">Production</span>
           <h3 style="margin-top: 6px;">xswapp2p.com</h3>
           <p>Некастодиальный P2P и кросс-чейн обмен цифровых активов: расчёт спреда и сетевых комиссий в реальном времени, автоматическая AML-проверка адресов, бот-мониторинг курсов.</p>
         </div>
@@ -565,7 +579,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">AI SaaS · B2B</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">AI SaaS · B2B</span><span class="status-badge prod">Production</span>
           <h3 style="margin-top: 6px;">admin24-7.com</h3>
           <p>Круглосуточный AI-диспетчер 1-й линии поддержки: ответы по согласованной базе знаний (RAG), генерация тикетов и маршрутизация сложных инцидентов в amoCRM.</p>
         </div>
@@ -574,7 +588,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">EdTech · LMS</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">EdTech · LMS</span><span class="status-badge prod">Production</span>
           <h3 style="margin-top: 6px;">lekcia.com</h3>
           <p>Образовательная платформа онлайн-школ: пошаговые модули курсов, трекинг прогресса студентов и автоматическое тестирование с помощью AI.</p>
         </div>
@@ -583,7 +597,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Fintech · Data</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Fintech · Data</span><span class="status-badge prod">Production</span>
           <h3 style="margin-top: 6px;">lotbase.net</h3>
           <p>Мониторинг банкротных торгов и аукционов: парсинг реестров, семантический фильтр дисконтных лотов и моментальные алерты в Telegram.</p>
         </div>
@@ -592,7 +606,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">HR-Tech</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">HR-Tech</span><span class="status-badge prod">Production</span>
           <h3 style="margin-top: 6px;">job888.app</h3>
           <p>Платформа первичного найма: скоринг резюме нейросетями, интерактивное анкетирование соискателей в боте и выгрузка отобранных кандидатов в CRM.</p>
         </div>
@@ -608,6 +622,7 @@
     <article class="case-detail-card" id="aroma-atelier">
       <div class="badge-row">
         <span class="tag-stand">ДЕМОНСТРАЦИОННЫЙ СТЕНД · TMA E-COMMERCE</span>
+        <span class="status-badge proto">Прототип</span>
         <span class="tag-note"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg> Демонстрационный проект для тестирования механики каталога и СБП</span>
       </div>
       <h2 class="case-title">Парфюмерия: демонстрационный каталог нишевой парфюмерии в Telegram</h2>
@@ -706,7 +721,7 @@
     <div class="small-grid">
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Ритейл электроники</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Ритейл электроники</span><span class="status-badge demo">Демо-стенд</span>
           <h3 style="margin-top: 6px;">Магазин техники (демо-стенд)</h3>
           <p>E-commerce стенд гаджетов (Apple, Dyson): матрица SKU (модель/память/цвет), 30-минутное холдирование остатков и панель управления складом.</p>
           <p style="font-size:12px; color:#94a3b8; margin-top:8px;"><b style="color:#cbd5e1;">Что работает:</b> каталог с вариантами SKU, корзина, резерв остатков с таймером, <a href="/tech/admin.html" target="_blank" rel="noopener" style="color:var(--accent);">админ-панель склада ↗</a> (редактирование цен и остатков).</p>
@@ -716,7 +731,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">HoReCa & Бронирование</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">HoReCa & Бронирование</span><span class="status-badge demo">Демо-стенд</span>
           <h3 style="margin-top: 6px;">Гастробар</h3>
           <p>Интерактивная бронь столов на схеме зала в реальном времени, цифровое меню, выбор времени визита и предзаказ блюд в Telegram.</p>
           <p style="font-size:12px; color:#94a3b8; margin-top:8px;"><b style="color:#cbd5e1;">Что работает:</b> схема зала с выбором стола, слоты времени, меню с предзаказом, оформление брони.</p>
@@ -726,7 +741,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">FoodTech & Доставка</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">FoodTech & Доставка</span><span class="status-badge demo">Демо-стенд</span>
           <h3 style="margin-top: 6px;">Рационы</h3>
           <p>Mini App доставки здорового питания с онлайн-калькулятором КБЖУ, подбором рационов и оплатой в один тап.</p>
           <p style="font-size:12px; color:#94a3b8; margin-top:8px;"><b style="color:#cbd5e1;">Что работает:</b> калькулятор КБЖУ, подбор рациона, корзина, сценарий оплаты. Демо-шоурум открыт в Telegram.</p>
@@ -736,7 +751,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Виджеты и интерфейсы</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Виджеты и интерфейсы</span><span class="status-badge demo">Демо-стенд</span>
           <h3 style="margin-top: 6px;">Интерактивный макет виджета</h3>
           <p>Демонстрационный макет виджета для обсуждения требований: показывает, как кнопки и карточки ведут пользователя к целевому действию.</p>
           <p style="font-size:12px; color:#94a3b8; margin-top:8px;"><b style="color:#cbd5e1;">Что работает:</b> кликабельные состояния виджета, переходы между экранами, наглядный сценарий заявки.</p>
@@ -746,7 +761,7 @@
 
       <div class="small-card">
         <div>
-          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Финтех & P2P</span>
+          <span style="font-size:10.5px; font-weight:700; color:var(--accent); ">Финтех & P2P</span><span class="status-badge demo">Демо-стенд</span>
           <h3 style="margin-top: 6px;">Автобиржа (демо-стенд)</h3>
           <p>Рабочее демо механики подбора предложений: карточки, фильтры и сценарий выбора — прикладной пример обработки потока заявок.</p>
           <p style="font-size:12px; color:#94a3b8; margin-top:8px;"><b style="color:#cbd5e1;">Что работает:</b> интерактивный подбор, карточки предложений, фильтры, переходы по сценарию.</p>

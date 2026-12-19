@@ -8,14 +8,14 @@
     (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
     m[i].l=1*new Date();
     for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-    k=e.createElement(t),a=e.getElementsByTagName(t)[0],a.parentNode.insertBefore(k,a)})
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
     ym(115035514, "init", {
-      clickmap: true,
-      trackLinks: true,
-      accurateTrackBounce: true,
-      webvisor: true
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
     });
 
     (function () {
@@ -28,154 +28,310 @@
         var href = a.getAttribute("href") || "";
         if (href.indexOf("t.me/") !== -1) goal("tg_click");
         else if (href.indexOf("tel:") === 0) goal("tel_click");
-        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
         else if (href.indexOf("#leadform") !== -1) goal("lead_click");
       }, true);
       document.addEventListener("submit", function () { goal("form_submit"); }, true);
     })();
 </script>
 <!-- /YANDEX-METRIKA:END -->
-  <meta name="robots" content="index, follow">
-  <title>Партнёрам и агентствам · white-label разработка цифровых сервисов — Юрий Радеевич</title>
-  <meta name="description" content="Партнёрская программа и white-label субподряд для digital-агентств, веб-студий и интеграторов: веб-сервисы, боты и Mini Apps для Telegram, MAX и VK под ваш бренд. Форматы, процесс, ориентиры стоимости, демо-стенды и границы ответственности.">
+  <title>Партнёрство и white-label разработка для агентств · Юрий Радеевич</title>
+  <meta name="description" content="White-label разработка для digital-агентств и студий: боты, Mini Apps (Telegram, MAX, VK) и веб-сервисы под вашим брендом. Понятные условия, NDA, поэтапная оплата, исходники — по договору.">
   <link rel="canonical" href="https://radeevich.ru/partners/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Юрий Радеевич · цифровые сервисы">
-  <meta property="og:title" content="Партнёрам и агентствам: white-label разработка цифровых сервисов">
-  <meta property="og:description" content="Субподряд и совместные проекты для агентств: веб, Telegram, MAX, VK под ваш бренд. Процесс, ориентиры стоимости, демо-стенды и ответственность — прозрачно и до старта.">
+  <meta property="og:title" content="Партнёрство и white-label разработка для агентств · Юрий Радеевич">
+  <meta property="og:description" content="Беру разработку ботов, Mini Apps и веб-сервисов под вашим брендом: помощь в оценке до продажи, NDA, поэтапная оплата, передача исходников по договору.">
   <meta property="og:url" content="https://radeevich.ru/partners/">
   <meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
   <link rel="icon" href="/assets/yuri_radeevich-128.webp" type="image/webp">
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@graph":[
-      {"@type":"WebPage","@id":"https://radeevich.ru/partners/#page","name":"Партнёрам и агентствам: white-label разработка цифровых сервисов","description":"Партнёрские форматы, процесс, ориентиры стоимости и границы ответственности для digital-агентств, веб-студий и интеграторов.","url":"https://radeevich.ru/partners/","inLanguage":"ru","isPartOf":{"@type":"WebSite","name":"Юрий Радеевич · цифровые сервисы","url":"https://radeevich.ru/"}},
-      {"@type":"Person","@id":"https://radeevich.ru/#person","name":"Юрий Радеевич","alternateName":"Yuri Radeevich","url":"https://radeevich.ru/about/","image":"https://radeevich.ru/yuri_radeevich.png","jobTitle":"Специалист по цифровым сервисам для бизнеса"},
+    "@context": "https://schema.org",
+    "@graph": [
       {"@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Главная","item":"https://radeevich.ru/"},
-        {"@type":"ListItem","position":2,"name":"Партнёрам и агентствам","item":"https://radeevich.ru/partners/"}
-      ]}
+        {"@type":"ListItem","position":2,"name":"Партнёрство","item":"https://radeevich.ru/partners/"}
+      ]},
+      {"@type":"Service","name":"White-label разработка для агентств и студий",
+       "provider":{"@id":"https://radeevich.ru/#person"},
+       "serviceType":"White-label разработка: боты, Mini Apps (Telegram, MAX, VK), веб-сервисы",
+       "areaServed":"RU",
+       "description":"Разработка цифровых сервисов под брендом агентства: оценка задачи до продажи, фиксированная смета по ТЗ, поэтапная оплата, NDA, передача исходников по условиям договора."}
     ]
   }
   </script>
   <style>
-    :root{color-scheme:dark;--bg:#070a11;--panel:#0e1420;--panel2:#111a29;--line:rgba(148,163,184,.16);--ink:#f5f8fc;--muted:#a7b3c4;--dim:#748197;--blue:#8db8ff;--cyan:#55c8fa;--green:#77e0ad;--max:1120px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:radial-gradient(ellipse at 72% -10%,rgba(60,113,220,.17),transparent 43%),var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(7,10,17,.92);backdrop-filter:blur(14px)}.top-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:780;text-decoration:none}.nav{display:flex;align-items:center;gap:20px}.nav a{color:var(--muted);font-size:13px;text-decoration:none}.nav a:hover{color:#fff}.nav a[aria-current="page"]{color:#fff}.nav .cta{padding:9px 14px;border:1px solid rgba(141,184,255,.35);border-radius:999px;color:var(--blue);font-weight:750}.hero{padding:64px 0 40px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid rgba(141,184,255,.22);border-radius:999px;background:rgba(65,110,196,.09);color:#c6dcff;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green)}h1{margin:16px 0 14px;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.04em;max-width:900px}.shine{color:var(--blue)}.lead{max-width:820px;color:#c2cedd;font-size:clamp(16px,2vw,19px)}.callout{max-width:880px;margin:18px 0;padding:14px 17px;border-left:2px solid var(--blue);background:rgba(141,184,255,.06);color:#c4cfde;font-size:14px}.callout.warn{border-left-color:var(--green);background:rgba(119,224,173,.06)}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:750;text-decoration:none}.btn.primary{background:linear-gradient(135deg,#8db8ff,#b4ceff);color:#08101b}.btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#d8e3f1}.section{padding:40px 0}.section-head{max-width:820px;margin-bottom:20px}.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.section h2{margin:8px 0 10px;font-size:clamp(24px,3.6vw,34px);line-height:1.18;letter-spacing:-.035em}.intro{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(17,26,41,.92),rgba(11,16,26,.88))}.card h3{margin:0 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.card .tag{display:inline-block;margin-bottom:10px;padding:4px 10px;border:1px solid rgba(85,200,250,.3);border-radius:999px;background:rgba(85,200,250,.08);color:var(--cyan);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.num{display:grid;place-items:center;width:32px;height:32px;margin-bottom:13px;border:1px solid rgba(141,184,255,.27);border-radius:10px;background:rgba(141,184,255,.08);color:var(--blue);font-size:11px;font-weight:850}.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:#c8d4e2;font-size:12px}.projects{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}.projects th,.projects td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.projects th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}.projects td b a{text-decoration:none}.projects td b a:hover{color:var(--blue)}.projects .muted{color:var(--muted);font-size:12.5px}.projects .price{color:var(--green);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;white-space:nowrap}.faq{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(17,26,41,.92),rgba(11,16,26,.88));margin-bottom:10px;overflow:hidden}.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:16px 18px;font-weight:700;font-size:14.5px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--blue);font-size:18px;line-height:1.2;flex:none}.faq[open] summary::after{content:"–"}.faq .ans{padding:0 18px 16px;color:var(--muted);font-size:13.5px;max-width:860px}.end{margin:25px 0 52px;padding:25px;border:1px solid rgba(141,184,255,.23);border-radius:18px;background:linear-gradient(120deg,rgba(31,53,86,.62),rgba(14,20,32,.9))}.end h2{margin:0 0 8px;font-size:25px}.end p{max-width:770px;margin:0;color:var(--muted)}.foot{padding:22px 0 32px;border-top:1px solid var(--line);color:#8794a7;font-size:12px}.foot-in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.foot a{color:#bcc9d8}
-    @media(max-width:760px){.hero{padding:44px 0 30px}.grid{grid-template-columns:1fr}.nav a:not(.cta):not([aria-current="page"]){display:none}.projects{display:block;overflow-x:auto}}
-    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.actions .btn{width:100%}.section{padding:32px 0}}
+    :root{
+      --bg:#070a11; --panel:#0d1422; --panel2:#101827; --line:#1c2740;
+      --ink:#e8eef7; --muted:#9fb0c7; --dim:#7d8ea6; --blue:#8db8ff; --green:#34d399; --amber:#fbbf24;
+      --max:1080px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:radial-gradient(ellipse at 72% -10%,rgba(60,113,220,.17),transparent 43%),var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(7,10,17,.92);backdrop-filter:blur(14px)}
+    .top-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-weight:780;text-decoration:none}
+    .nav{display:flex;align-items:center;gap:20px}
+    .nav a{color:var(--muted);font-size:13px;text-decoration:none}
+    .nav a:hover{color:#fff}
+    .nav .cta{padding:9px 14px;border:1px solid rgba(141,184,255,.35);border-radius:999px;color:var(--blue);font-weight:750}
+    .hero{padding:60px 0 34px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid rgba(141,184,255,.22);border-radius:999px;background:rgba(65,110,196,.09);color:#c6dcff;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+    h1{margin:16px 0 14px;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.04em;max-width:900px}
+    .shine{color:var(--blue)}
+    .lead{max-width:800px;color:#c2cedd;font-size:clamp(16px,2vw,19px);margin:0}
+    .actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border-radius:11px;font-size:14px;font-weight:750;text-decoration:none}
+    .btn.primary{background:linear-gradient(135deg,#8db8ff,#b4ceff);color:#08101b}
+    .btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#d8e3f1}
+    .callout{max-width:850px;margin:20px 0 0;padding:14px 17px;border-left:2px solid var(--blue);background:rgba(141,184,255,.06);color:#c4cfde;font-size:14px}
+    .section{padding:38px 0 8px}
+    .section-head{max-width:820px;margin-bottom:18px}
+    .kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .section h2{margin:8px 0 10px;font-size:clamp(23px,3.4vw,32px);line-height:1.18;letter-spacing:-.035em}
+    .intro{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .card{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(17,26,41,.92),rgba(11,16,26,.88))}
+    .card h3{margin:0 0 7px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:13.5px}
+    .num{display:grid;place-items:center;width:32px;height:32px;margin-bottom:13px;border:1px solid rgba(141,184,255,.27);border-radius:10px;background:rgba(141,184,255,.08);color:var(--blue);font-size:11px;font-weight:850}
+    ul.plain{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px}
+    ul.plain li{margin:6px 0}
+    ul.plain li b{color:#d8e3f1}
+    .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .split .card h3{display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+    .dot.blue{background:var(--blue)} .dot.green{background:var(--green)} .dot.amber{background:var(--amber)}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:step}
+    .step{padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(13,20,34,.7);position:relative}
+    .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(141,184,255,.12);color:var(--blue);font-size:12px;font-weight:850;margin-bottom:11px}
+    .step h3{margin:0 0 6px;font-size:14.5px}
+    .step p{margin:0;color:var(--muted);font-size:12.8px}
+    .terms-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+    .terms-table th,.terms-table td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    .terms-table th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .terms-table td b{color:#d8e3f1}
+    .faq{max-width:880px}
+    details{border:1px solid var(--line);border-radius:13px;background:rgba(13,20,34,.66);padding:2px 18px;margin:10px 0}
+    summary{cursor:pointer;padding:13px 0;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--blue);font-size:18px;font-weight:600}
+    details[open] summary::after{content:"–"}
+    details p{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+    .end{margin:34px 0 46px;padding:28px;border:1px solid rgba(141,184,255,.23);border-radius:18px;background:linear-gradient(120deg,rgba(31,53,86,.62),rgba(14,20,32,.9))}
+    .end h2{margin:0 0 8px;font-size:25px}
+    .end p{max-width:770px;margin:0 0 6px;color:var(--muted)}
+    .fine{font-size:12.5px;color:var(--dim);max-width:880px;margin:14px 0 0}
+    .foot{padding:22px 0 32px;border-top:1px solid var(--line);color:#8794a7;font-size:12px}
+    .foot-in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .foot a{color:#bcc9d8;text-decoration:none}
+    .foot a:hover{color:#fff}
+    @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){
+      .grid,.grid-3,.split{grid-template-columns:1fr}
+      .nav a:not(.cta){display:none}
+      .steps{grid-template-columns:1fr}
+      .terms-table{display:block;overflow-x:auto}
+    }
   </style>
 </head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="brand" href="/">Юрий Радеевич · цифровые сервисы</a><nav class="nav" aria-label="Навигация"><a href="/services/web-apps/">Веб</a><a href="/telegram-mini-app/">Telegram</a><a href="/max-mini-app/">MAX</a><a href="/price/">Стоимость</a><a href="/partners/" aria-current="page">Партнёрам</a><a class="cta" href="/#leadform">Обсудить задачу</a></nav></div></header>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Юрий Радеевич · цифровые сервисы</a><nav class="nav" aria-label="Навигация"><a href="/services/web-apps/">Веб</a><a href="/telegram-mini-app/">Telegram</a><a href="/max-mini-app/">MAX</a><a href="/price/">Стоимость</a><a class="cta" href="/#leadform">Обсудить задачу</a></nav></div></header>
+
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow"><i aria-hidden="true"></i> Партнёрам и агентствам</span>
-    <h1>Разработка цифровых сервисов <span class="shine">под ваш бренд</span>: субподряд и совместные проекты</h1>
-    <p class="lead">White-label исполнение для digital-агентств, веб-студий, интеграторов и консультантов: веб-сервисы, боты и Mini Apps для Telegram, MAX и VK. Я беру на себя согласованный объём работ, вы остаётесь лицом проекта для своего клиента и сами определяете свою цену.</p>
-    <p class="callout"><strong>Как читать эту страницу:</strong> цифры — предварительные ориентиры для обсуждения, а не оферта. Состав работ, сроки, стоимость, порядок оплаты и распределение ответственности фиксируются в ТЗ и договоре до старта проекта.</p>
-    <div class="actions"><a class="btn primary" href="https://t.me/radeevich_bot?start=partner_agency" target="_blank" rel="noopener noreferrer">Обсудить партнёрство в Telegram <span aria-hidden="true">↗</span></a><a class="btn secondary" href="/#leadform">Оставить заявку на сайте</a></div>
+    <span class="eyebrow"><i></i> Партнёрская программа · White-label</span>
+    <h1>Разработка под <span class="shine">вашим брендом</span> для агентств и студий</h1>
+    <p class="lead">
+      Беру на себя разработку ботов, Mini Apps (Telegram, MAX, VK) и веб-сервисов, а вы продаёте проект клиенту как свой.
+      Помогаю оценить задачу до продажи, фиксирую состав и смету по ТЗ, работаю конфиденциально и остаюсь невидимым для вашего клиента.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="https://t.me/radeevich_bot?start=partner_agency" target="_blank" rel="noopener">Обсудить партнёрство в Telegram ↗</a>
+      <a class="btn secondary" href="#terms">Условия и формат работы ↓</a>
+    </div>
+    <p class="callout">
+      <b>Могу отговорить от разработки.</b> Если задача клиента закрывается таблицей, готовым конструктором или простым ботом — я скажу об этом на этапе оценки.
+      Партнёру это выгоднее, чем продавать лишнюю разработку и получать претензию после сдачи.
+    </p>
   </section>
 
-  <section class="section" aria-labelledby="who">
-    <div class="section-head"><span class="kicker">Кому подходит</span><h2 id="who">Четыре типа партнёров, с которыми я работаю</h2><p class="intro">Формат подбирается под вашу роль: исполнение целиком, отдельный объём работ или архитектурное сопровождение вашей команды.</p></div>
-    <div class="grid">
-      <article class="card"><span class="tag">Digital-агентства и веб-студии</span><h3>Клиент просит то, чего нет в штате</h3><p>Telegram или MAX Mini App, кабинет, нестандартная интеграция — беру этот объём на себя по согласованному ТЗ, пока вы ведёте клиента и проект в целом.</p></article>
-      <article class="card"><span class="tag">Интеграторы и студии автоматизации</span><h3>CRM, учёт и аналитика уже есть — нужен слой интерфейса</h3><p>Собираю боты, Mini Apps и веб-кабинеты поверх ваших систем: amoCRM, МойСклад, 1С и другие подключения согласуются и проверяются для каждого проекта отдельно.</p></article>
-      <article class="card"><span class="tag">Консультанты и фрилансеры</span><h3>Вы продаёте экспертизу — исполнение на подрядчике</h3><p>Передаёте мне реализацию по своему ТЗ или участвуете в разборке задачи вместе; клиент получает результат под вашим брендом и по вашей цене.</p></article>
-      <article class="card"><span class="tag">Продуктовые команды и стартапы</span><h3>Нужна скорость или внешний взгляд</h3><p>Подключаюсь к этапу первой версии, усиливаю команду исполнением или провожу архитектурный обзор и код-ревью готового решения.</p></article>
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Кому подходит</span>
+      <h2>Для тех, кто продаёт digital-решения, но не хочет держать разработку в штате</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">01</div><h3>Digital- и веб-агентствам</h3><p>Расширите линейку ботов и Mini Apps без найма инженеров. Я закрываю техническую часть, вы — отношения с клиентом.</p></div>
+      <div class="card"><div class="num">02</div><h3>Студиям дизайна и маркетинга</h3><p>Вы ведёте бренд, контент и трафик — я собираю сервис по вашему макету и сценарию.</p></div>
+      <div class="card"><div class="num">03</div><h3>Интеграторам CRM и автоматизации</h3><p>Mini App или веб-кабинет как продолжение вашей интеграции: заявки, каталоги, кабинеты партнёров.</p></div>
+      <div class="card"><div class="num">04</div><h3>Фриланс-командам и продюсерам</h3><p>Беру разработку целиком или отдельным модулем, с фиксированными этапами и понятной ответственностью.</p></div>
+      <div class="card"><div class="num">05</div><h3>Консультантам по процессам</h3><p>Ваши регламенты и описания процессов превращаются в рабочий инструмент: бота, кабинет или автосценарий.</p></div>
+      <div class="card"><div class="num">06</div><h3>Владельцам ниши</h3><p>Если вы продаёте решения одной отрасли (клиники, HoReCa, образование) — соберём типовой продукт под вашу нишу.</p></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="pains">
-    <div class="section-head"><span class="kicker">Задачи партнёров</span><h2 id="pains">Что закрывает партнёрство</h2><p class="intro">Ниже — типичные ситуации, с которыми приходят партнёры, и формат ответа на каждую.</p></div>
-    <div class="grid">
-      <article class="card"><h3>Сроки горят, разработчиков в штате не хватает</h3><p>Беру отдельный объём или всю первую версию по согласованному ТЗ: состав, сроки и этапы фиксируются до старта, отчёт — по фактически выполненным работам.</p></article>
-      <article class="card"><h3>Клиент просит «приложение внутри Telegram»</h3><p>Даю готовые сценарии и демо-стенды, чтобы обсудить механику с клиентом до договора и подписать реалистичное ТЗ, а не обещания.</p></article>
-      <article class="card"><h3>Штатный найм дорогой и рискованный</h3><p>Субподряд под задачу вместо постоянной ставки: без найма, простоя и overhead — стоимость складывается из состава работ, без агентских наценок.</p></article>
-      <article class="card"><h3>Проект встал у другого подрядчика</h3><p>Разбираю текущий код и документацию, фиксирую фактическое состояние и план продолжения; принимаю разработку с любого этапа, где есть внятные материалы.</p></article>
+  <section class="section" id="how">
+    <div class="section-head">
+      <span class="kicker">Как это работает</span>
+      <h2>Четыре шага — от чужой задачи до сдачи под вашим брендом</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Вы приносите задачу</h3>
+        <p>Коротко описываете задачу клиента. Помогаю с оценкой до продажи: что реально, сколько примерно стоит, где можно сузить состав, чтобы войти в бюджет.</p>
+      </div>
+      <div class="step">
+        <h3>Фиксируем ТЗ и смету</h3>
+        <p>Согласуем состав, этапы, критерии приёмки и стоимость. Вы продаёте клиенту по своей цене — моя смета остаётся между нами.</p>
+      </div>
+      <div class="step">
+        <h3>Разработка под вашим брендом</h3>
+        <p>Общаюсь с вашим менеджером, для конечного клиента невидим. Промежуточные демо и отчёты — в вашем оформлении, по согласованному шаблону.</p>
+      </div>
+      <div class="step">
+        <h3>Сдача и передача</h3>
+        <p>Демонстрация результата, документация и исходники — на условиях, зафиксированных в договоре. Дальнейшее сопровождение — по отдельной договорённости.</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="formats">
-    <div class="section-head"><span class="kicker">Форматы</span><h2 id="formats">Четыре формата взаимодействия</h2><p class="intro">Формат и распределение ролей закрепляются письменно до старта: кто общается с клиентом, кто принимает работы и что передаётся на выходе.</p></div>
+  <section class="section" id="terms">
+    <div class="section-head">
+      <span class="kicker">Коммерческие условия</span>
+      <h2>Прозрачная модель: вы зарабатываете на разнице, я — на разработке</h2>
+      <p class="intro">Конкретные цифры фиксируются в смете по каждому проекту. Ниже — принципы и порядок величин, а не прайс-лист.</p>
+    </div>
     <div class="grid">
-      <article class="card"><div class="num">01</div><h3>White-label субподряд</h3><p>Для клиента я ваш штатный инженер: не участвую в переписке с клиентом, не упоминаюсь в материалах. Конфиденциальность при необходимости оформляется NDA.</p></article>
-      <article class="card"><div class="num">02</div><h3>Совместный проект</h3><p>Роли делятся открыто: аналитика, дизайн и продажи — ваши, архитектура и сборка — мои. Границы ответственности фиксируются в договоре.</p></article>
-      <article class="card"><div class="num">03</div><h3>Архитектура и сопровождение</h3><p>Проектирую решение и сопровождаю вашу команду: схема данных, план этапов, код-ревью, разбор спорных решений — без исполнения руками.</p></article>
-      <article class="card"><div class="num">04</div><h3>Аудит перед продолжением</h3><p>Экспресс-разбор требований или готового кода: фактическое состояние, риски, план первой версии. Условия аудита согласуются отдельно.</p></article>
+      <div class="card">
+        <div class="num">₽</div>
+        <h3>Оплата за проект, поэтапно</h3>
+        <p>Стоимость работ определяется по ТЗ и фиксируется в смете. Оплата — поэтапно (предоплата за этап), этапы и критерии приёмки прописываются в договоре.</p>
+      </div>
+      <div class="card">
+        <div class="num">%</div>
+        <h3>Ваша маржа — ваше решение</h3>
+        <p>Вы продаёте проект клиенту по своей цене; маржа — разница между вашей ценой и моей сметой. <b>Пример:</b> сценарий по ориентиру 59 900 ₽ агентство обычно продаёт как часть проекта дороже — итоговая цена и маржа зависят от вашего позиционирования и не гарантируются.</p>
+      </div>
+      <div class="card">
+        <div class="num">∞</div>
+        <h3>Не конкурирую с вами</h3>
+        <p>Не выхожу на вашего конечного клиента и не предлагаю ему свои услуги напрямую. Контакты и детали проекта не использую вне вашего согласования.</p>
+      </div>
+      <div class="card">
+        <div class="num">≈</div>
+        <h3>Условия при потоке проектов</h3>
+        <p>При регулярном потоке обсуждаю индивидуальные условия: приоритет в графике, отдельный формат документооборота, согласованный SLA ответа. Фиксируется соглашением — без общих обещаний «для всех».</p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="process">
-    <div class="section-head"><span class="kicker">Процесс</span><h2 id="process">Как устроен партнёрский проект</h2><p class="intro">Шесть шагов от заявки до передачи. Партнёр управляет клиентским контуром сам — я отвечаю за согласованный технический объём.</p></div>
-    <div class="grid">
-      <article class="card"><div class="num">01</div><h3>Заявка и конфиденциальность</h3><p>Описываете клиента и задачу в свободной форме. NDA можно подписать уже на этом шаге — до раскрытия деталей проекта.</p></article>
-      <article class="card"><div class="num">02</div><h3>Созвон и разбор ТЗ</h3><p>Задаю вопросы по процессу, предлагаю платформу (веб, Telegram, MAX, VK) и границы первого сценария. Отвечаю на заявку в течение 24 часов.</p></article>
-      <article class="card"><div class="num">03</div><h3>Ориентир и состав работ</h3><p>Даю предварительный ориентир стоимости и состав работ для вашей сметы. Ваша цена для клиента — ваше решение; мой ориентир от неё не зависит.</p></article>
-      <article class="card"><div class="num">04</div><h3>Договор и ответственность</h3><p>Этапы, порядок оплаты, критерии приёмки, распределение ответственности и формат передачи кода фиксируются письменно до начала работ.</p></article>
-      <article class="card"><div class="num">05</div><h3>Этапы с фиксированными дедлайнами</h3><p>Работаю этапами по согласованному ТЗ; отчёт перечисляет только фактически выполненные проверки и работы. Изменения проходят через ТЗ.</p></article>
-      <article class="card"><div class="num">06</div><h3>Передача результата</h3><p>Исходный код, схема данных и инструкции по запуску передаются по согласованному порядку. Партнёр презентует результат клиенту под своим брендом.</p></article>
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Распределение ответственности</span>
+      <h2>Кто что делает — без серых зон</h2>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h3><span class="dot blue"></span> Беру на себя</h3>
+        <ul class="plain">
+          <li><b>Оценка до продажи:</b> разбор задачи, реалистичная смета, помощь в защите цены перед клиентом.</li>
+          <li><b>Разработка:</b> боты, Mini Apps (Telegram, MAX, VK), веб-сервисы, интеграции — в согласованном составе.</li>
+          <li><b>Инженерные проверки:</b> валидация, тестирование сценариев, честный отчёт о том, что проверено, а что нет.</li>
+          <li><b>Демо и сдача:</b> демонстрационный стенд, документация, передача исходников по условиям договора.</li>
+          <li><b>White-label режим:</b> работаю без своих упоминаний в интерфейсе и переписке с клиентом (по согласованию — и в коде).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot green"></span> Остаётся за вами</h3>
+        <ul class="plain">
+          <li><b>Отношения с клиентом:</b> продажа, переговоры, управление ожиданиями, приёмка со стороны клиента.</li>
+          <li><b>Требования и контент:</b> сбор и согласование ТЗ с клиентом, тексты, дизайн, материалы (если ведёт агентство).</li>
+          <li><b>Коммуникация:</b> единая точка контакта со мной — ваш проектный менеджер.</li>
+          <li><b>Финансовая модель:</b> ваша цена клиенту, ваши условия оплаты с ним, ваша маржа.</li>
+          <li><b>Гарантии клиенту:</b> то, что вы обещаете ему сверх технических гарантий по договору со мной, — ваша зона ответственности.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="econ">
-    <div class="section-head"><span class="kicker">Экономика</span><h2 id="econ">Ориентиры стоимости субподряда и пример маржи</h2><p class="intro">Ориентиры ниже — моя сторона сделки для ограниченных Telegram-сценариев. Для веба, MAX и VK оценка считается по задаче отдельно: цены Telegram на них автоматически не переносятся.</p></div>
-    <table class="projects">
-      <thead><tr><th>Направление субподряда</th><th>Ориентир стоимости</th><th>Что входит в базовый ориентир</th></tr></thead>
+  <section class="section">
+    <div class="section-head">
+      <span class="kicker">Оформление и конфиденциальность</span>
+      <h2>Юридически чистый формат работы</h2>
+    </div>
+    <table class="terms-table">
+      <thead>
+        <tr><th>Тема</th><th>Как устроено</th></tr>
+      </thead>
       <tbody>
-        <tr><td><b>Telegram: бот заявки или записи</b></td><td class="price">от 29 900 ₽</td><td class="muted">Один согласованный путь (запрос или запись), простое меню и сбор вводных, без платежей и внешних интеграций.</td></tr>
-        <tr><td><b>Telegram: Mini App, один сценарий</b></td><td class="price">от 59 900 ₽</td><td class="muted">Прототип для проверки механики: один основной путь пользователя, тестовые данные и тестовый стенд.</td></tr>
-        <tr><td><b>Telegram: каталог с заказом или кабинет</b></td><td class="price">от 99 000 ₽</td><td class="muted">Согласованный сценарий каталога, заказа или личного кабинета; платёжный сценарий и интеграции оцениваются отдельно.</td></tr>
-        <tr><td><b>Telegram: сложные сценарии и интеграции</b></td><td class="price">от 149 000 ₽</td><td class="muted">Несколько ролей, внешние системы, обмен данными; состав фиксируется по ТЗ после разборки задачи.</td></tr>
-        <tr><td><b>Веб-сервисы, MAX, VK</b></td><td class="price">оценка по задаче</td><td class="muted">Отдельная оценка по ТЗ: платформенные требования и интеграции проверяются для каждого проекта.</td></tr>
-        <tr><td><b>Платежи, ПДн, CRM/1С, VPS</b></td><td class="price">отдельно</td><td class="muted">Подключения, работа с персональными данными и инфраструктура заказчика обсуждаются и оцениваются отдельно.</td></tr>
+        <tr><td><b>Договор</b></td><td>Работа оформляется договором (ИП/самозанятый/юрлицо — по ситуации). Предмет, этапы, стоимость, критерии приёмки и ответственность фиксируются письменно.</td></tr>
+        <tr><td><b>NDA</b></td><td>Подписываю NDA до обсуждения деталей проекта — если это требуется вашей политике. Условия конфиденциальности могут быть частью договора.</td></tr>
+        <tr><td><b>Исходный код</b></td><td>Порядок передачи кода и репозитория фиксируется в договоре: сразу, по этапам или на условиях white-label. Без «закрытых сборок» и скрытых зависимостей.</td></tr>
+        <tr><td><b>White-label</b></td><td>В интерфейсе, демо и документации — ваш бренд. По запросу убираю свои упоминания из кода и комментариев.</td></tr>
+        <tr><td><b>Поддержка после сдачи</b></td><td>По отдельному согласованию: договор сопровождения, разовая доработка или полная передача вашей команде. Не предполагается без отдельной договорённости.</td></tr>
+        <tr><td><b>Чего не обещаю</b></td><td>Роста продаж клиента, SLA и сроков «по умолчанию»: сроки и гарантии фиксируются только в согласованном составе работ. Production-нагрузка и безопасность требуют отдельной оценки.</td></tr>
       </tbody>
     </table>
-    <div class="grid" style="margin-top:13px">
-      <article class="card"><span class="tag">Пример расчёта</span><h3>Откуда берётся маржа партнёра</h3><p>Клиентский бюджет Mini App-проекта у партнёра — например 170 000 ₽. Ориентир субподряда за один согласованный сценарий — от 59 900 ₽. Разница ≈ 110 000 ₽ — маржа партнёра до налогов и собственных расходов. Цифры иллюстративные: маржа и результат не гарантируются и зависят от вашей цены и состава работ.</p></article>
-      <article class="card"><span class="tag">Условия оплаты</span><h3>Без скрытых наценок</h3><p>Смета складывается из состава работ и интеграций, без агентских наценок и overhead. Этапы и порядок оплаты фиксируются в договоре; гарантийные условия и сопровождение описываются там же.</p></article>
+    <p class="fine">Ориентиры по стоимости отдельных сценариев — на странице <a href="/price/" style="color:var(--blue);">«Стоимость»</a>. Они относятся к ограниченным Telegram-сценариям; веб, MAX и VK оцениваются отдельно. Партнёрские условия зависят от объёма и порядка взаимодействия.</p>
+  </section>
+
+  <section class="section faq">
+    <div class="section-head">
+      <span class="kicker">Частые вопросы</span>
+      <h2>Коротко о важном</h2>
     </div>
-    <p class="callout warn"><strong>Важно:</strong> ориентиры не являются публичной офертой (ст. 437 ГК РФ) и не обещают партнёру конкретную прибыль: итоговая экономика проекта определяется вашей ценой, составом ТЗ и договором.</p>
+    <details>
+      <summary>Есть ли минимальный бюджет проекта?</summary>
+      <p>Жёсткого порога нет, но мелкие задачи редко бывают выгодны агентству после наценки. Практичный минимум — ориентир сценария «от 29 900 ₽» с моей стороны: из него обычно вырастает полноценное предложение клиенту. Если задача меньше — честно скажу, что её проще закрыть без разработки.</p>
+    </details>
+    <details>
+      <summary>Работаете по макетам агентства или предлагаете свой дизайн?</summary>
+      <p>И так, и так. По вашему макету собираю интерфейс как есть; если макета нет — предложу рабочий вариант оформления в рамках сметы. Контент и бренд-гайд — от вас.</p>
+    </details>
+    <details>
+      <summary>Что если клиент захочет доработки после сдачи?</summary>
+      <p>Доработки оцениваются отдельно: вы присылаете список — я даю смету — вы согласуете её с клиентом. Мелкие правки в рамках гарантийных условий по договору делаются без отдельной оплаты, границы гарантии фиксируются при сдаче.</p>
+    </details>
+    <details>
+      <summary>Кто отвечает перед конечным клиентом?</summary>
+      <p>Перед клиентом отвечаете вы — это и есть white-label. Перед вами отвечаю я, в объёме согласованного ТЗ и договора. Такая двухуровневая схема защищает обе стороны: требования фиксируются письменно на каждом стыке.</p>
+    </details>
+    <details>
+      <summary>Можно начать с одного проекта «на пробу»?</summary>
+      <p>Да, большинство партнёрств так и начинается. Первый проект показывает реальный рабочий ритм: сроки ответа, качество сдачи, удобство коммуникации. Дальше решаете, закреплять формат соглашением или продолжать точечно.</p>
+    </details>
   </section>
 
-  <section class="section" aria-labelledby="demos">
-    <div class="section-head"><span class="kicker">Материалы для продаж</span><h2 id="demos">Что показать клиенту до договора</h2><p class="intro">Демонстрационные стенды с тестовыми данными: подходят, чтобы обсудить механику и архитектуру до подписания ТЗ. Это демонстрации, а не показатели реальных клиентов.</p></div>
-    <table class="projects">
-      <thead><tr><th>Стенд</th><th>Сценарий</th><th>Где открыть</th></tr></thead>
-      <tbody>
-        <tr><td><b>Магазин техники</b></td><td class="muted">Каталог, корзина и сценарий оформления заказа в Mini App.</td><td class="muted"><a href="/tech/" style="color:var(--blue)">/tech/ ↗</a></td></tr>
-        <tr><td><b>Парфюмерия</b></td><td class="muted">Витрина с подбором и сценарием записи/заказа.</td><td class="muted"><a href="/parfum/" style="color:var(--blue)">/parfum/ ↗</a></td></tr>
-        <tr><td><b>Гастробар</b></td><td class="muted">Меню, заказ и бронь столика: сценарий HoReCa.</td><td class="muted"><a href="/hedo.html" style="color:var(--blue)">/hedo.html ↗</a></td></tr>
-        <tr><td><b>Виджет Telegram</b></td><td class="muted">Интерактивный макет виджета Bot API: визуальный прототип без подключений.</td><td class="muted"><a href="/widget_demo.html" style="color:var(--blue)">/widget_demo.html ↗</a></td></tr>
-        <tr><td><b>Автобиржа</b></td><td class="muted">B2B-кабинет: заявки, статусы и роль оператора.</td><td class="muted"><a href="/demo/autobiz.html" style="color:var(--blue)">/demo/autobiz.html ↗</a></td></tr>
-      </tbody>
-    </table>
-    <p class="callout" style="margin-top:16px"><strong>Полный список демонстраций</strong> и статусы каждого формата — в разделе <a href="/cases/" style="color:var(--blue)">«Примеры решений и демонстрационные стенды»</a>.</p>
-  </section>
-
-  <section class="section" aria-labelledby="bounds">
-    <div class="section-head"><span class="kicker">Границы</span><h2 id="bounds">Границы и ответственность — честно</h2><p class="intro">Партнёрство работает, когда обе стороны понимают, что входит в базовый ориентир, а что обсуждается отдельно.</p></div>
-    <div class="grid">
-      <article class="card"><h3>В базовом ориентире</h3><p>Один согласованный пользовательский сценарий, тестовые данные, тестовый стенд и отчёт с фактически выполненными проверками по критериям из ТЗ.</p></article>
-      <article class="card"><h3>Оценивается отдельно</h3><p>Платежи и персональные данные, интеграции CRM/1С и внешних систем, VPS и инфраструктура заказчика, платформенные требования MAX и VK.</p></article>
-      <article class="card"><h3>Не обещается</h3><p>Production-надёжность прототипа, рост продаж клиента и сроки до готовности доступов и требований: прототип проверяет механику, а не заменяет боевую систему.</p></article>
-      <article class="card"><h3>Документы</h3><p>Договор и ТЗ — основа проекта; NDA и порядок передачи кода и документации фиксируются письменно. Права на результат переходят на условиях договора.</p></article>
+  <section class="end" id="contact">
+    <h2>Обсудить партнёрство</h2>
+    <p>Напишите пару строк о вашем агентстве и ближайшей задаче — отвечу лично, без презентаций и «менеджеров по продажам». Первую оценку задачи клиента обычно даю в тот же день.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://t.me/radeevich_bot?start=partner_agency" target="_blank" rel="noopener">Telegram: @radeevich_bot ↗</a>
+      <a class="btn secondary" href="https://t.me/radeevich" target="_blank" rel="noopener">Написать напрямую: @radeevich ↗</a>
+      <a class="btn secondary" href="/#leadform">Форма на сайте</a>
     </div>
   </section>
-
-  <section class="section" aria-labelledby="faq">
-    <div class="section-head"><span class="kicker">Вопросы партнёров</span><h2 id="faq">Частые вопросы о партнёрстве</h2></div>
-    <details class="faq"><summary>Вы будете общаться с моим клиентом напрямую?</summary><div class="ans">В white-label формате — нет: я не раскрываю себя клиенту и не участвую в переписке. Все контакты идут через вас. Прямой контакт с клиентом возможен только по отдельной письменной договорённости.</div></details>
-    <details class="faq"><summary>Кто принимает работы у клиента и кто отвечает перед ним?</summary><div class="ans">Перед клиентом отвечаете вы по своему договору. Я сдаю результат вам по критериям приёмки из нашего ТЗ; распределение ответственности по интеграциям и платформенным ограничениям фиксируется до старта.</div></details>
-    <details class="faq"><summary>Как быстро можно стартовать?</summary><div class="ans">На заявку я отвечаю в течение 24 часов: предварительный ориентир и демо-сценарий под задачу. Дата старта работ зависит от согласованного ТЗ и готовности доступов и зависимостей проекта.</div></details>
-    <details class="faq"><summary>Работаете ли вы с нашей штатной командой?</summary><div class="ans">Да, в форматах архитектуры и сопровождения: схема данных и план этапов, код-ревью, разбор спорных решений. Исполнение при этом остаётся за вашей командой.</div></details>
-    <details class="faq"><summary>Какие платформы покрыты?</summary><div class="ans">Веб-сервисы и приложения, Telegram (боты и Mini Apps), MAX и VK Mini Apps. Платформенные требования и интеграции проверяются для каждого проекта отдельно до оценки сроков.</div></details>
-    <details class="faq"><summary>Как устроена оплата субподряда?</summary><div class="ans">По этапам, зафиксированным в договоре: состав работ, порядок оплаты и критерии приёмки определяются до старта. Скрытых платежей и абонентской платы нет.</div></details>
-  </section>
-
-  <section class="end"><h2>Обсудим партнёрство</h2><p>Опишите клиента и задачу — в ответ пришлю ориентир стоимости, состав работ и демо-сценарий под ваш кейс. NDA можно подписать до раскрытия деталей.</p><div class="actions"><a class="btn primary" href="https://t.me/radeevich_bot?start=partner_agency" target="_blank" rel="noopener noreferrer">Обсудить партнёрство в Telegram <span aria-hidden="true">↗</span></a><a class="btn secondary" href="/#leadform">Оставить заявку на сайте</a><a class="btn secondary" href="/price/">Ориентиры стоимости</a></div></section>
 </main>
-<footer class="foot"><div class="wrap foot-in"><span>© 2026 Юрий Радеевич · цифровые сервисы: веб, Telegram, MAX, VK</span><span><a href="/">Главная</a> · <a href="/cases/">Проекты</a> · <a href="/blog/">Блог</a> · <a href="/legal/privacy/">Политика ПДн</a> · <a href="/legal/offer/">Оферта</a> · <a href="https://t.me/radeevich" target="_blank" rel="noopener noreferrer">Telegram ↗</a></span></div></footer>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>© 2026 Юрий Радеевич · цифровые сервисы для бизнеса: веб, Telegram, MAX, VK</div>
+    <div>
+      <a href="/">Главная</a> ·
+      <a href="/partners/" aria-current="page">Партнёрам</a> ·
+      <a href="/price/">Стоимость</a> ·
+      <a href="/cases/">Кейсы</a> ·
+      <a href="/legal/offer/">Оферта</a> ·
+      <a href="/legal/privacy/">Политика ПДн</a> ·
+      <a href="/legal/consent/">Согласие</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
