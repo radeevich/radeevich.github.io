@@ -22,3 +22,10 @@ scripts/
 /pricing.json
 /llms.txt
 /llms-full.txt
+
+# Internal documentation (handoff prompts, rules, instructions)
+*.md
+PROJECT_HANDOFF_PROMPT.md
+deploy_site_handoff.pdf
+*.pdf
+

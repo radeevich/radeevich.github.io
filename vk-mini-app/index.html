@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>VK Mini App для бизнеса: каталог, запись, заявки · Юрий Радеевич</title>
+  <meta name="description" content="VK Mini App для каталога, записи, заявок и кабинета. Сначала согласуем один сценарий, проверим доступы и требования VK, затем оценим состав, сроки и стоимость.">
+  <link rel="canonical" href="https://radeevich.ru/vk-mini-app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VK Mini App для бизнеса · Юрий Радеевич">
+  <meta property="og:description" content="Сервис внутри ВКонтакте под задачу бизнеса: каталог, запись, заявки или кабинет. Требования и стоимость — после проверки сценария.">
+  <meta property="og:url" content="https://radeevich.ru/vk-mini-app/">
+  <meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+  <link rel="icon" href="/assets/yuri_radeevich-128.webp" type="image/webp">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"Person","@id":"https://radeevich.ru/#person","name":"Юрий Радеевич","url":"https://radeevich.ru/","jobTitle":"Специалист по цифровым сервисам для бизнеса"},
+      {"@type":"Service","@id":"https://radeevich.ru/vk-mini-app/#service","name":"Создание VK Mini App для бизнеса","url":"https://radeevich.ru/vk-mini-app/","description":"Проработка и создание ограниченного сервиса внутри ВКонтакте для одного согласованного бизнес-сценария. Возможности аккаунта, интеграции, критерии проверки, сроки и стоимость уточняются отдельно.","provider":{"@id":"https://radeevich.ru/#person"},"areaServed":{"@type":"Country","name":"Россия"},"availableLanguage":"ru"},
+      {"@type":"FAQPage","@id":"https://radeevich.ru/vk-mini-app/#faq","mainEntity":[
+        {"@type":"Question","name":"Какие задачи можно решить с помощью VK Mini App?","acceptedAnswer":{"@type":"Answer","text":"Можно рассмотреть каталог и заявки, запись, заказ или клиентский кабинет. Состав зависит от одного выбранного сценария, доступных функций VK и необходимых внешних подключений."}},
+        {"@type":"Question","name":"Можно ли просто перенести Telegram Mini App в VK?","acceptedAnswer":{"@type":"Answer","text":"Автоматический перенос не обещается. Часть бизнес-логики или веб-интерфейса может быть использована повторно, но взаимодействие с VK, авторизацию, интерфейс и требования публикации проверяют отдельно."}},
+        {"@type":"Question","name":"Сколько стоит VK Mini App?","acceptedAnswer":{"@type":"Answer","text":"Цена и сроки определяются после уточнения сценария, данных, доступов и интеграций. Ориентиры для Telegram автоматически не переносятся на VK."}},
+        {"@type":"Question","name":"Можно ли гарантировать публикацию в каталоге VK?","acceptedAnswer":{"@type":"Answer","text":"Нет. Требования и решение о модерации принимает платформа. Подготовка к подаче или техническая настройка не гарантируют одобрение или попадание в каталог."}}
+      ]}
+    ]
+  }
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#070a11;--panel:#0e1420;--panel2:#111a29;--line:rgba(148,163,184,.16);--ink:#f5f8fc;--muted:#a7b3c4;--dim:#748197;--blue:#8db8ff;--cyan:#55c8fa;--green:#77e0ad;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:radial-gradient(ellipse at 72% -10%,rgba(60,113,220,.17),transparent 43%),var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(7,10,17,.92);backdrop-filter:blur(14px)}.top-in{height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:780;text-decoration:none}.nav{display:flex;align-items:center;gap:20px}.nav a{color:var(--muted);font-size:13px;text-decoration:none}.nav a:hover{color:#fff}.nav .cta{padding:9px 14px;border:1px solid rgba(141,184,255,.35);border-radius:999px;color:var(--blue);font-weight:750}.hero{padding:74px 0 45px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:7px 11px;border:1px solid rgba(141,184,255,.22);border-radius:999px;background:rgba(65,110,196,.09);color:#c6dcff;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green)}h1{max-width:900px;margin:18px 0 15px;font-size:clamp(38px,6.8vw,68px);line-height:1.04;letter-spacing:-.05em}.shine{color:var(--blue)}.lead{max-width:790px;color:#c2cedd;font-size:clamp(17px,2.2vw,20px)}.callout{max-width:850px;margin:20px 0;padding:14px 17px;border-left:2px solid var(--blue);background:rgba(141,184,255,.06);color:#c4cfde;font-size:14px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:750;text-decoration:none}.btn.primary{background:linear-gradient(135deg,#8db8ff,#b4ceff);color:#08101b}.btn.secondary{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#d8e3f1}.section{padding:43px 0}.section-head{max-width:790px;margin-bottom:21px}.kicker{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.section h2{margin:8px 0 10px;font-size:clamp(26px,4vw,39px);line-height:1.16;letter-spacing:-.04em}.intro{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(17,26,41,.92),rgba(11,16,26,.88))}.num{display:grid;place-items:center;width:32px;height:32px;margin-bottom:13px;border:1px solid rgba(141,184,255,.27);border-radius:10px;background:rgba(141,184,255,.08);color:var(--blue);font-size:11px;font-weight:850}.card h3{margin:0 0 7px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(14,20,32,.68)}.step strong{display:block;margin-bottom:5px}.step p{margin:0;color:var(--muted);font-size:13px}.faq details{margin:10px 0;padding:15px 17px;border:1px solid var(--line);border-radius:13px;background:rgba(14,20,32,.62)}.faq summary{cursor:pointer;font-weight:750}.faq p{margin:9px 0 0;color:var(--muted);font-size:13px}.end{margin:25px 0 52px;padding:25px;border:1px solid rgba(141,184,255,.23);border-radius:18px;background:linear-gradient(120deg,rgba(31,53,86,.62),rgba(14,20,32,.9))}.end h2{margin:0 0 8px;font-size:26px}.end p{max-width:770px;margin:0;color:var(--muted)}.foot{padding:22px 0 32px;border-top:1px solid var(--line);color:#8794a7;font-size:12px}.foot-in{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.foot a{color:#bcc9d8}
+    @media(max-width:760px){.grid,.steps{grid-template-columns:1fr}.hero{padding:49px 0 34px}.nav{gap:10px}.nav a:not(.cta){display:none}}
+    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.actions .btn{width:100%}.section{padding:34px 0}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/">Юрий Радеевич · цифровые сервисы</a><nav class="nav" aria-label="Навигация"><a href="/services/web-apps/">Веб</a><a href="/telegram-mini-app/">Telegram</a><a href="/max-mini-app/">MAX</a><a href="/price/">Стоимость</a><a class="cta" href="/#leadform">Обсудить задачу</a></nav></div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i aria-hidden="true"></i> VK · mini app для бизнеса</span>
+    <h1>Сервис внутри ВКонтакте — <span class="shine">под вашу задачу</span></h1>
+    <p class="lead">Помогаю проработать и собрать VK Mini App для одного понятного сценария: каталог и заявки, запись, заказ или клиентский кабинет. До оценки разбираем процесс, целевую аудиторию и необходимые подключения.</p>
+    <p class="callout"><strong>VK — отдельный канал, а не копия Telegram.</strong> Часть общей логики может подойти повторно, но интерфейс, вход, разрешения и публикация требуют отдельной проверки. Решение о модерации принимает платформа.</p>
+    <div class="actions"><a class="btn primary" href="/#leadform">Описать задачу <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#how">Как выбираем первый сценарий <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <section class="section" aria-labelledby="scenarios">
+    <div class="section-head"><span class="kicker">Задачи</span><h2 id="scenarios">Что можно рассмотреть для VK Mini App</h2><p class="intro">Это направления для оценки, а не обещание стандартного пакета или гарантии бизнес-результата.</p></div>
+    <div class="grid">
+      <article class="card"><div class="num">01</div><h3>Каталог и обращение</h3><p>Показать товары или услуги, собрать параметры запроса и передать обращение по согласованному маршруту.</p></article>
+      <article class="card"><div class="num">02</div><h3>Запись и заказ</h3><p>Помочь пользователю выбрать услугу, оставить заявку или пройти короткий путь к подтверждению.</p></article>
+      <article class="card"><div class="num">03</div><h3>Клиентский сценарий</h3><p>Кабинет или программа лояльности — если нужные функции и доступы подтверждаются требованиями VK.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="section-head"><span class="kicker">Порядок работы</span><h2 id="how-title">Сначала задача, потом оценка</h2><p class="intro">Начинаем с минимального полезного сценария, чтобы не закладывать в смету лишние экраны и неподтверждённые интеграции.</p></div>
+    <div class="steps">
+      <article class="step"><strong>1. Выбираем один процесс</strong><p>Кто пользователь, что он хочет сделать и какой результат должен получить бизнес.</p></article>
+      <article class="step"><strong>2. Проверяем возможности</strong><p>Нужны доступ к проекту VK, необходимые разрешения, источники данных и список подключений.</p></article>
+      <article class="step"><strong>3. Фиксируем первую версию</strong><p>Согласуем состав, смету, сроки, критерии проверки и что не входит в текущий этап.</p></article>
+    </div>
+    <p class="callout" style="margin-top:14px"><strong>Стоимость.</strong> Цены для Telegram не переносятся на VK автоматически. Состав и смета определяются отдельно после разбора задачи и платформенных условий.</p>
+  </section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-title"><div class="section-head"><span class="kicker">FAQ</span><h2 id="faq-title">Частые вопросы о VK Mini Apps</h2></div>
+    <details><summary>Можно ли перенести готовый Telegram Mini App?</summary><p>Автоматический перенос не обещается. Иногда можно повторно использовать часть бизнес-логики или веб-интерфейса; взаимодействие с VK, авторизацию, разрешения и пользовательский сценарий нужно адаптировать и проверить.</p></details>
+    <details><summary>Нужно ли проходить модерацию?</summary><p>Требования зависят от размещения и функций приложения. Подготовку к подаче можно включить в план, но решение о модерации и размещении принимает VK.</p></details>
+    <details><summary>Сколько стоит и сколько занимает запуск?</summary><p>Цена и сроки зависят от сценария, данных, дизайна, доступов и интеграций. После уточнения состава можно подготовить смету и календарный план. Ориентиры Telegram на VK не распространяются.</p></details>
+    <details><summary>Можно ли гарантировать рост заявок?</summary><p>Нет. Прототип помогает проверить сам пользовательский сценарий. Влияние на спрос, конверсию и выручку оценивают отдельно на пилоте с реальной аудиторией и метриками.</p></details>
+  </section>
+
+  <section class="end"><h2>Проверим, подходит ли VK вашей задаче</h2><p>Опишите процесс и целевую аудиторию. Сначала разберём, что именно нужно пользователю, какие доступы потребуются и какой первый этап имеет смысл.</p><div class="actions"><a class="btn primary" href="/#leadform">Обсудить задачу <span aria-hidden="true">↗</span></a><a class="btn secondary" href="/blog/web-service-and-platform-interfaces/">Сравнить форматы веб, Telegram и MAX</a></div></section>
+</main>
+<footer class="foot"><div class="wrap foot-in"><span>Юрий Радеевич · цифровые сервисы</span><span><a href="/">Главная</a> · <a href="/services/web-apps/">Веб</a> · <a href="/max-mini-app/">MAX</a> · <a href="/telegram-mini-app/">Telegram</a> · <a href="/price/">Стоимость</a></span></div></footer>
+</body>
+</html>

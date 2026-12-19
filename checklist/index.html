@@ -491,7 +491,7 @@
         <a href="/#cases">Кейсы</a>
         <a href="/price/">Цены</a>
         <a href="/checklist/" style="color:var(--accent);">Чек-лист</a>
-        <a href="/telegram-mini-app/">TMA под ключ</a>
+        <a href="/telegram-mini-app/">Telegram Mini App</a>
         <a href="/blog/">Блог</a>
       </div>
       <a href="https://t.me/radeevich" target="_blank" rel="noopener" class="nav-cta">
@@ -504,7 +504,7 @@
     <div class="hero-badge"><svg class="ic" aria-hidden="true"><use href="#ic-shield-check"/></svg> Инженерный аудит & Защита бюджета</div>
     <h1>12 проверок перед заказом Telegram Mini App</h1>
     <p class="subtitle">
-      Разработка Telegram Mini App — это вложение от 60 000 до 350 000 ₽. Ниже 12 конкретных вопросов, которые стоит физически задать любому разработчику или веб-студии до перевода предоплаты.
+      Стоимость Telegram Mini App зависит от сценариев, данных, платежей, интеграций и требований к приёмке. Ниже — 12 вопросов, которые помогут сравнить предложения до согласования сметы и договора.
     </p>
 
     <div class="action-bar">
@@ -526,10 +526,10 @@
           <h2 class="check-title">Кому принадлежит исходный код после сдачи проекта?</h2>
         </div>
         <div class="check-desc">
-          Спросите прямо: «Репозиторий будет в моём личном GitHub с первого спринта?» Правильный ответ — да, код пушится в ваш репозиторий с первых дней, а не высылается архивом после полной оплаты.
+          Уточните, где размещается репозиторий, кто имеет доступ, какие права передаются и на каком этапе. Порядок передачи исходного кода закрепите в договоре.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите показать структуру репозитория любого аналогичного проекта.
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите описать репозиторий, роли доступа, порядок передачи ключей и момент передачи исключительных прав.
         </div>
       </div>
 
@@ -540,10 +540,10 @@
           <h2 class="check-title">Где физически живёт база данных?</h2>
         </div>
         <div class="check-desc">
-          Если БД лежит внутри закрытого сервиса конструктора или на личном сервере разработчика — вы в заложниках. При разрыве отношений вы потеряете базу клиентов, каталог и историю заказов.
+          Узнайте, где размещаются данные, кто владеет аккаунтом хостинга, как делаются резервные копии и как получить экспорт. Риски зависят от договора и архитектуры.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Спросите: «Как я смогу в 1 клик сделать SQL-дамп всех заказов и клиентов за год?»
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите показать регламент резервного копирования, восстановления и экспорта данных; уточните, кто оплачивает инфраструктуру.
         </div>
       </div>
 
@@ -554,10 +554,10 @@
           <h2 class="check-title">Где и как валидируется цифровая подпись initData?</h2>
         </div>
         <div class="check-desc">
-          Главный рубеж безопасности Telegram Mini App. Если подпись проверяется на фронтенде в браузере — любой пользователь может подменить Telegram ID и войти под чужим аккаунтом.
+          Данные Telegram из клиента сами по себе не следует считать доверенными. Для операций, меняющих состояние, спросите, как сервер проверяет initData и авторизацию.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Покажите строку бэкенд-кода на Python/Node.js, где HMAC-SHA256 валидирует initData с токеном бота».
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите объяснить серверную проверку подписи, срок актуальности данных и тесты на подмену пользователя; детали зависят от сценария.
         </div>
       </div>
 
@@ -568,10 +568,10 @@
           <h2 class="check-title">Что происходит при одновременной покупке последнего товара?</h2>
         </div>
         <div class="check-desc">
-          Два покупателя одновременно нажимают «Оплатить», на складе 1 единица. Без транзакционной блокировки строк (<code>SELECT FOR UPDATE</code>) оба переведут деньги, и вам придётся звонить и извиняться.
+          Обсудите конкурентные операции, резервирование остатков, повторные запросы и возможные возвраты. Подход зависит от базы данных, платёжного сценария и требований к учёту склада.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Спросите про механизм временного холдирования остатков на время ввода данных карты.
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите описать сценарий одновременных заказов и тест, который проверяет, что остаток и статус заказа не расходятся.
         </div>
       </div>
 
@@ -580,7 +580,7 @@
         <div class="bridge-content">
           <div class="bridge-tag">Инженерный стандарт Юрия Радеевича</div>
           <h3 class="bridge-title">Нужна транзакционная защита склада без оверсейла?</h3>
-          <p class="bridge-desc">В наших TMA блокировка остатков на уровне PostgreSQL (<code>SELECT FOR UPDATE</code>) заложена в базовый тариф. Ни один товар не продастся дважды. Срок запуска — 6–10 рабочих дней.</p>
+          <p class="bridge-desc">Резервирование остатков, конкурентные заказы и обработка повторных платежей проектируются под выбранную базу данных и сценарий. Механизм, тесты и сроки необходимо согласовать в ТЗ; абсолютную гарантию отсутствия ошибок не обещают.</p>
         </div>
         <a href="https://t.me/radeevich_bot?start=checklist_oversell" class="bridge-btn" target="_blank" rel="noopener noreferrer">Обсудить проект в Telegram (@radeevich) →</a>
       </div>
@@ -592,10 +592,10 @@
           <h2 class="check-title">Какая комиссия эквайринга заложена и по какому MCC-коду?</h2>
         </div>
         <div class="check-desc">
-          Стандартный эквайринг по картам забирает 2,2–3,2%. Приём платежей по СБП снижает комиссию до 0,4–0,7% (с лимитом комиссии не более 1 500 ₽ за транзакцию).
+          Комиссии, лимиты и доступные способы оплаты определяет банк или провайдер и они меняются. Сверьте актуальный тариф, MCC и фискализацию для своего бизнеса.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите подрядчика назвать подходящий MCC-код и посчитать разницу в комиссии на вашем обороте.
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Запросите у банка или провайдера актуальные условия для вашего MCC и продукта; оценку делайте на своих сценариях и обороте.
         </div>
       </div>
 
@@ -606,10 +606,10 @@
           <h2 class="check-title">Кто оплачивает хостинг и серверную инфраструктуру?</h2>
         </div>
         <div class="check-desc">
-          VPS-сервер начинается от 400 ₽/мес; фактическая стоимость зависит от конфигурации и нагрузки. Сервер должен быть оформлен строго на ваш аккаунт, чтобы вы не платили наценку посредникам.
+          Стоимость сервера зависит от провайдера, конфигурации, хранения и нагрузки. Уточните владельца аккаунта, счета, доступы и план миграции.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Сервер будет оформлен на моё юрлицо/аккаунт или на ваш?».
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Уточните, кто владеет аккаунтом провайдера, как выдаются доступы и кто отвечает за резервное копирование и обновления.
         </div>
       </div>
 
@@ -620,10 +620,10 @@
           <h2 class="check-title">Что будет с приложением, если подрядчик завтра исчезнет?</h2>
         </div>
         <div class="check-desc">
-          У вас должны остаться: репозиторий с кодом, root-доступ к серверу, дамп базы, токен бота и подробная инструкция по локальному запуску (Docker Compose).
+          Согласуйте перечень результатов и доступов, которые передаются по договору: исходный код, документация, настройки, экспорт данных и порядок передачи секретов.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите показать пример README-файла с командами запуска в один клик.
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите описать процедуру восстановления и запуска, а секреты и токены передавать безопасным способом.
         </div>
       </div>
 
@@ -634,10 +634,10 @@
           <h2 class="check-title">Как устроен перенос каталога из 1С или МойСклад?</h2>
         </div>
         <div class="check-desc">
-          Ручное добавление 200–500 позиций — это 15–20 часов монотонной работы, за которую студии потом выставят отдельный счёт.
+          Объём миграции зависит от структуры каталога, качества данных, доступности API и правил сопоставления; это нужно включить в оценку заранее.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Есть ли готовый скрипт синхронизации остатков через API или Excel/Google Sheets?».
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Уточните источник данных, направление синхронизации, частоту обновления, обработку ошибок и ответственность за проверку карточек.
         </div>
       </div>
 
@@ -648,10 +648,10 @@
           <h2 class="check-title">Как фискализируются платежи по 54-ФЗ?</h2>
         </div>
         <div class="check-desc">
-          При онлайн-оплате электронный чек должен автоматически уходить в ОФД и покупателю в чат Telegram или на почту без ручного выбивания на кассе.
+          Сценарий чеков и фискализации зависит от статуса продавца, товара, банка и кассового решения. Согласуйте его с бухгалтером и провайдером до разработки.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Какую облачную кассу вы подключаете (Атол, Orange Data, ЮKassa, МойСклад)?».
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите показать согласованный сценарий тестового чека и выясните, кто отвечает за настройки и договор с кассовым провайдером.
         </div>
       </div>
 
@@ -662,10 +662,10 @@
           <h2 class="check-title">Есть ли тестовый демо-стенд до релиза?</h2>
         </div>
         <div class="check-desc">
-          Тестировать оплату и корзину на живых клиентах нельзя. Должен быть тестовый бот (staging) с тестовыми платежами песочницы банка.
+          До релиза согласуйте безопасную проверку корзины, заказов и платежного сценария: тестовый стенд, песочницу провайдера или другой подходящий процесс.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Смогу ли я лично протестировать весь чекаут в тестовом боте до перевода финального платежа?».
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> «Какие сценарии и критерии приёмки проверяются заказчиком и исполнителем до релиза?».
         </div>
       </div>
 
@@ -676,10 +676,10 @@
           <h2 class="check-title">Что конкретно входит в гарантию и на сколько дней?</h2>
         </div>
         <div class="check-desc">
-          Важно заранее отделить гарантийные багфиксы (исправление ошибок кода бесплатно) от новых доработок и правок логики.
+          Порядок и объём устранения дефектов, исключения и новые доработки следует описать отдельно в договоре.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Прописан ли в договоре срок гарантии (стандартная индустриальная норма — 30 календарных дней).
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Сверьте договор: срок и объём гарантии, порядок регистрации дефекта, исключения и условия пострелизной поддержки.
         </div>
       </div>
 
@@ -690,10 +690,10 @@
           <h2 class="check-title">Показана ли смета в часах с разделом «Что не входит»?</h2>
         </div>
         <div class="check-desc">
-          Если подрядчик называет круглую цифру без детализации по модулям (фронтенд, бэкенд, эквайринг, админка) — смета не посчитана и вырастет вдвое при первых правках.
+          Оценка может быть почасовой или фиксированной, но в обоих случаях важны границы работ, допущения, исключения, интеграции и порядок согласования изменений.
         </div>
         <div class="check-box-inspect">
-          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите таблицу оценки с указанием ставки часа и количества часов на каждый модуль.
+          <strong><svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg> Как проверить:</strong> Попросите разбивку, достаточную для понимания состава, допущений, ответственности, критериев приёмки и того, что оценивается отдельно.
         </div>
       </div>
 
@@ -702,28 +702,32 @@
         <div class="bridge-content">
           <div class="bridge-tag">Безопасный старт</div>
           <h3 class="bridge-title">Хотите зафиксировать ТЗ и архитектурную схему до старта основной разработки?</h3>
-          <p class="bridge-desc">Закажите экспресс-аудит и ТЗ за 9 900 ₽. Вы получите готовую схему базы данных, User Flow и фиксированную смету в часах. 100% стоимости аудита засчитывается в договор разработки.</p>
+          <p class="bridge-desc">На сайте указан предварительный ориентир аудита от 9 900 ₽. Состав результата, срок и возможный зачёт стоимости нужно подтвердить до заказа и зафиксировать в условиях.</p>
         </div>
-        <a href="https://t.me/radeevich_bot?start=checklist_audit" class="bridge-btn" target="_blank" rel="noopener noreferrer">Заказать экспресс-аудит за 9 900 ₽ (с зачётом) →</a>
+        <a href="https://t.me/radeevich_bot?start=checklist_audit" class="bridge-btn" target="_blank" rel="noopener noreferrer">Уточнить состав и условия аудита →</a>
       </div>
     </div>
 
     <!-- Lead Box -->
     <div class="lead-box">
       <h3>Нужна персональная консультация по вашему проекту?</h3>
-      <p>Оставьте контакт — Юрий Радеевич лично ответит на технические вопросы, оценит смету и подскажет оптимальную архитектуру для вашего бизнеса.</p>
+      <p>Оставьте контакт и кратко опишите задачу. Следующий шаг, состав оценки и срок ответа согласуются отдельно.</p>
       
       <form id="checklistLeadForm" onsubmit="handleChecklistSubmit(event)">
         <input type="text" name="website" id="leadWebsite" style="display:none !important;" tabindex="-1" autocomplete="off">
         <div class="form-row">
-          <input type="text" id="leadName" class="form-input" placeholder="Ваше имя" required>
-          <input type="text" id="leadContact" class="form-input" placeholder="Telegram (@username) или телефон" required>
+          <input type="text" id="leadName" class="form-input" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" required>
+          <input type="text" id="leadContact" class="form-input" placeholder="Telegram (@username) или телефон" aria-label="Telegram или телефон для связи" autocomplete="off" required>
           <button type="submit" id="checklistBtn" class="action-btn" style="white-space:nowrap;">
             Получить разбор ТЗ →
           </button>
         </div>
+        <label style="display:flex;align-items:flex-start;gap:9px;margin-top:14px;color:#a8b4c4;font-size:12px;line-height:1.5">
+          <input type="checkbox" id="checklistConsent" required style="margin-top:3px">
+          <span>Согласен на обработку данных для ответа на обращение и ознакомлен с <a href="/legal/privacy/">политикой конфиденциальности</a> и <a href="/legal/consent/">согласием</a>.</span>
+        </label>
         <div id="checklistSuccessMsg" style="display:none; color:#34d399; font-weight:700; margin-top: 14px; font-size:14px;">
-          ✅ Заявка принята! Юрий свяжется с вами в Telegram в течение 15–30 минут.
+          После успешной отправки здесь появится подтверждение. Если автоматическая отправка не сработает, можно будет открыть Telegram и отправить обращение вручную.
         </div>
       </form>
     </div>
@@ -737,38 +741,45 @@
       const name = (document.getElementById('leadName')?.value || '').trim();
       const contact = (document.getElementById('leadContact')?.value || '').trim();
       const honeypot = (document.getElementById('leadWebsite')?.value || '').trim();
-
-      if (!name || name.length < 2) {
-        alert('Пожалуйста, укажите ваше имя');
-        return;
-      }
-      if (!contact || contact.length < 4) {
-        alert('Пожалуйста, укажите контакт для связи');
-        return;
-      }
-
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'Отправка...';
-      }
-
+      const consent = document.getElementById('checklistConsent')?.checked;
+      if (!name || name.length < 2) { alert('Пожалуйста, укажите ваше имя'); return; }
+      if (!contact || contact.length < 4) { alert('Пожалуйста, укажите контакт для связи'); return; }
+      if (!consent) { document.getElementById('checklistConsent')?.focus(); return; }
+      if (btn) { btn.disabled = true; btn.innerText = 'Отправка...'; }
+      if (msg) { msg.style.display = 'none'; msg.textContent = ''; }
+      let sent = false;
       try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
         const resp = await fetch('https://verceltma.vercel.app/api/web', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
           body: JSON.stringify({
-            action: 'web_lead',
-            name: name,
-            contact: contact,
+            action: 'web_lead', name, contact,
             task: 'Запрос разбора ТЗ со страницы Чек-листа 12 проверок',
-            budget: '59 900 ₽ (TMA под ключ)',
-            website: honeypot
+            budget: 'не указан', website: honeypot
           })
         });
-      } catch(err) {}
-
-      if (btn) btn.style.display = 'none';
-      if (msg) msg.style.display = 'block';
+        clearTimeout(timer);
+        let result = null;
+        try { result = await resp.json(); } catch (_) {}
+        sent = !!(resp.ok && result && result.ok);
+      } catch (_) { sent = false; }
+      if (msg) {
+        msg.style.display = 'block';
+        msg.style.color = sent ? '#34d399' : '#fbbf24';
+        if (sent) {
+          msg.textContent = 'Обращение отправлено. Срок ответа согласуется отдельно.';
+          if (btn) { btn.disabled = true; btn.innerText = '✓ Отправлено'; }
+          try { if (typeof ym === 'function') ym(115035514, 'reachGoal', 'lead_success'); } catch (_) {}
+        } else {
+          msg.textContent = 'Не удалось подтвердить автоматическую отправку. Проверьте соединение или отправьте обращение через Telegram: ';
+          const link = document.createElement('a');
+          link.href = 'https://t.me/radeevich?text=' + encodeURIComponent('Здравствуйте! Хочу обсудить проект. Имя: ' + name + '. Контакт: ' + contact + '.');
+          link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'открыть чат';
+          msg.appendChild(link);
+          if (btn) { btn.disabled = false; btn.innerText = 'Повторить отправку'; }
+        }
+      }
     }
   </script>
 
@@ -798,7 +809,7 @@
       <a href="/blog/">Блог</a>
       <a href="https://t.me/radeevich" target="_blank" rel="noopener">Telegram (@radeevich)</a>
     </div>
-    <p>© 2026 Юрий Радеевич. Telegram Mini Apps & Автономные системы продаж под ключ.</p>
+    <p>© 2026 Юрий Радеевич. Цифровые сервисы для бизнеса: веб, Telegram, MAX, VK.</p>
   </footer>
 
 </body>

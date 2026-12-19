@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- YANDEX-METRIKA:START -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+    ym(115035514, "init", {
+        clickmap: true,
+        trackLinks: true,
+        accurateTrackBounce: true,
+        webvisor: true
+    });
+
+    /* Цели Метрики. Один делегированный слушатель на документ вместо
+       обработчиков на каждой кнопке: работает и для новых ссылок, ничего не
+       ломает в существующей разметке. Имена целей — то, что нужно создать
+       в интерфейсе Метрики (Настройки -> Цели -> JavaScript-событие):
+         tg_click    — клик по ссылке в Telegram
+         tel_click   — клик по номеру телефона
+         calc_click  — переход к калькулятору сметы
+         lead_click  — переход к форме заявки
+         form_submit — отправка любой формы
+         lead_success — лид-форма отправлена УСПЕШНО (вызывается из обработчика)
+    */
+    (function () {
+      function goal(name) {
+        try { window.ym(115035514, "reachGoal", name); } catch (e) {}
+      }
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!a) return;
+        var href = a.getAttribute("href") || "";
+        if (href.indexOf("t.me/") !== -1) goal("tg_click");
+        else if (href.indexOf("tel:") === 0) goal("tel_click");
+        else if (href.indexOf("#calculator") !== -1) goal("calc_click");
+        else if (href.indexOf("#leadform") !== -1) goal("lead_click");
+      }, true);
+      document.addEventListener("submit", function () { goal("form_submit"); }, true);
+    })();
+</script>
+<!-- /YANDEX-METRIKA:END -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Бот и Mini App для бизнеса в MAX · Юрий Радеевич</title>
+  <meta name="description" content="Сервис для бизнеса в MAX: бот и Mini App для каталога, записи, заявок или кабинета. Сначала разбираем задачу и возможности аккаунта, затем согласуем объём и стоимость.">
+  <link rel="canonical" href="https://radeevich.ru/max-mini-app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Бот и Mini App для бизнеса в MAX · Юрий Радеевич">
+  <meta property="og:description" content="Помогаю выбрать и собрать подходящий сценарий в MAX. Возможности аккаунта и платформы уточняем до оценки.">
+  <meta property="og:url" content="https://radeevich.ru/max-mini-app/">
+  <meta property="og:image" content="https://radeevich.ru/yuri_radeevich.png">
+  <link rel="icon" href="/assets/yuri_radeevich-128.webp" type="image/webp">
+  <style>
+    :root{color-scheme:dark;--bg:#070a11;--panel:#0e1420;--panel2:#111a29;--line:rgba(148,163,184,.16);--ink:#f5f8fc;--muted:#a7b3c4;--dim:#748197;--cyan:#55c8fa;--violet:#b891ff;--green:#77e0ad;--radius:22px;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:radial-gradient(ellipse at 70% -10%,rgba(83,127,250,.16),transparent 42%),var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}.top{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:rgba(7,10,17,.9);backdrop-filter:blur(16px)}.top-in{height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:750;text-decoration:none;letter-spacing:-.02em}.brand small{display:block;color:var(--dim);font-size:11px;font-weight:550;letter-spacing:.04em}.nav{display:flex;align-items:center;gap:22px}.nav a{color:var(--muted);font-size:13px;text-decoration:none}.nav a:hover{color:var(--ink)}.nav .nav-cta{padding:9px 15px;border:1px solid rgba(85,200,250,.35);border-radius:999px;color:var(--cyan);font-weight:700}.hero{padding:82px 0 54px}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(85,200,250,.2);border-radius:999px;background:rgba(85,200,250,.07);color:#a9e5ff;font-size:12px;font-weight:750;letter-spacing:.035em}.eyebrow i{width:7px;height:7px;border-radius:100%;background:var(--green);box-shadow:0 0 12px rgba(119,224,173,.8)}h1{max-width:900px;margin:20px 0 18px;font-size:clamp(40px,7vw,70px);line-height:1.03;letter-spacing:-.055em}.shine{color:#9bdfff}.lead{max-width:760px;margin:0;color:#b0bdce;font-size:clamp(17px,2.2vw,20px);line-height:1.6}.hero-note{max-width:760px;margin:20px 0 0;padding:12px 16px;border-left:2px solid var(--violet);background:rgba(184,145,255,.06);color:#c4cddd;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 18px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:750;transition:transform .18s ease,border-color .18s ease,background .18s ease}.btn:hover{transform:translateY(-1px)}.btn-main{background:linear-gradient(135deg,#5bc9f8,#78d4f6);color:#07111b;box-shadow:0 10px 26px rgba(64,181,234,.18)}.btn-alt{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#dbe5f0}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:38px}.fact{padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:rgba(14,20,32,.72)}.fact b{display:block;margin-bottom:3px;color:var(--ink);font-size:14px}.fact span{display:block;color:var(--muted);font-size:12px;line-height:1.5}.section{padding:54px 0}.section-head{max-width:740px;margin-bottom:24px}.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.section h2{margin:8px 0 10px;font-size:clamp(28px,4.5vw,42px);line-height:1.13;letter-spacing:-.04em}.section-intro{margin:0;color:var(--muted);font-size:15px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(17,26,41,.92),rgba(11,16,26,.88))}.card .num{display:grid;place-items:center;width:36px;height:36px;margin-bottom:15px;border:1px solid rgba(85,200,250,.22);border-radius:11px;background:rgba(85,200,250,.08);color:var(--cyan);font-size:12px;font-weight:850}.card h3{margin:0 0 8px;font-size:17px;line-height:1.35}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}.platform-architecture{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:stretch}.architecture-copy,.architecture-steps{padding:24px;border:1px solid var(--line);border-radius:20px;background:rgba(14,20,32,.74)}.architecture-copy h3{margin:0 0 10px;font-size:20px}.architecture-copy p{margin:0;color:var(--muted);font-size:14px}.layers{display:grid;gap:10px;margin:0;padding:0;list-style:none}.layers li{padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.layers b{display:block;font-size:13px}.layers span{display:block;margin-top:2px;color:var(--muted);font-size:12px}.callout{padding:17px 19px;border:1px solid rgba(184,145,255,.22);border-radius:15px;background:rgba(184,145,255,.055);color:#c6d0de;font-size:13px}.callout strong{color:#e8dcff}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.check{display:flex;gap:12px;padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(14,20,32,.58)}.check .tick{flex:0 0 22px;color:var(--green);font-size:18px;font-weight:800}.check b{display:block;font-size:14px}.check span{display:block;color:var(--muted);font-size:12px;line-height:1.55}.faq{display:grid;gap:10px}.faq details{padding:17px 18px;border:1px solid var(--line);border-radius:15px;background:rgba(14,20,32,.6)}.faq summary{cursor:pointer;font-size:14px;font-weight:700}.faq p{margin:10px 0 0;color:var(--muted);font-size:13px}.sources{font-size:12px;color:var(--dim)}.sources a{color:#a9e5ff}.end{padding:42px 0 60px}.end-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,36px);border:1px solid rgba(85,200,250,.22);border-radius:22px;background:linear-gradient(125deg,rgba(24,47,70,.72),rgba(14,20,32,.94))}.end-panel h2{margin:0 0 8px;font-size:clamp(25px,4vw,36px);line-height:1.15}.end-panel p{max-width:620px;margin:0;color:var(--muted);font-size:14px}.foot{padding:22px 0 30px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}.foot-in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.foot a{color:var(--muted);text-decoration:none}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.platform-architecture{grid-template-columns:1fr}.hero{padding-top:60px}.facts{grid-template-columns:1fr}.end-panel{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{gap:12px}.nav a:not(.nav-cta){display:none}.hero{padding-top:48px}.checklist{grid-template-columns:1fr}.section{padding:42px 0}.actions .btn{width:100%}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ProfessionalService",
+    "name":"Разработка ботов и Mini Apps для MAX",
+    "url":"https://radeevich.ru/max-mini-app/",
+    "provider":{"@type":"Person","name":"Юрий Радеевич","url":"https://radeevich.ru/"},
+    "description":"Разработка чат-ботов и веб-приложений для запуска в MAX; объём интеграции определяется после проверки требований платформы и сценария проекта.",
+    "areaServed":{"@type":"Country","name":"Россия"},
+    "availableLanguage":"Russian"
+  }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/">ЮРИЙ РАДЕЕВИЧ<small>Веб-сервисы · Telegram · MAX</small></a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="/">Главная</a>
+        <a href="/telegram-mini-app/">Telegram Mini Apps</a>
+        <a href="/price/">Прайс</a>
+        <a class="nav-cta" href="/#leadform">Обсудить проект</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow"><i aria-hidden="true"></i> MAX · БОТЫ И MINI APPS</span>
+      <h1>Сервис для бизнеса в MAX —<br><span class="shine">бот или Mini App</span></h1>
+      <p class="lead">Помогаю запустить нужный сценарий в MAX: каталог, запись, заявки или кабинет. Сначала выясняем, что нужно пользователям и какие возможности доступны вашему аккаунту; после этого согласуем состав, сроки и стоимость.</p>
+      <p class="hero-note"><strong>Важно:</strong> Mini App в MAX открывается через MAX-бота. Если пользователям нужен отдельный вход по ссылке, можно рассмотреть веб-версию.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="/#leadform">Обсудить задачу <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-alt" href="#architecture">Как выберем формат <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="facts" aria-label="Коротко о решении">
+        <div class="fact"><b>Бот MAX</b><span>Точка запуска и взаимодействия с платформой.</span></div>
+        <div class="fact"><b>Mini App</b><span>Веб-интерфейс сервиса, открываемый из бота.</span></div>
+        <div class="fact"><b>Сервер и данные</b><span>Бизнес-логика и хранение проектируются отдельно от интерфейса.</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="scenarios-title">
+      <div class="section-head">
+        <span class="kicker">Сценарии</span>
+        <h2 id="scenarios-title">Что можно собрать в MAX</h2>
+        <p class="section-intro">Функции определяются процессом, API MAX, аккаунтом заказчика и интеграциями. Список — примеры задач, а не обещание стандартного пакета.</p>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="num">01</div><h3>Каталог и заявка</h3><p>Карточки, фильтры, форма обращения и передача заявки в согласованный канал обработки.</p></article>
+        <article class="card"><div class="num">02</div><h3>Запись и заказ</h3><p>Выбор услуги или времени, сбор параметров и дальнейшее подтверждение по правилам бизнеса.</p></article>
+        <article class="card"><div class="num">03</div><h3>Кабинет и автоматизация</h3><p>Статусы, история обращений, уведомления и интеграции — если их поддерживают необходимые интерфейсы и доступы.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="architecture" aria-labelledby="architecture-title">
+      <div class="section-head">
+        <span class="kicker">Подходящий формат</span>
+        <h2 id="architecture-title">Как подбираем формат для MAX</h2>
+        <p class="section-intro">Если вам нужны также веб или Telegram, разберём, какие части решения можно использовать повторно, а что потребуется адаптировать.</p>
+      </div>
+      <div class="platform-architecture">
+        <div class="architecture-copy">
+          <h3>Подключение проверяем отдельно</h3>
+          <p>Если у вас уже есть веб- или Telegram-сервис, часть решения иногда можно переиспользовать. Возможности MAX, вход и нужные интеграции проверяются отдельно — перенос без адаптации не обещаем.</p>
+        </div>
+        <ol class="layers">
+          <li><b>1. Сценарий</b><span>Что должен сделать клиент или сотрудник.</span></li>
+          <li><b>2. Бот MAX</b><span>Помогает начать взаимодействие с сервисом.</span></li>
+          <li><b>3. Mini App</b><span>Интерфейс заказа, записи или кабинета внутри MAX.</span></li>
+          <li><b>4. Веб-версия — при необходимости</b><span>Отдельный вход по ссылке для тех, кому нужен сервис вне MAX.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="start-title">
+      <div class="section-head">
+        <span class="kicker">До начала разработки</span>
+        <h2 id="start-title">Что выясняем до оценки</h2>
+        <p class="section-intro">Уточняем задачу, аккаунт MAX и необходимые доступы. Так можно заранее определить, что реально включить в первую версию.</p>
+      </div>
+      <div class="checklist">
+        <div class="check"><span class="tick" aria-hidden="true">✓</span><div><b>Профиль MAX для партнёров</b><span>Уточняем, может ли заказчик подключить нужные сервисы и создать бота по текущим правилам.</span></div></div>
+        <div class="check"><span class="tick" aria-hidden="true">✓</span><div><b>Бот и точка запуска</b><span>Для Mini App нужен бот MAX, к которому приложение привязывается в настройках платформы.</span></div></div>
+        <div class="check"><span class="tick" aria-hidden="true">✓</span><div><b>Аккаунты и настройки</b><span>Определяем, какие доступы и настройки понадобятся для запуска.</span></div></div>
+        <div class="check"><span class="tick" aria-hidden="true">✓</span><div><b>Границы первой версии</b><span>Фиксируем экраны, роли, данные, интеграции, критерии приёмки и то, что не входит.</span></div></div>
+      </div>
+      <p class="callout" style="margin-top:14px"><strong>Условия MAX.</strong> Возможности и подключение зависят от аккаунта и актуальных правил платформы. Это проверяем до начала работ; заранее гарантировать одобрение или доступность всех функций нельзя.</p>
+    </section>
+
+    <section class="section wrap" aria-labelledby="process-title">
+      <div class="section-head">
+        <span class="kicker">Порядок работ</span>
+        <h2 id="process-title">Сначала задача, затем план</h2>
+      </div>
+      <div class="grid">
+        <article class="card"><div class="num">01</div><h3>Разбираем процесс</h3><p>Кто пользователь, что он должен сделать и где сейчас обрабатываются данные.</p></article>
+        <article class="card"><div class="num">02</div><h3>Уточняем доступы</h3><p>Составляем список аккаунтов и настроек. Если понадобится, помогаю пройти шаги подключения.</p></article>
+        <article class="card"><div class="num">03</div><h3>Согласуем первую версию</h3><p>До начала работ согласуем функции, сроки, стоимость, критерии приёмки и внешние расходы.</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="faq-title">
+      <div class="section-head"><span class="kicker">FAQ</span><h2 id="faq-title">Частые вопросы</h2></div>
+      <div class="faq">
+        <details><summary>Можно ли сделать Mini App в MAX без бота?</summary><p>Нет. Согласно документации MAX, Mini Apps работают внутри чат-ботов MAX и не существуют автономно.</p></details>
+        <details><summary>Можно ли переиспользовать Telegram Mini App?</summary><p>Часть веб-интерфейса и серверной логики иногда можно переиспользовать. Интеграция MAX — отдельная работа: требуется адаптировать запуск, взаимодействие с платформой и проверить пользовательский сценарий.</p></details>
+        <details><summary>Сколько стоит сервис для MAX?</summary><p>Цена и сроки зависят от сценария, аккаунта, доступов и интеграций. Ориентиры для Telegram автоматически на MAX не переносятся: стоимость фиксируем после согласования состава работ.</p></details>
+        <details><summary>Что требуется от заказчика?</summary><p>Описание процесса, ответственный за MAX-аккаунт, доступ к платформе и боту, домен/HTTPS и согласованные источники данных. Точный список зависит от проекта.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-bottom:14px">
+      <p class="sources">Официальные материалы: <a href="https://dev.max.ru/docs/webapps/introduction/" target="_blank" rel="noopener noreferrer">подключение Mini App к боту MAX</a> · <a href="https://dev.max.ru/docs-api/" target="_blank" rel="noopener noreferrer">MAX Bot API</a>. Условия платформы проверяются повторно перед стартом проекта.</p>
+    </section>
+
+    <section class="end wrap">
+      <div class="end-panel">
+        <div><h2>Есть задача для MAX?</h2><p>Опишите процесс и желаемый результат. Проверю техническую конфигурацию и предложу реалистичный состав первой версии.</p></div>
+        <a class="btn btn-main" href="/#leadform">Обсудить проект <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span>© Юрий Радеевич · Разработка цифровых продуктов</span><span><a href="/">Главная</a> · <a href="/telegram-mini-app/">Telegram Mini Apps</a> · <a href="/price/">Условия и цены</a></span></div></footer>
+</body>
+</html>
